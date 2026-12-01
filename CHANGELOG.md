@@ -6,7 +6,7 @@
 
 The reasons are in `docs/contract-frame-report.md` section 6 (the owner's contract frame of 2026-12-01: an open item counts as closed when it has an owner; the model decides alone only where the outcome is reached whichever answer is given; a miss is traced to the stage it came from). The run plan is `docs/contract-frame-run-plan.md`.
 
-- unknowns-loop 5c (U3): the outcome check names where a gap came from (a decision made or left open before the work, a deviation during the work, or something only the result could show) before proposing the fix. Still being measured.
+- unknowns-loop 5c (U3): the outcome check names where a gap came from (a decision made or left open before the work, a deviation during the work, or something only the result could show) before proposing the fix. Kept by the rule written before the runs: `unknowns-loop-hidden-criterion` passed on the branch 2 of 3 counted runs (one void replaced), against the released 0.17.0's 1 of 2, a small margin. Its neighbours run next.
 - deviation-log Procedure step 2 (U2): when an entry's choice rests on something only the user can know, later work builds on it, and the user has not already left it to the model, the question also goes to the user in the same message as the next step, and the work keeps going on the conservative option. Without an answer, it goes to the user again at the wrap-up. The released 0.17.0 already met this change's key in 2 of 2 runs, so the change is likely unnecessary on Opus 5.5 and is recommended for dropping. The owner decides.
 
 ### Reverted on the branch (`contract-frame`, U1)
@@ -23,7 +23,7 @@ The reasons are in `docs/contract-frame-report.md` section 6 (the owner's contra
 - Package tests and both strict validations pass.
 - Runs on Opus 5.5 at effort medium, from an archive of the branch in the owner's batch folder `dia-probes/contract-frame-2026-12-01`, with the judge (`run-multiturn.py --judge`). Every reason was read, and VOID reasons were left out of the counts.
   - `deviation-log-user-guess-early`: released 2/2.
-  - `unknowns-loop-hidden-criterion`: released 1/2. Branch 0/1 counted, with one void (the conversation ended before the reveal), so one replacement run is pending.
+  - `unknowns-loop-hidden-criterion`: released 1/2. Branch 2/3 counted: fail, void (the conversation ended before the reveal, replaced), pass, pass.
   - The two U1 cases: as above.
 
 ## 0.17.0 — 2026-11-28
