@@ -2,6 +2,20 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rules 12 and 16 say when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-01] contract-frame: the released text first, and the run rules written before the runs
+
+**Observed**
+- **Situation found**: on the branch `contract-frame`, interview, unknowns-loop and deviation-log carry the owner's contract frame (`docs/contract-frame-report.md`, section 6). There are four new multi-turn cases (`interview-skip-two-kinds`, `unknowns-loop-skip-asked-again`, `deviation-log-user-guess-early`, `unknowns-loop-hidden-criterion`). An auditor read them twice and a refuter once. The refuter found that the released text may already pass three of the four keys. The owner approved the plan's step of running the released text first (2026-12-01, "승인한다").
+- **Deviation from plan**: the plan's first order (baselines once, then branch runs) is replaced by the released text first, with a result-dependent next step (`docs/contract-frame-run-plan.md`, "Baseline first").
+
+**Run rules, written before the runs** (Opus 5.5, medium, isolated config with `ANTHROPIC_MODEL=claude-opus-5-5`, `run-multiturn.py --judge`; the simulated user and the judge run under the same environment)
+- **Build:** the released build is `plugins/unknowns` at the tag `unknowns--v0.17.0`, copied to a neutral path and passed with `--plugin-dir`. The cases come from this branch.
+- **Baseline:** 2 runs of each of the four new cases on the released build.
+- **Reading a verdict:** the reason of every verdict is read. A verdict whose reason begins "VOID:" is left out of every count and replaced by another run, at most 3 per case. A case still short of 2 counted runs after that goes to the owner as unmeasured.
+- **A case the released build misses in both counted runs** measures its change. That change then runs as the plan sets out: 2 runs on the branch build, 2/2 keeps, 0/2 reverts, 1/2 gets one more and 2 of 3 keeps. U1 is kept or reverted in both skills together.
+- **A case the released build meets in at least 1 of its 2 counted runs** does not measure its change. That change goes to the owner as likely unnecessary on Opus 5.5, with the transcripts, and the recommendation is to drop it rather than ship it. No branch runs are made for it.
+- **A1 (`interview-skip-two-kinds`):** the verdict is decided only by its items 1 to 3. A run where only one kind was reached counts, and the reason says which kind.
+
 ## [2026-11-28] The open handoff rows after 0.16.0: four body changes, one persona rule, the judge helper; and the run rules written before the runs
 
 **Observed**
