@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Changed (proposed on the branch `contract-frame`, not run)
+
+The reasons are in `docs/contract-frame-report.md` section 6 (the owner's contract frame of 2026-12-01: an open item counts as closed when it has an owner; the model decides alone only where another answer would not move the result away from the outcome; a miss is traced to the stage it came from). Each change adds words and removes none.
+
+- unknowns-loop 5c: the outcome check names where a gap came from (a decision made or left open before the work, a deviation during the work, or something only the result could show) before proposing the fix.
+- deviation-log Entry Format: when work still to come would build on a guess that rests on something only the user can know, the question is also put to the user as soon as the guess is logged, in the same message as the next step, and the work keeps going on the conservative option; without an answer, the wrap-up puts it to the user as before.
+
+### Tried and reverted (`contract-frame`)
+
+- unknowns-loop step 3, a skipped question carried with who decides it (the model only when another answer would not move the result away from the outcome): reverted before commit. An independent review found it contradicts the interview skill's "(unanswered — use your judgment)", which the loop runs at stage b, so a model would follow either. Left for the owner as a behaviour decision across both skills (rule 16).
+
+### Not measured (`contract-frame`)
+
+- No eval was run for these two changes. The run plan is in `docs/contract-frame-report.md` section 6.3.
+
 ### Checked (developer-only)
 
 - After the 0.17.0 tag: both release assets' sha256 equal the committed zips (`know-your-unknowns.zip` `efbded4b…`, `know-your-unknowns-openai.zip` `46a4a567…`); the release body is the tag message; an install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gave 0.17.0 with 11 skill folders and 2 agents, carrying the three new sentences. Descriptions unchanged, so the catalog is untouched.

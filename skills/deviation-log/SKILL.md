@@ -49,7 +49,7 @@ Deviation entry — two blocks that do **not** carry equal weight. Fill Observed
 
 When context does not say which alternatives were weighed, fill **Alternatives considered** with the plausible options you can name, each with why it loses here, marked *(inferred, not stated)*. If no other option was viable, say why. A bare "none" or "not recorded" leaves the field unfilled. Attributed is hypothesis already, so a marked inference stays honest, and a reviewer can challenge the choice only against named alternatives.
 
-When the choice rests on something only the user can know (their priorities, a person's preference, a local rule), name it in **Risk/follow-up check**: the conservative option was your guess, and the wrap-up puts it to the user.
+When the choice rests on something only the user can know (their priorities, a person's preference, a local rule), name it in **Risk/follow-up check**: the conservative option was your guess, and the wrap-up puts it to the user. When work still to come would build on that guess, also put the question to the user as soon as you log it, in the same message as your next step, and keep going on the conservative option; without an answer, the wrap-up puts it to the user as before. A guess that later work builds on costs that work when the user overturns it only at the wrap-up.
 
 A **Discovery** is the lighter entry, one line in the same file: the territory differs from what the plan assumed and no decision is needed yet. Log what was assumed / what is true.
 

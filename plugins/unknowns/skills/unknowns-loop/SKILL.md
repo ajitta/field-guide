@@ -52,4 +52,4 @@ With strong models the bottleneck is keeping the **map** (the plan) matched to t
 
    b. When you largely produced the work, the **quiz** skill, so the user can explain the work in a handoff; when reviewers or stakeholders must approve the work, the **buy-in** skill.
 
-   c. **Outcome check**, with the user: ask whether the result achieved the outcome from step 2, not only whether it meets the done criteria. Name any gap between the result and the outcome, and what would close it, and let the user decide whether the work is finished. The check is a short exchange in the conversation.
+   c. **Outcome check**, with the user: ask whether the result achieved the outcome from step 2, not only whether it meets the done criteria. Name any gap between the result and the outcome, where it came from (a decision made or left open before the work, a deviation during the work, or something only the result could show), and what would close it, and let the user decide whether the work is finished. The check is a short exchange in the conversation. The source of a gap decides what kind of fix closes it, so name the source before proposing the fix.
