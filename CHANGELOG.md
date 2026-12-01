@@ -4,22 +4,20 @@
 
 ### Changed (proposed on the branch `contract-frame`, not run)
 
-The reasons are in `docs/contract-frame-report.md` section 6 (the owner's contract frame of 2026-12-01: an open item counts as closed when it has an owner; the model decides alone only where another answer would not move the result away from the outcome; a miss is traced to the stage it came from). Each change adds words and removes none.
+The reasons are in `docs/contract-frame-report.md` section 6 (the owner's contract frame of 2026-12-01: an open item counts as closed when it has an owner; the model decides alone only where the outcome is reached whichever answer is given; a miss is traced to the stage it came from). The run plan is `docs/contract-frame-run-plan.md`.
 
+- interview Final Deliverables: each skipped question is marked by who decides it, "(unanswered — use your judgment)" when the outcome the user is after is reached whichever answer is given, otherwise "(unanswered — ask the user when the work first builds on it)"; the included sentence for the work asks it then, in the same message as the next step, with the conservative option standing in, and makes a second skip the model's call, marked in the deviation log. The closing line names both marks. Owner's decision of 2026-12-01 to apply one test in both skills.
+- unknowns-loop step 3: a skipped question is carried with who decides it, by the same test; the user's is asked again when a later stage or the work first builds on it; a second skip makes it the model's call, marked in the deviation log.
 - unknowns-loop 5c: the outcome check names where a gap came from (a decision made or left open before the work, a deviation during the work, or something only the result could show) before proposing the fix.
-- deviation-log Entry Format: when work still to come would build on a guess that rests on something only the user can know, the question is also put to the user as soon as the guess is logged, in the same message as the next step, and the work keeps going on the conservative option; without an answer, the wrap-up puts it to the user as before.
+- deviation-log Procedure step 2: when an entry's choice rests on something only the user can know, later work builds on it, and the user has not already left it to the model, the question also goes to the user in the same message as the next step, and the work keeps going on the conservative option; without an answer, it goes to the user again at the wrap-up.
 
-### Tried and reverted (`contract-frame`)
+### Checked (`contract-frame`, developer-only)
 
-- unknowns-loop step 3, a skipped question carried with who decides it (the model only when another answer would not move the result away from the outcome): reverted before commit. An independent review found it contradicts the interview skill's "(unanswered — use your judgment)", which the loop runs at stage b, so a model would follow either. Left for the owner as a behaviour decision across both skills (rule 16).
+- One independent reviewer read every change against the released text three times (first reading, the fixes, the fixes again); its findings that would make a model act wrongly were fixed, the rest are listed in the report's section 6.2. Package tests and both strict validations pass.
 
 ### Not measured (`contract-frame`)
 
-- No eval was run for these two changes. The run plan is in `docs/contract-frame-report.md` section 6.3.
-
-### Checked (developer-only)
-
-- After the 0.17.0 tag: both release assets' sha256 equal the committed zips (`know-your-unknowns.zip` `efbded4b…`, `know-your-unknowns-openai.zip` `46a4a567…`); the release body is the tag message; an install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gave 0.17.0 with 11 skill folders and 2 agents, carrying the three new sentences. Descriptions unchanged, so the catalog is untouched.
+- No eval was run. Runs need the owner's device: Claude Code in the cloud workspace used for this work is not signed in.
 
 ## 0.17.0 — 2026-11-28
 
