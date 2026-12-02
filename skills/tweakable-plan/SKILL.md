@@ -1,62 +1,62 @@
 ---
 name: tweakable-plan
 description: >
-  The tweakable plan — decisions most likely to change come first, with alternatives, for
-  any work. Use only if the user says "unknowns" or "tweakable plan" or an unknowns skill
-  calls it.
+  The tweakable plan — a plan that leads with the decisions the user is most likely to
+  change, with alternatives. Use only on "tweakable plan" or when the unknowns skill runs
+  it.
 ---
 
-# Tweakable Plan — sorted by tweak likelihood × blast radius
+Before the work starts, the user has seen every decision in its plan that they might want to change, ahead of everything that follows from those decisions, and has approved the plan as it stands after any change of theirs. A plan is read from the top and often not to the end, and one laid out in the order the work is done buries the choices that matter under the steps that follow from them, so a wrong choice is found when the work built on it is already there. That is also the measure of when a plan document earns its reading: a decision is worth a review document where the user might still change it on seeing it and other parts of the work are built on it, so that changing it afterwards costs that work. Where the work holds no such decision, however much rests on the work, the reply is a short plan and not the document, with a line saying that the work holds no decision worth a review document; where you cannot tell, it is the document.
 
-This skill serves what neither the user nor you know yet, and surfaces both sides' unknowns.
+## What it works from
 
-When you and the user both seem to understand the request, do it without this method: if its result carries weight (it ships, is sent or is hard to undo), first read back in 2–3 lines the request as you understand it, the assumptions you are making and what outcome counts as done, as the whole reply, and do it once the user confirms; a self-evident request (fix a typo) needs no read-back. When the read-back exposes a mismatch, route by who does not know: the user → the **teach-me** skill; you → the **interview** skill; neither of you → the **blindspot** skill. A misread weighty request costs the work built on it; a read-back costs one exchange.
+The request or spec in the user's words, with everything they have said about it. The material it points to, read first. What has already been found, decided, left open and left unanswered, in this conversation or in what an earlier skill returned, taken with its marks: whose each thing in it is and how each fact in it is known. Their answers and the changes they ask for.
 
-A plan's purpose is to **pull the points where the user would intervene forward**, not to list steps in execution order. Even if the user stops reading partway down, they have already seen every decision that matters. The plan ends at the user's approval; on change requests, revise the named items and every item that builds on them and show the plan again. The work starts from the approved plan.
+## What bears on how you plan
 
-## Iron Rules
+Which decisions lead, how many alternatives, what to ask and how long the plan is is yours to judge from what follows and from this work.
 
-1. **Execution order ≠ presentation order.** Present by tweak likelihood × blast radius; execution order appears only as a number on each item.
-2. Every decision carries **considered alternatives** — a decision without alternatives cannot be reviewed.
+A plan is for bringing forward the points where the user would step in, so the order it is read in is not the order the work is done in. What puts a decision near the top is how likely the user is to change it and how much of the work is built on it: the things other parts are built on (in code, the data model, the migration approach, a dependency; elsewhere, the form of the thing, the method, the audience) come before the things that follow once those are set, and the order of doing is carried by a number or a line on each item.
 
-## Procedure
+A decision shown without what it was chosen over cannot be reviewed, only accepted. The option taken, the alternatives not taken with why, and what else would change if the decision changed are what let the user move it.
 
-1. Confirm the spec from the text the user gave with the request or after the skill name plus the conversation context (the **blindspot** skill's findings, the **interview** skill's decisions).
+Without what the work is for and what counts as done, nobody can judge whether the plan serves them. The request as worded is the job, and the job quoted back as the outcome stops short of what the user is after.
 
-   a. With no request text, that context is the whole input.
+A plan the user can react to draws out their decisions faster than questions asked in the abstract. So what only they can decide need not hold the plan back: wherever a choice can sensibly be made without them, the plan makes it, marks it as its own and shows what it was chosen over, and only where none can does the matter stand as a question, with what their answer would change.
 
-   b. When the spec has big gaps, suggest the **interview** skill and plan in the same reply, listing each gap under **Your own unknowns** in step 2; the plan does not wait for an answer to the suggestion.
-2. **Done criteria first**: the document opens with one line stating the outcome (what the user is ultimately after), the done criteria, what already works and must not break, and the allowed cost and change scope, filled from context (quote the **unknowns-loop** skill's step 2 when it ran). Write "not set" for any part the context does not give, and ask the user for it in the same reply. Every version of the plan you show, a revision included, keeps all parts of this line, with "not set" on each part the conversation has still not given. Without done criteria, nobody can judge whether the work conforms.
+What the plan fills in is yours until the user confirms it. A choice of yours that sits unmarked among the routine items reads as settled and gets no review, and one that stands beside their decisions reads as theirs.
 
-   **Your own unknowns**: say what you do not know about the user's situation, what you are assuming, and what you cannot check, and ask the user to fill or correct them.
-3. **Size gate**: what the work holds decides the reply:
+What the user has already decided is not a choice to offer back to them with alternatives; it stands as theirs. What they only assume is not a fact to build on until it has been checked: the part that rests on it comes after a check of it. What they left open on purpose is still theirs to settle, and a plan that picks for them has settled it. Two decisions of theirs that cannot both hold are theirs to resolve, and the plan shows where they collide.
 
-   | The work holds | The reply |
-   |---|---|
-   | No decision the user might want to change (in code, e.g. ≤2 files and no schema, interface or UX-contract decision; elsewhere, e.g. one step with a fixed format, date and budget) | Say it needs no tweakable plan (for code, it suits native plan mode), and reply with only the opening line from step 2, the questions from step 2 (your own unknowns included), and the steps in execution order, one line each. The reply holds nothing from steps 4–7. |
-   | Otherwise (a decision the user might want to change, or you cannot tell which) | The document: its opening from step 2, then steps 4–7. |
+The thing other parts are built on is easier to judge as itself (the schema, the outline, the table) than in a sentence about it.
 
-   Work as small as the first row has no decision worth a review document.
-4. Split work into items of two types:
+Every plan has a part that rests on the thinnest evidence. Named where the user looks first, it gets their eye; unnamed, it reads as firm as the rest.
 
-   | Item type | Covers | Trait |
-   |---|---|---|
-   | **Decision items** | what other parts build on, e.g. in code: schema/data model, public interfaces (API, types), UX contracts, dependency choices, migration approach; elsewhere: format, venue, method, budget split, who is involved | high blast radius if changed |
-   | **Mechanical items** | e.g. CRUD, wiring and boilerplate in code; bookings, mailings and formatting elsewhere | follow automatically once the decisions are set |
-5. Order and fill the decision items.
+A change to one decision reaches every item built on it, whether or not the user names them, and a plan approved after a change is approved as a whole only if it was shown as a whole.
 
-   a. **Sort decision items by tweak likelihood × blast radius** and place them first, ahead of the mechanical items.
+## What it returns
 
-   b. Give every decision item, the last as fully as the first, these labeled lines: chosen option / alternatives considered, lettered A, B, …, + why rejected / scope affected if this decision changes / **verification method** / **what breaks if this is wrong**. A decision missing a line cannot be reviewed on that line.
+The plan stands in the conversation, unless the user names a file for it.
 
-   c. Render the central artifact others build on as an **annotated artifact**: every new or changed public type or schema as annotated code in code work; otherwise the budget table, run sheet, survey instrument or outline itself. Add numbered notes, one per choice worth arguing with, each naming the alternative it beat.
-6. Put mechanical items at the back, each with a 1-line summary and its verification, and the details below them.
-7. Flag the weakest part, then close.
+**The document**, where the work holds a decision worth a review document or you cannot tell.
 
-   a. Flag the **weakest part of this plan** (the decision resting on the thinnest evidence).
+At its head, what the work is for, what counts as done, what has to stay working and what may be spent or changed, each in the user's words, or as the plan's assumption or a question to them where they have not said; and the part of the plan that rests on the thinnest evidence.
 
-   b. Close with **2–3 pre-written reply lines**: the highest-leverage tweaks, ready to copy, edit, and send.
+Then the decisions, those most likely to change and most built on first, ahead of what follows from them, each with its place in the order the work is done. Each stands as the kind it is:
 
-## Output
+- **Decided by them, or stated by them as something they are sure of:** theirs, in their words, with their reason where they gave one and with what in the plan is built on it; not offered back as a choice. Where two of their decisions cannot both hold, the collision is put to them as theirs to resolve.
+- **Chosen by the plan**, which includes a matter nobody asked them about and one they left unanswered: marked as the plan's, and as unanswered where it was asked, with the option taken, the alternatives not taken and why, and what would change with it.
+- **Open, and only they can settle it:** a question to them, with what their answer would change.
+- **Assumed by them:** with what was found about it and how that is known, or as not checked; where it is not checked, the part of the plan that rests on it comes after a check of it.
+- **Left open by them on purpose:** still open, with their reason and, where they said it, who settles it and when; the plan is laid out so that any answer can follow, or says which items wait for it.
+- **Found, by you or by an earlier skill:** with how it is known; where it is not checked, a check is placed before the part that rests on it.
 
-Each numbered decision item lists lettered alternatives and asks for **approve / request-change**; selections assemble into a reply like "item 3 → alternative B, rest approved", with mechanical work after the decisions; a missing pick is undecided.
+Where the decisions share something the rest is built on, it is shown as itself, with a note on each choice in it.
+
+Then what follows once the decisions are set, briefly, in the order the work is done.
+
+It ends by asking the user to approve the plan or say what to change, and what they say nothing about stays the plan's.
+
+**The short plan**, where the work holds no decision worth a review document: what the work is for, what counts as done and the steps in the order they are done, with the line saying why it is short. What the user did not say stands in it as your assumption or a question, as in the document, and a mark an earlier skill gave is kept. It has none of the document's other parts, and it waits for the user's word as the document does.
+
+Either has returned when the user has approved it as it stands after their last change, or has passed it over. A change is answered with the whole plan shown again, revised in the items they named and in every item built on them, and it needs their word as the first did. Where there is no user to answer, the plan stands as shown, with its questions open and its own choices marked. None of the work is done here: it starts on their word from the plan they approved.

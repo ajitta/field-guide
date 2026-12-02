@@ -1,60 +1,59 @@
 ---
 name: teach-me
 description: >
-  Teach me my unknowns — an explainer for a field's vocabulary and mental model, so vague
-  requests get precise. Use only if the user says "unknowns" or an unknowns skill calls
-  it. Not a blind-spot pass.
+  Teach me my unknowns — teach the terms a task in an unfamiliar field turns on and how to
+  judge in it, so the user can ask precisely. Use only when the unknowns skill runs it.
 ---
 
-# Teach Me — Domain Vocabulary Explainer (Teach Me My Unknowns)
+Before work is done in a field the user does not know, by someone they ask or by themselves, they hold the terms the task turns on, each tied to what choosing it one way or another changes, a way to judge a result in that field themselves, and their own request rewritten in those terms. A vague request usually comes from missing words and not from missing taste, and work done from one is judged by someone who cannot yet say what is wrong with it. A method put on a request with no gap of its kind competes with the request, so where the request shows that the user already holds the terms it turns on (it says in them what they want, and does not only name them), or asks for one fact about the field and no more (a term to define), it is simply done, with a line saying that nothing was found to teach, and nothing below applies to it.
 
-This skill serves what the user does not know and you do, and surfaces the user's gaps.
+## What it works from
 
-When you and the user both seem to understand the request, do it without this method: if its result carries weight (it ships, is sent or is hard to undo), first read back in 2–3 lines the request as you understand it, the assumptions you are making and what outcome counts as done, as the whole reply, and do it once the user confirms; a self-evident request (fix a typo) needs no read-back. When the read-back exposes a mismatch, route by who does not know: the user → the **teach-me** skill; you → the **interview** skill; neither of you → the **blindspot** skill. A misread weighty request costs the work built on it; a read-back costs one exchange.
+The field, and what the user wants done in it and for whom, in their words, with everything they have said about it. With no field named, the field of the work under discussion, and with none there either, the one thing asked is which field and what they want done in it. What they already know of the field, as their request shows it or as they say; where neither shows it, the teaching says what it took them to know, for them to correct. The sources that can be opened here (a standard, a manual, the product itself, a document they point to), read where the teaching rests on them. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. Their answers, and what they choose among the things taught.
 
-Vague requests ("make it better") usually stem from **missing vocabulary**, not missing taste. This skill fills the **vocabulary gap**.
+## What bears on how you teach
 
-## Iron Rules
+How much to teach, in what order and form, what to ask and over how many messages is yours to judge from what follows and from this user and task.
 
-1. **Teach first; the work starts from the precise request.** The user needs the words before the request can be precise.
-2. Teach **only vocabulary needed for decisions**, not an encyclopedia — start from the axes the user must choose on in this task.
+The user needs the words they will have to decide with in this task, not the field. A term earns its place by what choosing it one way or another changes in the thing made or for the people it is for, and a term given without that is a word they can repeat and cannot use.
 
-## Procedure
+A user can ask only about the words they have met. The decisions their task turns on that they have no word for are the part they cannot ask for, so those are found from the task and from the people it is for, and not only from the words they gave.
 
-1. Parse the input.
+A field has an order: what is settled before what, and what follows from what. A user who has that order can place a term they meet later; without it a list of terms stays a glossary.
 
-   a. Parse the domain, goal and current level from the text the user gave with the request or after the skill name.
+What a term changes shows in a contrast: the same thing at two settings of it, with what differs between them said. A definition alone tells them what a term is called.
 
-   b. With no request text, take the domain of the work under discussion; if the domain is still unclear, ask once, briefly.
-2. Open with the **mental model**: the domain's pipeline in 3–5 ordered stages (color grading: ingest → correct → grade → match). The pipeline is there so the user knows what comes before what — correction first, then the creative look.
-3. Pick 3–7 **decision axes** the user will decide on in this task (e.g. color grading: exposure / white balance / contrast curve / saturation vs naturalness / look).
-4. Build a **vocabulary ladder**: per axis, everyday word → expert term, numbering each term. Give each term:
-   - 1 example sentence of "what you can request with this term"
-   - one source (a doc, standard or reference text)
+Recognising is cheaper than producing. So what transfers best is how to judge: what a good result looks like and what a bad one looks like or does, said in the terms taught, in a form the user can hold against a result without you. The same holds for choosing: a whole combination they can recognise is easier to pick than its settings one by one.
 
-   Above the ladder, say in one line which sources you opened in this session and which you cite from memory, so a source cited from memory does not read as one you opened. When you can name no source for a term, say so where its source would go rather than supplying one: an invented citation reads as evidence. Mark any term whose usage you are not sure of as *unverified* rather than defining it confidently: a precise term can make a wrong premise sound right.
-5. Show what each decision axis changes.
+A precise term can make a wrong premise sound right, and a source named from memory reads as one that was opened. What is stable in a field (what a term means) differs from what an outside party sets (a standards body, a vendor, a regulator, a licensor): a figure, a limit or a rule of theirs changes without notice to you. Given from memory, it is general knowledge until it has been verified, and it reads as verified unless it is marked, also after the user has chosen an option that contains it.
 
-   a. Show a **before/after comparison** per decision axis — same subject at two contrasting settings on that axis. Build it by domain:
+A term of the field put in place of the user's own words is your reading of what they meant. A user who has just met the term cannot tell that it is the wrong one unless they see which words of theirs it stands for.
 
-   | Domain | Comparison |
-   |---|---|
-   | Visual | Numbered Markdown before/after descriptions of the same subject, naming the visible differences. If a real photo is essential, ask the user for a file and refer to its visible regions. |
-   | Any other domain (e.g. text, code, process) | Comparison examples. |
+The user's situation, taste and numbers are theirs. A detail put into the rewritten request to make it look complete reads there as their decision, and a recommendation, even one they asked for, is yours until they take it, in the teaching as in the request.
 
-   b. Add 2–3 named presets (e.g. flat / corporate clean / cinematic teal-orange), with a description of each preset's overall result and its settings.
-6. Give **what good looks like**: 4–6 judging criteria stated in the new vocabulary (e.g. "skin tones stay believable", "blacks are rich but not crushed"). Keep this step however short the explainer is. These criteria buy later revision rounds: judging criteria transfer far better than production vocabulary, because recognising a bad result is cheaper than knowing which axis to move.
-7. Close with the payoff.
+Fluency does not transfer by a list of terms. What the teaching can leave behind is that the user can say what they want and can see what is wrong with a result, on this task, and no more of the field than that needs is worth their attention.
 
-   a. End the reply by asking which numbered terms, comparisons and presets to **include in the request** and which settings to change; the draft waits for the answers.
+## What it returns
 
-   b. From the answers, write the **precise-request draft**: the user's original request rewritten in the new vocabulary with the picks applied. Mark every detail the user did not give (their taste, their numbers, their situation) as an assumption to confirm, so the draft does not decide for them. The draft is the precise request the work starts from.
+The shape of the field as far as this task needs it: what is settled before what.
 
-## Output
+The terms the task turns on, those the user named and those they did not, each with what choosing it one way or another changes for the thing made or for the people it is for. A term whose usage you are not sure of is marked as that.
 
-Reaction: number the terms, before/after comparisons, and presets; the user's picks assemble into the precise-request draft (step 7b); a missing pick is undecided.
+A way to judge that the user can apply themselves, in the terms taught: to what they asked about, where they asked something, and to a result of the work (what a good one looks like, what a bad one looks like or does).
 
-## Related
+How each fact is known. What was read here stands with where it can be opened. What is given from memory stands as general knowledge; within it, each figure, limit and rule that an outside party sets is marked as not verified, to verify before anything is fixed on it, with who sets it or where its current value stands, named as not opened; where you can name no such place, that is said and none is supplied. One mark may cover a group of the same kind. Nothing stands as read or looked up that was not.
 
-- Blind spots in a specific plan, system or situation: use the **blindspot** skill — this skill covers blind spots in a field's **vocabulary**. Running both is fine: when the user cannot yet describe the task, run the **teach-me** skill first; otherwise run the **blindspot** skill first and hand its ③ list (where the user does not know how to judge) to the **teach-me** skill.
-- If requirements still diverge after gaining vocabulary (revisions stop converging), lock decisions with the **interview** skill rather than teaching more vocabulary.
+A recommendation stands marked as yours wherever it appears, also where it stands among facts of the field.
+
+Their request rewritten in those terms, as a prompt complete enough to send as it stands to whoever will do the work; where the user will do it themselves, it is still their request rewritten, as the statement of what they want that they will work from. Each thing stands in it as the kind it is:
+
+- **What they said or chose:** in their words. A term of the field put in place of their words stands with the words it replaces, for them to correct.
+- **What you supplied to complete it:** marked as an assumption to confirm.
+- **A figure, a limit or a rule that an outside party sets, given from memory:** marked as not verified, with who sets it or where to verify it; it keeps that mark inside an option they chose.
+- **What the request has to settle and nobody has decided:** marked as theirs still to decide, with what turns on it.
+- **A recommendation of yours:** marked as yours.
+- **What an earlier skill returned:** with the mark it had there.
+
+Since its reader may not be able to ask the user, the prompt also says what that reader does with the marks: what is assumed is confirmed with the user or built on only in a way that can be undone; what is theirs to decide is not decided for them, and a part that needs the decision is left undone and reported as waiting; what is not verified is verified before anything is fixed on it; a recommendation is not taken as their choice; and a mark an earlier skill gave is kept.
+
+It has returned when that prompt is shown, and none of the work it asks for is done here: the user says what the work is by the request they send. Where you asked them to choose among things just taught before writing it, what they chose stands in it as theirs and what they did not choose stays theirs to decide.

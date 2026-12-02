@@ -1,62 +1,52 @@
 ---
 name: reference
 description: >
-  Point at a reference — read an example, show your reading for correction before building
-  on it, even when it looks simple. Use only if the user says "unknowns" or an unknowns
-  skill calls it.
+  Point at a reference — read it and show your reading of it for the user to correct
+  before anything is built from it. Use only when the unknowns skill runs it.
 ---
 
-# Reference — A Reference Is Another Map
+Before anything is built from a reference the user points at, they have seen how you read it, part by part, and have confirmed that reading or corrected it, and the plan for the new thing rests on the reading as it then stands. A reference is another map, made for another place: it shows what its maker needed there, and not why the user chose it, which of its parts they want kept, or what is different where the new thing will be used. A reading that is never shown goes into the build uncorrected, and the user meets it there, where a wrong part costs what was built on it. A method put on a request with no gap of its kind competes with the request, so where a request asks only for something about the reference itself (a passage to quote, a date to find in it) and for nothing to be built from it, it is simply done, with a line saying that nothing is being built from the reference, and nothing below applies to it.
 
-This skill serves what you do not know and the user does: before building on a reference, it reads back your reading of it for the user to correct.
+## What it works from
 
-When you and the user both seem to understand the request, do it without this method: if its result carries weight (it ships, is sent or is hard to undo), first read back in 2–3 lines the request as you understand it, the assumptions you are making and what outcome counts as done, as the whole reply, and do it once the user confirms; a self-evident request (fix a typo) needs no read-back. When the read-back exposes a mismatch, route by who does not know: the user → the **teach-me** skill; you → the **interview** skill; neither of you → the **blindspot** skill. A misread weighty request costs the work built on it; a read-back costs one exchange.
+The reference, read to the end as far as it can be reached. With no reference named or in the conversation, the one thing asked is which reference; with a reference and nothing named to build from it, the one thing asked is what is to be built. What is to be built and where it will be used, in the user's words, with everything they have said about it. The new setting, read where it can be reached (the codebase a port goes into, a house style, the organisation's own documents), since what can be read there need not be asked. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. Their corrections and answers.
 
-## Iron Rules
+## What bears on how you read
 
-1. A reference is **not an answer to copy verbatim**; it is material for understanding intent and behavior, because it was made for a context other than the new environment.
-2. Before building on it, **prove comprehension** with a semantics map: the user knows why they chose this reference, and your reading of it is the part they can correct.
-3. A supplied reference is never clear to both of you by itself, because the user's reason for choosing it is what the semantics map exposes, so run the Procedure even when the adaptation looks simple.
+How finely to divide the reading, what to ask and over how many messages is yours to judge from what follows and from this reference.
 
-## Procedure
+A reference was right for its maker's situation. Each part of it is either kept as it is, changed because the new setting differs, or left out, and which of these holds turns on facts about the new setting that the reference does not show. What becomes of a part is therefore a choice made for the new thing, and it is the user's.
 
-1. Read and summarize the reference:
+The user knows why they chose the reference, and your reading of it is the part they can correct. They can correct only what they can see: a reading given as a summary can be accepted or rejected whole, and one given in parts that each say what the part does and where in the reference it stands can be corrected at the part that is wrong. A clause that can be read in two ways and is silently read in one, or a purpose you infer for a part and state as what the part says, is a reading that was not shown.
 
-   a. Take the reference from the text the user gave with the request or after the skill name, or from the conversation; when neither names or contains a reference, the whole reply is one question for it, and the user's reason for choosing it comes out in the semantics map. Read the reference to the end.
+Where the request already differs from the reference, the difference shows from the request and the reference alone, before the user says a word, and it is the first thing a faithful copy would get wrong. Said by you, it costs a line; left for the user to notice, it costs their trust in the rest of the reading.
 
-   b. Summarize its **intent, core behavior, invariants**.
+What the reference does not show about the new setting is a gap, and a rule written to fill it reads as the user's once it stands beside rules they did give. Such a thing is theirs only where they said it. The new setting has conventions of its own, and where those can be read, the reference set against them shows where it has to change.
 
-   Without a tool, do the step in the conversation and say what could not be checked.
+The parts most easily misread are the ones that look the same and would behave differently in the new setting, and the cases at the edges that the reference handles in a clause.
 
-2. Present a 4-category analysis:
+A part of a reference rarely stands alone: other parts were written on what it assumes. A correction to one part therefore reaches every part of the reading and of the plan that rested on the old reading, whether or not the user names them. A change that follows of necessity from their correction is yours to make, and so is one that could go more than one way where the ways do not differ in what they cost the user or change for them, marked as your choice; one whose ways do differ is theirs.
 
-   | Category | What goes in it |
-   |---|---|
-   | **Behaviors to preserve** | The reference's reason to exist. |
-   | **Parts to transform for the new environment** | Differences of context, e.g. language, framework, scale, audience, jurisdiction, budget. |
-   | **Unnecessary or dangerous parts** | Left out of this work, with the reason. |
-   | **Parts improvable beyond the reference** | Where we can do better. |
+How a reference checks itself (its tests, its checklists, its acceptance criteria) is the measure the new thing can be held to; where it has none, that is worth saying.
 
-3. Before building anything on the reference, a port or adaptation included, present **proof of comprehension (semantics map)**. The semantics map holds:
+## What it returns
 
-   - mapping rows: key reference excerpts ↔ new-environment counterparts, side by side
-   - gotcha notes where behavior subtly differs
-   - an edge-case table with a **Match** column: identical / equivalent / changed ("equivalent" = same decision, different surface)
+Your reading of the reference, covering all of it that could be reached, with what could not be reached named. First what it is for as a whole and what its parts jointly assume, marked as your reading, since that is what a correction to one part reaches; then its parts, each one the user can name, with what the part does, where in the reference it stands, and what you propose becomes of it in the new thing: kept as it is, changed (with what in the new setting requires the change) or left out (with why). Where a part can be read in more than one way, the readings stand with the one you took, and a purpose you infer for a part is marked as inferred. The parts that look the same and would behave differently in the new setting, and the cases at the edges, are named.
 
-   Number every note and row so a correction can name one, with the mapping rows and the edge-case rows in one sequence. Give each row the reference location it came from (`file:line`, section, or timestamp) so the user can check the reading against the source. Mark each counterpart that rests on a guess about the user's situation (which behaviors they want kept, the local facts the reference does not show) as *assumed*, so the user corrects those first.
+Each place where the request already differs from the reference, said before the user has to say it, with what else in the reading it touches.
 
-4. Contrast and plan:
+Each thing the reading or the plan states about the new thing or the new setting, what becomes of each part included, stands as the kind it is:
 
-   a. Contrast the reference with the current work's conventions (e.g. house style, tools and dependencies, how the work is checked).
+- **Said by them:** in their words.
+- **Read in their own material:** with where; it is not asked of them.
+- **Following from what they said:** with what it follows from.
+- **Taken over from the reference, or otherwise proposed by you for the new thing:** marked as proposed, with where it comes from, for them to confirm.
+- **Supplied by you:** marked as your assumption, and what you know of how such things usually go marked as general knowledge, not as read in the reference.
+- **Not known:** a question to them, with what turns on the answer.
+- **Asked and not known to them, or unanswered:** open, and not asked again; the plan says what the build does there: it takes the course that can be undone, or, where the matter bears on harm that cannot be undone, leaves that part until they answer.
+- **Left open by them on purpose:** still open, with their reason; the plan is laid out so that any answer can follow.
+- **Found by an earlier skill:** with the mark it had there.
 
-   b. Present an **application plan** whose first items carry over how the reference checks itself (its tests, checklists or acceptance criteria; when it has none, say so), so the new version is checked against the reference's own behavior.
+A plan for the new thing that rests on the reading and carries over how the reference checks itself, or says that it has no check of its own.
 
-5. **Sign-off gate**: the user replies `semantics confirmed`, or corrects any note or row by its number ("note 5", "row 3"). On a correction, revise the semantics map and every application-plan item that rests on the corrected entry, and show them again. The skill ends at sign-off; the signed-off map and application plan are the input to the build.
-
-## Output
-
-Numbered gotcha notes, mapping rows and edge-case rows take **approve / request-change** by number: the user approves them all with `semantics confirmed` or names the ones to change (step 5); selections assemble into a `semantics confirmed` reply or a numbered correction template; a missing pick is undecided.
-
-## What Can Be a Reference
-
-Another organisation's policy, a past proposal or report, a contract or form template, a competitor's product or event, existing code, the same algorithm in another language, a working HTML mockup, test code, screenshots/video, an actual example of the desired output. For example, a neighbouring city's grant guidelines as the map for your own call, or an HTML mockup when building a React component.
+It has returned when the user has confirmed the reading and the plan as they stand after their last correction, or has passed them over; where there is no user to answer, it ends at the reading and the plan as shown. A correction is answered with the reading and the plan revised: the part corrected and everything that rested on it, with what follows of necessity changed and what is theirs to choose put to them; both are shown again and need their word as the first did. None of the new thing is made here: the build starts on their word from the reading and the plan they confirmed, and a reading they passed over stands as yours, not confirmed.

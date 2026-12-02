@@ -44,10 +44,6 @@ class PackageTest(unittest.TestCase):
         # Only the Claude Code keys of claude-code/skill-frontmatter.json go beyond the spec.
         self.assertEqual(extra, {name: sorted(keys) for name, keys in pkg.claude_code_frontmatter().items()})
 
-    def test_unknowns_loop_runs_only_by_name_in_claude_code(self):
-        text = (ROOT / "plugins" / "unknowns" / "skills" / "unknowns-loop" / "SKILL.md").read_text(encoding="utf-8")
-        self.assertEqual(pkg.frontmatter(text)[0].get("disable-model-invocation"), "true")
-
     def test_claude_code_frontmatter_rejects_bad_entries(self):
         from unittest import mock
         files = {"skills/x/SKILL.md": b"---\nname: x\ndescription: d\ndisable-model-invocation: true\n---\nbody\n"}

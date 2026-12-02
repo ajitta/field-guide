@@ -1,5 +1,5 @@
-"""Guard the 0.12.0 skill renames: `loop` -> `unknowns-loop`, `notes` -> `deviation-log`,
-`plan` -> `tweakable-plan`.
+"""Guard the 0.12.0 skill renames: `loop` (then `unknowns-loop`, and since 1.0.0 the
+`unknowns` skill), `notes` -> `deviation-log`, `plan` -> `tweakable-plan`.
 
 A bare `loop` belongs to Claude Code's built-in interval runner, `notes` did not say
 what it logs, and a bare `plan` collides with native plan mode and other plugins' plan skills. Once renamed, an old name that creeps back into a skill body, an eval, a
@@ -11,8 +11,7 @@ Asserted:
     (`unknowns:loop`, `/unknowns:notes`, `**loop** skill`, `skills/notes/`,
     `trigger-en-loop`, a `"loop":` key ...)
   * the trigger words users actually say survive in the descriptions:
-    "unknowns loop" in unknowns-loop, "implementation notes" in deviation-log, "plan this" in
-    tweakable-plan
+    "deviation log" in deviation-log, "tweakable plan" in tweakable-plan
 
 Exempt: CHANGELOG.md and IMPLEMENTATION_NOTES.md (dated records), and docs/ except
 the files that describe the current plugin (CURRENT_DOCS), because the dated reports
@@ -27,7 +26,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RENAMES = {"loop": "unknowns-loop", "notes": "deviation-log", "plan": "tweakable-plan"}
+RENAMES = {"loop": "unknowns", "notes": "deviation-log", "plan": "tweakable-plan"}
 CURRENT_DOCS = {"docs/trigger-matrix.md", "docs/index.html", "docs/handoff.md",
                 "docs/skill-authoring-guide.md", "docs/README.md", "docs/talk-source.md"}
 EXEMPT = {"CHANGELOG.md", "IMPLEMENTATION_NOTES.md", "tests/test_renamed_skills.py"}
@@ -92,7 +91,6 @@ class RenamedSkillsTest(unittest.TestCase):
         def description(name):
             text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
             return " ".join(re.match(r"^---\n(.*?)\n---\n", text, re.S).group(1).lower().split())
-        self.assertIn('"unknowns loop"', description("unknowns-loop"))
         self.assertIn('"deviation log"', description("deviation-log"))
         self.assertIn('"tweakable plan"', description("tweakable-plan"))
 
