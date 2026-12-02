@@ -10,8 +10,8 @@ What that buys you, concretely:
 
 - You and the AI find out what you didn't know **before** the work starts, not after it is handed over.
 - The work is judged by the outcome you were after, not only by the artifact: called with a task, `unknowns` ends by asking you whether the result achieved it.
-- Nothing starts unless you call it. A function called on a request that has no gap of its kind just does the request and says so in a line. For a short read-back before a request whose result carries weight, see Scenario A.
-- Deliverables are **Markdown in the conversation**, and each thing in them is marked as what it is: what you said, what the AI assumed, what nobody has decided, and how each fact is known (read, run, inferred, general knowledge, not checked).
+- No skill is meant to start unless you call it (the FAQ says what was measured). A function called on a request that has no gap of its kind just does the request and says so in a line. For a short read-back before a request whose result carries weight, see Scenario A.
+- Deliverables are **Markdown in the conversation**, and each thing in them is marked as what it is: what you said, what the AI assumed, what nobody has decided, and, where a result rests on sources, how each fact is known (for example read here, general knowledge, not checked).
 - When the work departs from the plan, the deviation-log function records each departure in a file you can open later; it runs when you call it and does not start on its own.
 
 > **Measurement status: unmeasured.** The value contract
@@ -151,7 +151,7 @@ The owner checked the zip upload with a skill called from ChatGPT mobile on 0.12
 - All eleven skills deliver Markdown in the conversation. You react in your own words or by the labels a reply gives its items, and what you said, what you left open and what you never reacted to stay marked apart in what comes next. Where a file cannot be written, the reply says so and gives the content in the conversation.
 - The two named agents run in Claude Code and, according to Anthropic's [plugin documentation](https://claude.com/docs/plugins/platform-support), in Cowork (not yet checked with this plugin); chat on claude.ai web, in the desktop app and on mobile cannot start them. Where no agent can be started, the assistant does the reading and the check itself, and says that a check of work it produced is the producer's own. A general subagent that a host starts in the reviewer's place, as Codex did in recorded runs, does not carry the independent-reviewer agent's instructions and is not this check.
 - The installed package has no hooks or scripts on any surface. A version that has to be run, or is too long to read in the conversation, is written to a file when the host supports it.
-- The deviation log is a file you can open later, when files are available; its name is the one you give or the one the work already uses. Otherwise the entries are given in the reply in the form to be saved.
+- The deviation log is a file you can open later, when files are available; its name is the one you give, the one the work already uses, or a new one beside the plan. Otherwise the entries are given in the reply in the form to be saved.
 - quiz fixes the points it will grade by before it asks, and may write them to a file. A host that displays tool calls in full can show that file's content before you answer; if yours does, keep tool output collapsed until the grading.
 
 ### Run straight from a clone
@@ -167,7 +167,7 @@ The committed generated output is ready to load. After editing source files, reg
 
 ### Copy individual skills
 
-Copy complete folders from `plugins/unknowns/skills/<name>/`, including their `agents/openai.yaml`. Each skill folder is self-contained. Copy `unknowns` with any function you copy: five functions (brainstorm, interview, quiz, reference, teach-me) start only when `unknowns` runs them or on a slash or name command, and nothing is promised for a function installed without it.
+Copy complete folders from `plugins/unknowns/skills/<name>/`, including their `agents/openai.yaml`. Each skill folder is self-contained. Copy `unknowns` with any function you copy: five functions (brainstorm, interview, quiz, reference, teach-me) start only when `unknowns` runs them or on a slash command, and nothing is promised for a function installed without it.
 
 For a Claude Code `.claude/skills/` copy with bare agent names, run:
 
@@ -209,7 +209,7 @@ Upgrading from 0.1.x, when the plugin was named `field-guide`: run `/plugin unin
 
 ## Skill-by-skill usage
 
-Each section says when to call the skill, how, and what comes back. How the AI gets there (how many questions, in what order, in what form) is its own to judge from the grounds in the skill's text, so two runs need not look alike.
+Each section says when to call the skill, how, and what its text asks to come back. The runs for 1.0.0 were one task a function, and some of these things were missed on single tasks (`CHANGELOG.md`, 1.0.0). How the AI gets there (how many questions, in what order, in what form) is its own to judge from the grounds in the skill's text, so two runs need not look alike.
 
 ### 1. `/unknowns:unknowns` — the caller
 
@@ -228,7 +228,7 @@ The word used in passing ("there are too many unknowns in this estimate") is not
 - **Nothing after it**: a few lines on what the ten are for and how to call them. For the rest of the conversation the skill's text stays in effect for when you call it again; a request you make without calling it is done as any request is.
 - **A request one function covers** (`unknowns, quiz me on this`): that function, and nothing beyond it.
 - **Several named in an order**: those functions in that order, each one's result shown to you before the next builds on it, and nothing beyond the last.
-- **A task**: the task carried through. Before the work, the outcome, the done criteria and the limits (what has to stay working, what may be spent or changed), each in your words or shown as the AI's assumption, with what it does not know about your situation, for you to correct, and a plan you have seen; the work starts on your word. During it, a record of where the work left that plan. After it, each done criterion and limit set against evidence you can open, and the **outcome check**: your own word on whether the result achieved what you were after. Which functions it runs on the way, and which it leaves out, is its judgment, said in a line each with why so that you can correct it.
+- **A task**: the task carried through. Before the work, the outcome, the done criteria and the limits (what has to stay working, what may be spent or changed), each in your words or shown as the AI's assumption, with what it does not know about your situation, for you to correct, and a plan you have seen; the work starts on your word, or at once where the task is clear and little rests on it. During it, a record of where the work left that plan. After it, each done criterion and limit set against evidence you can open, and the **outcome check**: your own word on whether the result achieved what you were after. Which functions it runs on the way, and which it leaves out, is its judgment, said in a line each with why so that you can correct it.
 
 ---
 
@@ -276,7 +276,7 @@ Call it through the word: `unknowns, teach me video color grading`; in Korean `u
 ```
 Call it through the word: `unknowns, interview me before you plan the reunion`; in Korean `unknowns로 인터뷰해줘`.
 
-**What you get**: It reads the material first, so that it asks only what the material cannot answer, then asks for the decisions that are yours and the facts only you hold, those the shape of the work turns on and those that bear on harm that cannot be undone first. How many questions and in what form is its judgment; how far to go beyond those is yours to say. It ends with two things that say the same: **what it found, in a form you can check at a glance, and a prompt for the work**. In both, what you decided stands in your words with your reason, what you left open stays open with nothing chosen for you, and what went unanswered is marked as that, with what the work does in each case.
+**What you get**: It reads the material first, so that it asks only what the material cannot answer, then asks for the decisions that are yours and the facts only you hold that the shape of the work turns on or that bear on harm that cannot be undone. How many questions, in what order and in what form is its judgment; how far to go beyond those is yours to say. It ends with two things that say the same: **what it found, in a form you can check at a glance, and a prompt for the work**. In both, what you decided stands in your words with your reason, what you left open stays open with nothing chosen for you, and what went unanswered is marked as that, with what the work does in each case.
 
 **Tip**: Want a deep interview? Say so (`grill me on this, as far as it takes`). For a feature: `unknowns, interview me about the OAuth work, architecture questions first`.
 
@@ -294,11 +294,11 @@ Triggers: "divergent prototypes"
 
 Call it through the word too: `unknowns, give me 4 versions of the job description`; in Korean `unknowns로 시안 만들어줘`.
 
-**What you get**: the versions in the first reply, as many as you asked for, each built on a different idea said in a line, with its parts labelled so that you can react part by part. What you have already decided is the same in every version; a detail you have not given stands as a visible placeholder. A version that has to be run or is too long for the conversation is written to a file. It asks what you would keep and what you would drop.
+**What you get**: the versions in the first reply, as many as you asked for, each built on a different idea said in a line, with its parts labelled so that you can react part by part. What you have already decided is the same in every version; a detail you have not given stands as a visible placeholder or marked as made up for the showing. A version that has to be run or is too long for the conversation is written to a file. It asks what you would keep and what you would drop.
 
 **How to react**: Say a combination like `scope from the second + tone from the fourth + the reporting line from the first`. It returns the **requirements your reactions showed**, for you to confirm: what you said outright in your words, what you kept and dropped, what it inferred marked as its reading, and what you never reacted to listed as that and not as kept. The thing itself is not made here; the work starts from the requirements you confirmed.
 
-**Tip**: Say `go wild` to push the ideas further apart. Works for code architecture comparisons too: `/unknowns:prototypes event-driven vs polling vs push, side by side as skeletons`.
+**Tip**: If the versions are too alike, say so and ask for ideas further apart. Works for code architecture comparisons too: `/unknowns:prototypes event-driven vs polling vs push, side by side as skeletons`.
 
 ---
 
@@ -342,7 +342,7 @@ Call it through the word: `unknowns, use this policy as a reference for ours`; i
 ```
 Triggers: "tweakable plan"
 
-Call it through the word too: `unknowns, make a plan for the garden launch`; in Korean `unknowns로 계획 세워줘`.
+Call it through the word too, naming the label so that `unknowns` takes this function: `unknowns, a tweakable plan for the garden launch`; in Korean `unknowns로 tweakable plan 세워줘`.
 
 **What you get**: At its head, what the work is for, what counts as done, what has to stay working and what may be spent or changed, each in your words or as the plan's assumption or a question to you, and the part of the plan that rests on the thinnest evidence. Then the **decisions most likely to change and most built on, first**, ahead of everything that follows from them: yours in your words and not offered back as a choice; the plan's own marked as the plan's, with the alternatives not taken and why; and the ones only you can settle put as questions. Then what follows, briefly, in the order the work is done. It asks you to approve the plan or say what to change, and shows the whole plan again after a change. Work that holds no decision you might still change gets a short plan instead, with a line saying why.
 
@@ -392,7 +392,7 @@ If quiz finds a defect in the work and a question turns on it, it tells you at t
 ```
 Triggers: "buy-in doc"
 
-Call it through the word too: `unknowns, prep me for my director's sign-off`; in Korean `unknowns로 설득 문서 만들어줘`.
+Call it through the word too, naming the label so that `unknowns` takes this function: `unknowns, a buy-in doc for my director's sign-off`; in Korean `unknowns로 buy-in doc 만들어줘`.
 
 **What you get**: It asks what you know about the approvers and it cannot (who decides, what each cares about or has objected to before), then returns a **document for them to read**, shown to you first. It leads with the result, shown or stated; then what they are asked to decide, each concern with its answer (resting on evidence they can open, on your statement, or standing as not yet answered), what "done" was to look like set against the state of the work, the limits each as it is, and who checked it and what the check found. In Claude Code the check can go to the `unknowns:independent-reviewer` agent. Beside the document, for you alone: which concerns are the AI's guesses, and what is still to find out about the approvers. Where quiz closes your own gaps, buy-in closes the approvers'.
 
@@ -434,7 +434,7 @@ To get it in one conversation only, paste this sentence as a message instead:
 For this conversation: before doing a request whose result carries weight (it ships, is sent or is hard to undo), reply with only a 2-3-line read-back (the request, your assumptions, what counts as done) and wait for my confirmation; just do self-evident requests. When that work is finished, mark each done criterion with its evidence and ask me whether the result achieved the outcome.
 ```
 
-Which one to use: the `CLAUDE.md` line works in every conversation, so use it when you always want to confirm weighty requests before they are done. The pasted sentence works only in the conversation you paste it into, so use it for one piece of work that matters. The pasted sentence also asks you, when that work is finished, whether the result achieved what you were after; the `CLAUDE.md` line does not ask that. What was measured for 1.0.0 (Claude Code, claude-fable-5-2, high effort, three runs each): in six runs of six the reply waited for confirmation and ran no method. The read-back was 658 to 784 characters, longer than "2-3 lines" suggests. What the model does on such a request with neither was not run on this model.
+Which one to use: the `CLAUDE.md` line works in every conversation, so use it when you always want to confirm weighty requests before they are done. The pasted sentence works only in the conversation you paste it into, so use it for one piece of work that matters. The pasted sentence also asks you, when that work is finished, whether the result achieved what you were after; the `CLAUDE.md` line does not ask that. What was measured for 1.0.0 (Claude Code, claude-fable-5-2, high effort, three runs each): in six runs of six the reply waited for confirmation and ran no method. The read-back was 658 to 784 characters, longer than "2-3 lines" suggests. What the model does on such a request with neither was not measured.
 
 **Scenario B — medium code task** (unclear bug cause, half-familiar module):
 ```
@@ -475,7 +475,7 @@ brainstorm spreads candidates from a fix for this afternoon to a quarter-long be
 `unknowns` starts when you call it by the word "unknowns", and it then runs the function your request names. Five functions also start on their own label (listed under each above), and any skill starts on its slash form. An everyday request without these, such as `make a plan`, `teach me`, `quiz me` or `show me options`, is answered normally without a skill; that is by design, so the plugin does not take over ordinary requests. A function named in words alone ("use the interview skill") does not start either. The slash form is the most certain: `/unknowns:blindspot`. Right after installing, start a new session or run `/reload-plugins`. With many skills installed there is a second cause: Claude Code gives the skill listing a budget (1% of the context window by default) and, when it overflows, keeps descriptions only for the skills you use most (recency-weighted) and lists the rest by name alone. In one measured run on much earlier descriptions with every unknowns description dropped, 9 of 11 English trigger cases still fired ([docs/trigger-eval-crowd-2026-09-30.md](docs/trigger-eval-crowd-2026-09-30.md)); it was not measured on the descriptions of 1.0.0. `/doctor` shows the listing's cost; raise the budget with the `skillListingBudgetFraction` setting (e.g. `0.02`), or set other rarely used skills to `"name-only"` in `skillOverrides` (which does not apply to plugin skills, so it frees room rather than protecting these). The eval suite's `--crowd N` option measures this case.
 
 **Q. A skill started when I did not call it.**
-What loads was measured once for 1.0.0, one run a case. Two cases still missed. A Korean everyday request for a document to persuade an approver (`결재받을 수 있게 설득 문서 만들어줘`) loaded buy-in with no "unknowns" in the message, three runs of three; a label said in other words can start its function. And `unknowns` asked for a plan or for sign-off help sometimes ran interview first where the function meant was tweakable-plan or buy-in; it says in a line which function it took, so say which you want.
+What loads was measured once for 1.0.0, one run a case. Three cases still missed. A Korean everyday request for a document to persuade an approver (`결재받을 수 있게 설득 문서 만들어줘`) loaded buy-in with no "unknowns" in the message, three runs of three; a label said in other words can start its function. And `unknowns`, asked in Korean for a plan and in English for help getting sign-off, ran interview and not tweakable-plan or buy-in, two runs of two each; it says in a line which function it took, so name the function or its label when you want that one.
 
 **Q. Can I type `/blindspot` instead of `/unknowns:blindspot`?**
 Yes for most of them. A plugin skill is reachable both by its scoped name and by its bare name, as long as no other command already uses that name — so `/blindspot` and `/quiz` work out of the box. Claude Code ships its own `loop` skill (the recurring-interval runner), which is unrelated to this plugin. The scoped form is never ambiguous, which is why this README uses it throughout.

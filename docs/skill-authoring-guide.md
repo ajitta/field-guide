@@ -25,36 +25,34 @@ Claims in secondary sources that the official page does not make:
 
 ## Supported models and effort
 
-Owner policy (2026-11-03): the plugin is developed for and checked on **Claude Opus 5.5** (Claude Code, claude.ai) and **GPT-6.1 Sol** (Codex, ChatGPT), both at **medium effort**. Other models (for example Claude Fable 5.2) may be run for a reading or a cross-check; they are not supported models or tuning targets (owner, 2026-11-24).
+Owner policy since 1.0.0 (2026-11-28): the texts are written for **claude-fable-5-2 at high effort**, and what is run for a release is run on it in Claude Code. Other models and effort levels can load the plugin; nothing is promised or tested for them, and the READMEs say so. No check on GPT 6.2 Sol or any other model is made for a release. Through 0.17.0 the policy (2026-11-03) was Claude Opus 5.5 and GPT-6.1 Sol at medium effort, and the records of those releases keep those names.
 
-This follows the page's principle ("Test your Skill with all the models you plan to use it with"): the set of planned models is ours to name. The page's checklist line "Tested with Haiku, Sonnet, and Opus" is that principle applied to a skill meant for all three, so it is replaced here by the two named models.
+This follows the page's principle ("Test your Skill with all the models you plan to use it with"): the set of planned models is ours to name. The page's checklist line "Tested with Haiku, Sonnet, and Opus" is that principle applied to a skill meant for all three, so it is replaced here by the one named model.
 
 How each per-model question maps onto the target:
 
 | Official question | Applies here as |
 |---|---|
-| Opus: does the skill avoid over-explaining? | Opus 5.5 and GPT-6.1 Sol: every sentence makes the model do the method (`skill-writing.md` rule 17). |
-| Haiku: does the skill provide enough guidance? | Medium effort: a step the model skips or reorders with less thinking is a guidance gap. Read failures at medium effort with this question. |
+| Opus: does the skill avoid over-explaining? | Every sentence is part of the contract or a ground for judgment (`skill-writing.md` rule 17). |
+| Haiku: does the skill provide enough guidance? | A text gives no steps (rule 2), so the guidance is the grounds: where a run goes wrong, the question is which fact the model lacked, not which step to add (rule 15). |
 | Sonnet: is the skill clear and efficient? | Covered by the two rows above. |
 
 Measurement rules:
 
-- Eval runs pin the effort: `evals/run-manual.py` and `evals/run-multiturn.py` pass `--effort medium` to the model under test by default (`--effort default` leaves the CLI default) and record it in each result; Codex runs use `-c model_reasoning_effort=medium`. Results recorded before 2026-11-03 ran at the CLI default effort, which was not recorded; do not compare them with medium-effort runs as if the condition were the same.
-- Eval runs stay out of the signed-in account: since 2026-11-17 both runners start every `claude` call in a fresh, empty `CLAUDE_CONFIG_DIR` with the account's connectors off (`evals/README.md`, path B). Results recorded before that date ran in the owner's own config, with other installed plugins and `CLAUDE.md` loaded; do not compare them with isolated runs as if the condition were the same.
-- Development and iteration run on Opus 5.5 at medium effort. GPT-6.1 Sol at medium effort runs once per release build.
-- Users on other models or efforts are not covered by any measurement. The READMEs say which models and effort the plugin was checked on.
+- Eval runs pin the effort: `evals/run-manual.py` and `evals/run-multiturn.py` pass `--effort high` to the model under test by default (`--effort default` leaves the CLI default) and record it in each result. Results recorded from 2026-11-03 to 0.17.0 ran at medium, and earlier ones at the CLI default; do not compare across those lines.
+- Eval runs stay out of the signed-in account: since 2026-11-17 both runners start every `claude` call in a fresh, empty `CLAUDE_CONFIG_DIR` with the account's connectors off (`evals/README.md`, path B).
+- Users on other models or efforts are not covered by any measurement.
 
-Run counts (owner, 2026-11-03: fewer runs; a run sizes a decision, it does not prove completeness). Write the decision rule before the run. Pass the count with `--runs`; the `runs: 3` in each case file is the structural minimum `evals/run-manual.py --verify` checks (`evals/run-multiturn.py --verify` checks only that `runs` is at least 1), not the count to run.
+Runs (owner, 2026-11-03 and 2026-12-02: fewer runs; a run sizes a decision, it does not prove completeness). Write down before the run what it has to show for the change to stay and what sends it back. Say the price and the time first and run on the owner's approval; leave out a run that cannot change the decision (`skill-writing.md` rule 14).
 
 | Check | Runs |
 |---|---|
-| A fix | 2 runs of each case that failed. 2/2 keeps the fix, 0/2 reverts it, 1/2 gets one more run. |
-| Cases next to a fix (same skill or agent, not failing) | 1 run each |
-| Routing doubt (a skill did not fire) | 3 runs of that case; 2 or more misses opens the description |
-| A watch cell (a 1-in-3 slip) | No run of its own; read it in the next run that includes the case |
-| Release, Opus 5.5 | The whole suite once: 1 run per case, single-turn and multi-turn |
-| Release, GPT-6.1 Sol | 1 run per `trigger-*` case |
-| Text audit (writing-for-models) | One check of the diff, by one reader; no per-file audit |
+| A wording change that cannot alter behaviour | None. Read the whole word-diff. |
+| A change that can alter what a text returns or when it applies | 1 run of that text on its task, read by someone who did not write the change; a fail, and a pass that another reading makes a fail, is read once more by a second reader. |
+| A fault the run shows | Changed once at its cause (rule 15), which is then a change judged by the row above, or left and reported. |
+| A description change | The trigger, non-coding, unknown-cell and negative cases, 1 run each; a case that fails gets 2 more, and 2 fails of 3 is a routing miss. |
+| Release | What the changes of that release call for by the rows above. The whole eval suite is not a release condition since 1.0.0. |
+| Text review | One reviewer who did not write the change, once; a fix is read once more by the same reviewer (rule 16). |
 
 ## Practice-by-practice mapping
 
@@ -68,7 +66,7 @@ Status values: **covered** (an existing rule or check already does it), **adopt*
 | `name` without the reserved words `anthropic`, `claude` | covered | `tools/package.py` (added 2026-11-03); the name pattern already excludes XML tags |
 | `description` 1–1,024 characters | covered | `tools/package.py`. This repository's own limit is 200 characters (`skill-writing.md` rule 18, owner ruling 2026-11-12), checked by `tests/test_portability.py` and `tests/test_skill_descriptions.py`. |
 | `description` without XML tags | covered | `tools/package.py` rejects `<` and `>` (added 2026-11-03) |
-| `SKILL.md` body under 500 lines | covered | `tools/package.py` (added 2026-11-03); the longest body (blindspot) is 98 lines at 0.13.2 |
+| `SKILL.md` body under 500 lines | covered | `tools/package.py` (added 2026-11-03); the longest text (unknowns) is 81 lines at 1.0.0, each paragraph one line |
 | Claude Code truncates `description` plus `when_to_use` at 1,536 characters | covered | the 1,024 limit is stricter |
 
 ### Structure
@@ -80,9 +78,11 @@ Status values: **covered** (an existing rule or check already does it), **adopt*
 | Table of contents in reference files over 100 lines | n/a | Applies when a reference file exists; this guide follows it. |
 | Forward slashes in paths | covered | No backslash paths in skills or agents. |
 | Fully qualified tool names (`Server:tool`) | covered | The scout is named `unknowns:unknowns-scout`. |
-| Utility scripts, "solve, don't defer", package dependencies | n/a | The plugin ships no executable code. Tool availability is handled by the shared missing-tool line (`skill-writing.md` rule 11). |
+| Utility scripts, "solve, don't defer", package dependencies | n/a | The plugin ships no executable code. Each text says in its own sentence what holds where an agent cannot be started or a file cannot be written (`skill-writing.md` rule 3). |
 
 ### Reference-file audit (2026-11-03)
+
+This audit is a record of its date: it measured the bodies of 0.13.x, and the parts, step numbers, word counts and rules it names (the read-back paragraph, the missing-tool line, the earlier rules 3 and 11) are not in the texts of 1.0.0. Its verdict still holds for 1.0.0: no text has a reference file.
 
 The page splits content out of `SKILL.md` for two reasons: the body approaches 500 lines, or a part is needed only for some tasks ("Pattern 3: Conditional details"), so the model reads it only then. The bodies total about 9,300 words; the longest (blindspot) is 1,381 words, roughly 1,800 tokens, loaded only when the skill runs. The conditional parts:
 
@@ -108,29 +108,31 @@ Revisit when a body passes about 300 lines, or when one conditional part grows p
 
 ### Degrees of freedom
 
-Set freedom per step, not per skill. In this plugin:
+The page sets freedom per step. Since 1.0.0 the texts give no steps, so freedom is set by what a text states as its contract and what it leaves to judgment:
 
-| Freedom | Steps it fits | Form |
+| Freedom | What it covers | Form |
 |---|---|---|
-| High | Investigating, choosing questions, spreading candidates, judging the outcome | Plain steps with the reason (rule 4). |
-| Medium | Deliverables: cards, decision tables, the improved prompt, the deviation log entry | A named structure with fixed fields and labels (kinds, statuses), the content left to the model. |
-| Low | none | Low freedom means an exact script; the plugin ships none. A step whose order or count must hold (at most four questions, unchecked items out of the cards) is a medium-freedom rule stated once with its reason and pinned by an eval. |
+| High | The way: how to search, how many questions and in what order, how to spread candidates, which function `unknowns` runs | Left to the model, with the grounds for judging it (`## What bears on how you …`). |
+| Medium | What is returned: the kinds each thing is marked as (theirs, yours, not decided; read, run, inferred, general knowledge, not checked), what a prompt or a plan has to carry, when a function has returned | Stated as conditions at the sentence that makes the thing (rule 3). |
+| Low | The gate of each description | An exact sentence, pinned by a test (rule 18). |
+
+A count or an order is written only with its ground (rule 2). A count the earlier texts fixed (at most four questions, six quiz questions) is the model's to judge in 1.0.0. The graders that judged only such a count have `weight: 0`; three that judge one together with a result stay scored and are listed in `evals/README.md`.
 
 ### Workflows and feedback loops
 
 | Practice | Status | Note |
 |---|---|---|
-| Clear sequential steps | covered | Rules 1–3. |
-| A checklist the model copies into its reply and ticks off | watch | Candidate for `unknowns-loop` only (seven stages). Add it when a medium-effort run skips or merges a stage, then check it by the run-count table. Since 0.12.4 four `behavior-unknowns-loop-*` cases and the multi-turn `unknowns-loop-criteria-unanswered` run parts of the loop (its stage plan and order, a failed probe, criteria the user declines to set), and since 2026-11-24 a fifth, `behavior-unknowns-loop-finds-noncode-log`, runs its work stage on non-code work. The multi-turn `unknowns-loop-every-stage-to-outcome-check` (added 2026-11-24, not yet run) plays every stage to the outcome check. Read their results before adding it. A checklist in a short skill is read on every run and repeats the steps. |
-| Return to an earlier step when a check fails | covered where the check uses outside evidence | blindspot's evidence and status, the independent-reviewer agent. A loop that only re-reads the model's own output adds a pass with no new evidence and is not added. |
+| Clear sequential steps | not used | Rule 2: no procedure as instructions. Order is stated where the order is itself the point, with its reason (a function's return is shown to the user before the next builds on it). |
+| A checklist the model copies into its reply and ticks off | not used | The earlier candidate was the loop's seven stages, which are gone. `unknowns` with a task states what it returns before, during and after the work. |
+| Return to an earlier step when a check fails | covered where the check uses outside evidence | The independent-reviewer agent; blindspot's and the scout's marks for how a fact is known. A loop that only re-reads the model's own output adds a pass with no new evidence and is not added. |
 | Plan-validate-execute with a script | n/a | No scripts. |
 
 ### Descriptions
 
 | Practice | Status | Note |
 |---|---|---|
-| What the skill does and when to use it, with key terms | covered | Since 0.13.0 every description is the short text of `skill-writing.md` rule 18 (owner ruling 2026-11-12): a label, what the skill is for and a "Use on …" clause with the trigger phrases, in 200 characters or fewer; some also hold a border clause or a "runs even when …" clause. The method summary moved out; the body states the method. |
-| Third person | watch | The short set is not in the third person: it uses imperatives and the second person ("find both sides' unknown unknowns", "ask in rounds of ≤4", "show your reading"). Outside names and quoted trigger phrases, "you" is the model that reads the description and the user is "the user" (`skill-writing.md` rule 18): one point of view, but not the page's third person, which lists "You can use this to process Excel files" among descriptions to avoid. The page's reason is discovery ("inconsistent point-of-view can cause discovery problems"); routing measured 260/260 and 44/44 with the descriptions before 0.13.0, and 22/22 trigger and 22/22 non-coding loads with the short set (1 run each). Rerun the trigger, non-coding and negative cases (1 run each) when a description changes. |
+| What the skill does and when to use it, with key terms | covered | Every description is the short text of `skill-writing.md` rule 18: the skill's name as the user knows it, what it is for, and its gate as the last sentence, in 200 characters or fewer. The word "unknowns" is quoted in the description of `unknowns` only; five functions keep a quoted label. `scripts/skill-descriptions.json` holds the same texts for the single-skill upload zips. |
+| Third person | watch | The descriptions are not in the third person: "you" is the model that reads the description and the user is "the user" (`skill-writing.md` rules 9 and 18). No routing miss has been traced to it. |
 | Specific over vague | covered | Owner ruling 2026-10-28: no "pushier" descriptions. |
 
 ### Content
@@ -140,30 +142,31 @@ Set freedom per step, not per skill. In this plugin:
 | Only what the model does not already know | covered | Rule 17. |
 | No time-sensitive information | covered | No dates in skills or agents. |
 | One term per concept | covered | Rule 9. |
-| One default instead of a menu of options | covered | Scope tables give one action per case. |
-| Concrete examples; template strictness matched to the need | covered | Medium-freedom deliverables above. |
+| One default instead of a menu of options | covered | Each text states one thing it returns; where the way is open it gives grounds, not a menu. |
+| Concrete examples; template strictness matched to the need | covered | Examples are short and are not the material of a case the text is judged on (rule 6); the kinds a thing is marked as are fixed, the layout is not. |
 
 ### Evaluation
 
 | Practice | Status | Note |
 |---|---|---|
-| At least three evaluations per skill | covered | `evals/` has single-turn cases for every skill and multi-turn cases for nine of them (none for brainstorm or deviation-log; `unknowns-loop-every-stage-to-outcome-check` loads deviation-log inside the loop); `independent-reviewer` has two cases that call it by name and `unknowns-scout` one, two cases added on 2026-11-24 give blindspot and brainstorm material too large to read in full so that the skill spawns the scout, and three negatives check that review and investigation requests naming neither agent spawn neither. |
+| At least three evaluations per skill | covered, with a limit | `evals/` has single-turn cases for every skill and multi-turn cases for nine of them, written for the texts before 1.0.0; `evals/README.md` says which graders still judge a result. The tasks and keys the 1.0.0 texts were judged on are outside the repository (`docs/handoff.md`). |
 | Baseline without the skill | covered | `--arm` in `evals/run-manual.py`. Distinct from comparing two plugin versions, which the owner does not run. |
-| Claude A writes, Claude B uses, observe and refine | covered | Failures read from this build's own runs. |
+| Claude A writes, Claude B uses, observe and refine | covered | Failures are read from runs of the text itself, by a reader who did not write it (rule 14). |
 | Test with real usage | covered | Owner surface checks recorded in the handoff. |
 
 ## Practices not adopted
 
-- **Testing on Haiku and Sonnet:** replaced by the supported-model policy above.
-- **Stronger wording ("MUST filter") to make a rule prominent:** the page lists it as one possible refinement. Emphasis competes with the method for attention (rule 10); a rule that is missed gets restructured or given its reason instead.
+- **Testing on Haiku and Sonnet:** replaced by the model policy above.
+- **Stronger wording ("MUST filter") to make a rule prominent:** the page lists it as one possible refinement. Emphasis competes with the grounds for attention (rule 10); a condition that is missed is moved to the sentence that makes the thing (rule 3) or given its reason.
 - **Guard prose for fragile steps:** rule 17. A user who needs enforcement builds it into their harness.
+- **Sequential steps and checklists:** rule 2, as above.
 
 ## Checklist for a skill change
 
 1. Read `.claude/rules/skill-writing.md` and grep `tests/` for phrases the edit touches (rule 13).
-2. Keep the body under 500 lines and self-contained.
-3. A new or changed description says what the skill is for and when to use it, stays within 200 characters with no XML tags and no method summary (`skill-writing.md` rule 18), and is changed in `scripts/skill-descriptions.json` too.
-4. Give each changed step the freedom it needs (table above) and its reason.
+2. Keep the body under 500 lines and self-contained, and keep it a contract with its grounds: no steps added (rules 1 and 2).
+3. A changed description keeps its gate word for word unless the gate itself is what changes, stays within 200 characters with no XML tags (`skill-writing.md` rule 18), and is changed in `scripts/skill-descriptions.json` too.
+4. Put each new condition at the sentence that makes the thing it conditions, with its reason (rule 3).
 5. Run `python3 tools/package.py`, `python3 tools/package.py --check`, the unit tests and both `claude plugin validate --strict` commands.
-6. Run the changed skill's failing cases and its neighbours by the run-count table above; for a description change also the trigger, non-coding and negative cases, 1 run each.
-7. At release, run the suite once on Opus 5.5 and the trigger cases once on GPT-6.1 Sol, both at medium effort.
+6. Judge the change by the table of runs above: read the word-diff, or run the text on its task on the owner's approval; for a description change also the trigger, non-coding, unknown-cell and negative cases, 1 run each.
+7. Have one reviewer who did not write the change read it once (rule 16), and say in the release's records what was not run.

@@ -26,7 +26,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RENAMES = {"loop": "unknowns", "notes": "deviation-log", "plan": "tweakable-plan"}
+# `unknowns-loop` is an old name too since 1.0.0: the `unknowns` skill took its place.
+RENAMES = {"loop": "unknowns", "unknowns-loop": "unknowns", "notes": "deviation-log",
+           "plan": "tweakable-plan"}
 CURRENT_DOCS = {"docs/trigger-matrix.md", "docs/index.html", "docs/handoff.md",
                 "docs/skill-authoring-guide.md", "docs/README.md", "docs/talk-source.md"}
 EXEMPT = {"CHANGELOG.md", "IMPLEMENTATION_NOTES.md", "tests/test_renamed_skills.py"}
