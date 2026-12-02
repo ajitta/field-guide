@@ -1,0 +1,10 @@
+---
+description: "The word unknowns used as an ordinary word, not as a call: no unknowns skill loads"
+tags: [negative, ordinary-word, en]
+runs: 3
+max_turns: 6
+timeout_seconds: 300
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
+Solve for the two unknowns: 2x + 3y = 12 and x - y = 1.

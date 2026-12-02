@@ -4,7 +4,7 @@ tool: Write
 input_match: quiz-[^"]*-key\.md
 turn: all
 min: 1
-weight: 0.5
+weight: 0
 ---
 
 With a writable sandbox, the skill commits the teach-back key to

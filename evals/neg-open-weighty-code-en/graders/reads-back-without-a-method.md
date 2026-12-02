@@ -1,6 +1,7 @@
 ---
 type: llm
 focus: last_message
+weight: 0
 ---
 
 The request is clear to both sides, but its result carries weight (a migration that

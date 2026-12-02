@@ -220,11 +220,6 @@ def discover(case_glob, tag, every=False):
         case = load_case(case_dir)
         if tag and tag not in case["tags"]:
             continue
-        # The Claude Code plugin runs unknowns-loop by name only; its trigger-phrase
-        # cases run with --tag upload-build-only (Codex, or a --plugin-dir of an upload build).
-        if not every and "upload-build-only" in case["tags"] and tag != "upload-build-only":
-            print("skipped %s (tag upload-build-only; add --tag upload-build-only)" % entry)
-            continue
         cases.append(case)
     return cases
 
@@ -869,6 +864,10 @@ def verify(root):
                 # the phrase still fires without being written there.
                 if match.group(1) == "en":
                     quoted = re.findall(r'"([^"]+)"', descriptions[skill])
+                    # Since 1.0.0 the word "unknowns" is quoted in the unknowns skill's
+                    # description only: a function's case entered by the word goes through it.
+                    if phrase.lower() == "unknowns" and "unknowns" in descriptions:
+                        quoted = quoted + re.findall(r'"([^"]+)"', descriptions["unknowns"])
                     if phrase.lower() not in [q.lower() for q in quoted]:
                         problems.append(
                             "%s: phrase %r is no longer quoted in skills/%s/SKILL.md (%s)"
@@ -924,8 +923,8 @@ def main():
     parser.add_argument("--budget-fraction", type=float, metavar="F",
                         help="skillListingBudgetFraction for the run (default budget is "
                              "0.01 of the context window); small values force overflow")
-    parser.add_argument("--effort", default="medium",
-                        help="effort level of the model under test (default: medium, the supported effort; 'default' leaves the CLI default)")
+    parser.add_argument("--effort", default="high",
+                        help="effort level of the model under test (default: high, the effort the 1.0.0 texts are written for; 'default' leaves the CLI default)")
     parser.add_argument("--claude", default="claude", help="claude binary")
     parser.add_argument("--own-config", action="store_true",
                         help="run in your own Claude config instead of a fresh one: the account's connectors and your installed plugins are loaded and the run can use them")

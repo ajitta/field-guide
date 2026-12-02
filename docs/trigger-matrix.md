@@ -1,36 +1,24 @@
-# 트리거 × 스킬 매트릭스 (0.13.0 description, 2026-11-13 — 0.13.1·0.13.2에서 변경 없음, 0.13.3에서 바뀐 description은 그 행에 반영)
+# 트리거 × 스킬 매트릭스 (1.0.0 description, 2026-12-02)
 
-각 `skills/<name>/SKILL.md`의 frontmatter `description` 안에 큰따옴표로 들어 있는 문구
-**전부**와, 스킬 간 충돌 지점 및 해소 상태.
+각 `skills/<name>/SKILL.md`의 frontmatter `description`이 무엇으로 시작되는지와, 그 경계의 측정 상태. 0.17.0까지의 표(스킬마다 여러 트리거 문구, 충돌 쌍 일곱 개)는 커밋 `1d81981`의 이 문서에 있다.
 
-## 0.5.1 — 한국어 문구는 이 표에서 빠졌다
+## 1.0.0 — 단어는 `unknowns` 하나만 시작한다
 
-`description`은 이제 **영어 전용**이다. 한국어 트리거가 사라진 것이 아니라, 보증 방식이
-바뀌었다.
+- 단어 "unknowns"는 `unknowns` 스킬만 시작한다. 요청에 단어와 함수가 하는 일이 함께 있으면(`unknowns로 퀴즈 내줘`) `unknowns`가 로드되고, 그것이 함수를 실행한다.
+- 함수 열 개의 description은 게이트 문장으로 끝난다. 이름표가 없는 다섯은 `Use only when the unknowns skill runs it.`, 이름표가 있는 다섯은 `Use only on "<label>" or when the unknowns skill runs it.`
+- 슬래시 명령(`/unknowns:<skill>`)은 호스트가 description을 읽지 않고 로드한다.
+- 일상 문구("make a plan", "teach me", "quiz me")는 트리거가 아니다. 함수를 말로만 지명하는 것("use the interview skill")도 시작하지 않는다.
+- 게이트 문장은 `tests/test_portability.py`가 글자 그대로 고정한다(`.claude/rules/skill-writing.md` 18번).
 
-- **영어 문구**: `description`에 적혀 있어야 한다. 매칭 근거가 그 텍스트다.
-- **한국어 문구**: `description`에 없다. 대신 `evals/trigger-ko-*` 케이스가 실제로 발화하는지
-  측정한다. `tests/test_trigger_containment.py`가 "한국어 문구를 광고하는 스킬은 그 문구를
-  쓰는 eval 케이스를 가져야 한다"를 강제한다.
+이 문장이 된 경위: 1.0.0의 첫 description은 `Use only when invoked by name or when the unknowns skill runs it.`(이름표가 있는 다섯은 `Use only when invoked by name, on "<label>", or when …`)으로 끝났고, 그 상태로 잰 첫 측정에서 함수 이름이 든 일상 문구("Interview me before you plan anything", "Quiz me", "브레인스토밍 해줘")가 그 함수를 로드했다. "invoked by name"을 지운 뒤 그 케이스들은 아무것도 로드하지 않았다(아래 '측정').
 
-근거: 같은 한국어 프롬프트를 한국어 있는 설명문과 영어 전용 설명문에 각각 돌린 A/B에서
-발화율 차이가 없었다. 한국어 문구는 글자로는 5%(4,001자 중 221자)인데 항상 로딩 토큰의
-22%(1,698 중 381)를 차지했다. 측정 모델은 기본 모델이며 **sonnet 이상 기준**이다.
-한계: 스킬당 대표 문구 1개만 실측했다(광고 문구는 28개).
+## 한국어 문구
 
-한국어 문구 목록 자체는 `README.ko.md`의 각 스킬 절이 계속 유지한다.
-
-구버전 문서는 `description`·`argument-hint`·역트리거를 한 목록에 섞어 놓고 "전수"라고
-불렀는데 실제로는 일부 문구가 빠져 있었다. 이 판은 셋을 분리한다:
-
-- **트리거 문구** — `description`의 따옴표 안 문구. 아래 표에 한 개도 빼지 않고 싣는다.
-- **역트리거·경계** — 같은 `description`에 있지만 발화를 *막는* 문장. 별도 열.
-- **`argument-hint`** — 0.10.0부터 어느 스킬에도 없다(`tests/test_portability.py`가 설치본에서 금지한다).
+`description`은 0.5.1부터 영어 전용이다. 한국어는 `evals/trigger-ko-*` 케이스가 실제로 발화하는지로 보증하고, `tests/test_trigger_containment.py`가 "README.ko.md가 트리거로 광고하는 한국어 문구는 그 스킬의 `trigger-ko-*` 케이스 프롬프트에 있어야 한다"를 강제한다. 1.0.0의 README.ko.md가 트리거로 광고하는 한국어 문구는 `unknowns`의 "unknowns로 같이 진행해줘" 하나다. 함수 절의 한국어 예문(`unknowns로 인터뷰해줘` 등)은 `unknowns`를 거치는 호출의 예이지 그 함수의 트리거가 아니다.
 
 ## 갱신 방법
 
-저장소 루트에서 아래를 돌리고, 출력 그대로 표를 고친다(스크립트와 표 모두 스킬 이름
-알파벳순). 괄호 안 숫자는 접힌 `description`의 글자 수이며, 0.13.0부터 스킬당 200자 이하다(`.claude/rules/skill-writing.md` 18번, 테스트가 강제).
+저장소 루트에서 아래를 돌리고, 출력 그대로 표를 고친다(스킬 이름 알파벳순). 괄호 안 숫자는 접힌 `description`의 글자 수이며 스킬당 200자 이하다(18번, 테스트가 강제).
 
 ```bash
 python3 - <<'EOF'
@@ -54,52 +42,49 @@ for name in sorted(os.listdir("skills")):
 EOF
 ```
 
-출력에는 역트리거도 섞여 나온다(unknowns-loop의 `"loop"`). 표에서는 그것만
-역트리거 열로 옮겼고, 그 밖에 옮기거나 뺀 문구는 없다.
+`tests/test_trigger_containment.py`는 **README가 트리거로 광고하는 문구가 description에 실제로 있는지**를 CI에서 강제한다. 반대 방향(description에만 있고 README에 없는 문구)은 검사하지 않으므로, 이 표가 그 방향의 기록이다.
 
-`tests/test_trigger_containment.py`는 **README가 광고하는 문구가 description에 실제로 있는지**를
-CI에서 강제한다. 반대 방향(description에만 있고 README에 없는 문구)은 검사하지 않으므로,
-이 표가 그 방향의 유일한 기록이다.
+## 스킬별 시작 조건
 
-## 스킬별 트리거 문구
+| 스킬 | 따옴표 문구 (description 내) | 그 밖에 시작되는 길 | 길이 |
+|------|------|--------|------|
+| blindspot | blind spot pass | `unknowns`가 실행, 슬래시 | 177자 |
+| brainstorm | — | `unknowns`가 실행, 슬래시 | 172자 |
+| buy-in | buy-in doc | `unknowns`가 실행, 슬래시 | 163자 |
+| deviation-log | deviation log | `unknowns`가 실행, 슬래시 | 164자 |
+| interview | — | `unknowns`가 실행, 슬래시 | 133자 |
+| prototypes | divergent prototypes | `unknowns`가 실행, 슬래시 | 166자 |
+| quiz | — | `unknowns`가 실행, 슬래시 | 168자 |
+| reference | — | `unknowns`가 실행, 슬래시 | 158자 |
+| teach-me | — | `unknowns`가 실행, 슬래시 | 174자 |
+| tweakable-plan | tweakable plan | `unknowns`가 실행, 슬래시 | 176자 |
+| unknowns | unknowns | 슬래시 | 193자 |
 
-| 스킬 | 영어 (description 내) | 한국어 (eval로 보증, README.ko.md 참조) | 역트리거·경계 | 길이 |
-|------|------|--------|--------------|------|
-| blindspot | blind spot pass · what am I missing | 사각지대 조사해줘 · 내가 놓친 게 뭐지 | — | 185자 |
-| brainstorm | brainstorm interventions · show me options | 브레인스토밍 · 해법 후보 펼쳐줘 · 옵션 보여줘 | 디자인 옵션에는 쓰지 않음("NOT for design options.") | 191자 |
-| buy-in | buy-in doc · prep me for review · get sign-off | 설득 문서 만들어줘 · 리뷰 준비 | — | 181자 |
-| deviation-log | implementation notes · record a deviation · where did we diverge from the plan? | 이탈 기록 · 임플 노트 · 어디서 계획이랑 달라졌어? | — | 173자 |
-| interview | interview me · ask me questions before implementing · ask me before you decide | 인터뷰해줘 · 스펙 질문 | — | 198자 |
-| prototypes | divergent prototypes · design options · versions to react to · know it when I see it | 시안 4개 · 프로토타입 여러 개 · 보면 안다 | — | 184자 |
-| quiz | quiz me · test my understanding | 퀴즈 · 내가 이해했는지 확인해줘 | — | 194자 |
-| reference | use this as a reference · make it like this | 레퍼런스로 써 · 이 코드처럼 만들어줘 · 이거 참고해서 | — | 194자 |
-| teach-me | teach me · make me an explainer | 가르쳐줘 · 설명서 만들어줘 · 이 분야 용어를 모르겠어 | 계획에 대한 사각지대 조사가 아님("Not a blind-spot pass on a plan.") | 188자 |
-| tweakable-plan | plan this · make a plan · tweakable plan | 계획 세워줘 · 구현 계획 · 수정확률순으로 계획 | — | 150자 |
-| unknowns-loop | unknowns loop · run the operating loop · know your unknowns | 운영 루프로 진행 · 풀 루프로 해줘 | **"loop"** — 맥락 없는 "loop"는 이 스킬이 아님 | 176자 |
+`unknowns`의 description은 `Use only when the user calls it by the word "unknowns"; the word used in passing is not a call.`로 끝난다. 뒤 절이 역트리거다: 지나가는 말로 쓴 단어("too many unknowns in this estimate")는 호출이 아니다.
 
-0.13.0 (2026-11-13): description은 짧은 세트로, 스킬마다 200자 이하다(소유자 결정 2026-11-12, `.claude/rules/skill-writing.md` 18번). 합계 1,997자, 475토큰(cl100k)으로, 이전의 4,318자·949토큰에서 줄었고 위 표를 갱신했다. 끝 문장 "Clear to both sides: no skill or method."와 방법 요약은 모든 description에서 빠졌고, 되읽기는 본문에 남았다. description에서 빠진 따옴표 문구: blindspot의 "unknown unknowns"(단어는 따옴표 없이 남았다). description에서 빠진 경계·범위 절: blindspot의 "run it even when you could answer directly", tweakable-plan의 "Not native plan mode" 문장(크기 게이트는 본문에 남았다), blindspot·brainstorm·buy-in·interview·reference·teach-me의 상황 절("or when …", "or before …"). 짧게 남은 것: prototypes의 "know it when I see it"(따옴표 문구), quiz의 "or before merging", teach-me의 경계 "Not a plan investigation.", quiz와 reference의 "runs even when …" 절. 짧은 세트를 넣은 빌드에서 케이스당 1회 쟀다: 의도한 스킬이 트리거 케이스 22/22, 비코딩 케이스 22/22에서 떴다(`CHANGELOG.md` 0.13.0).
+**따옴표 밖 문구 주의**: description 첫머리의 이름("Teach me my unknowns —", "Blind-spot pass —")은 따옴표 트리거가 아니다. blindspot은 첫머리가 "Blind-spot pass"이고 게이트의 이름표가 "blind spot pass"로, 둘은 다른 것이다.
 
-**따옴표 밖 문구 주의**: teach-me의 description은 `Teach me my unknowns — …`로 시작한다.
-따옴표 트리거는 아니지만 문자열로는 description 안에 있으므로, README가
-"teach me my unknowns"를 광고해도 containment 테스트는 통과한다. 위 표에는 따옴표 문구만 실었다.
+## 측정 (claude-fable-5-2, high effort, Claude Code, 케이스당 1회)
 
-## 충돌 지점과 해소 상태
+로드된 것만 읽었다(Skill 호출과 세션 기록). 수치와 한계는 `CHANGELOG.md` 1.0.0.
 
-| # | 충돌 쌍 | 상태 (0.13.0 description 기준, 0.13.3에서 바뀐 경계 문장 반영) |
+- **"invoked by name" 게이트로 잰 첫 측정** (셈하는 89케이스 중 81개가 실행됨): 68개 통과, 13개 실패. 실패 가운데 8개는 "unknowns" 없는 일상 요청에 함수가 로드된 것(interview, quiz, teach-me 각 영어·한국어, brainstorm 한국어, buy-in 한국어), 3개는 단어가 있는데 `unknowns` 없이 함수가 바로 로드된 것, 2개는 `unknowns`가 다른 함수(interview)를 고른 것이다. 다시 돌린 12개 가운데 11개가 2회 중 2회 실패였다.
+- **지금의 게이트로 다시 잰 것** (실패했던 12개, 실행되지 않았던 8개, 나머지 trigger 20개 가운데 15개): 30개 통과, 2개 실패, 3개는 러너의 제한 시간을 넘겨 무효로 적혔으나 세션 기록에는 `unknowns`와 그 함수가 차례로 로드돼 있다. trigger 5개는 돌리지 못했다.
+- **지금도 빗나가는 두 가지**: `결재받을 수 있게 설득 문서 만들어줘`가 "unknowns" 없이 buy-in을 로드한다(3회 중 3회). `unknowns로 계획 세워줘`(가족 행사, 의견이 갈리고 예산 미정)에서 `unknowns`가 tweakable-plan 대신 interview를 실행했다(2회 중 2회). 영어 `Use unknowns to help me get sign-off …`도 첫 측정에서 interview로 갔고 다시 돌리지 않았다.
+- **재지 않은 것**: 첫 측정에서 통과한 비코딩 17개·unknown-cell 3개·네거티브 28개는 지금의 게이트로 다시 돌리지 않았다. 이름표를 다른 말로 한 세 케이스도 지금의 게이트로는 돌리지 않았다. 경계 케이스(`What are the unknowns in this plan?`)는 한 번도 돌리지 않았다. 0.17.0과의 비교는 하지 않았다.
+
+## 경계와 남은 위험
+
+| # | 경계 | 상태 (1.0.0) |
 |---|---------|-------------------|
-| 1 | brainstorm "show me options" vs prototypes "design options" | **유지.** 경계 문장은 brainstorm 쪽에만 한 방향으로 둔다("NOT for design options.", prototypes의 트리거 문구 "design options"와 같은 말). prototypes에는 반대 방향 문장을 넣지 않았다 — 양쪽에 넣으면 두 description 모두 예산을 쓰면서 같은 경계를 두 번 말하게 된다 |
-| 2 | blindspot vs teach-me ("my unknowns" 계열) | **문구 충돌 해소.** blindspot에서 "find my unknowns"가 삭제됐다. teach-me의 구분 문장은 description 첫머리가 여전히 "Teach me my unknowns"이기 때문에 남는다. 0.13.0에서 "Not a plan investigation."으로 짧아졌고, 설명 라운드(소유자 승인 2026-11-24)에서 blindspot description 첫머리의 이름표에 계획이라는 대상을 붙여 "Not a blind-spot pass on a plan."으로 바뀌었다(분야의 사각지대는 두 본문 모두 teach-me에 둔다) |
-| 3 | tweakable-plan "plan this" · "계획 세워줘" (범용 문구) vs native plan mode | **유지 — 경계는 본문에.** 0.13.0부터 description에 native plan mode 경계 문장이 없다(`.claude/rules/skill-writing.md` 18번). 본문 3단계 크기 게이트가 처리한다: 사용자가 바꾸고 싶어 할 결정이 없는 작업(코드면 예: 2파일 이하, 스키마·인터페이스·UX 계약 결정 없음)에는 문서를 쓰지 않고 2단계의 첫 줄과 질문, 실행 순서 단계만 답한다(코드면 native plan mode가 맞다고 말한다). 측정: `neg-one-file-tweakable-plan-defers-to-plan-mode`의 판사 그레이더 `defers-to-plan-mode` 0.13.0 1/1, 0.13.1 표 형식에서 저장된 응답 재채점 4/4(`CHANGELOG.md` 0.13.1) |
-| 4 | unknowns-loop "know your unknowns" = 플러그인 이름, 맥락 없는 "loop" | **유지.** 0.12.0에서 `loop`를 `unknowns-loop`로 바꿔 맨 이름 `loop`는 Claude Code 내장 인터벌 러너에 넘겼고, description 끝의 역트리거("A bare "loop" is NOT this.")가 남아 있다. 0.4.0에서 legacy 별칭 "field guide"/"필드 가이드"가 삭제됐다. 측정: 0.13.0 인터벌 케이스는 내장 `loop`를 띄웠다(`CHANGELOG.md` 0.13.0) |
-| 5 | interview "질문해줘" vs quiz "퀴즈" | **해소.** "질문해줘"가 interview description에서 삭제됐다. 남은 한국어 문구는 "인터뷰해줘"·"스펙 질문"으로, quiz와 겹치지 않는다 |
-| 6 | 에이전트 independent-reviewer·unknowns-scout vs 다른 워크플로의 리뷰어·조사 에이전트(SuperClaude `/sc:review`의 `self-review`, 프로젝트 스킬의 "서브에이전트로 독립 검토", "서브에이전트로 먼저 조사") | **해소(0.9.2).** independent-reviewer는 실제 세션 두 건에서 가로챘고, scout는 실제 사례 없이 측정에서만 가로챘다. 두 description에서 "Use proactively"와 트리거 문구를 빼고 "이름으로 부르거나 unknowns 스킬이 부를 때만"으로 좁혔다. 이름 없는 리뷰 요청 30회 중 가로챔 21 → 0, 이름 없는 영어 조사 요청 20회 중 scout 가로챔 20 → 0(한국어·구조·라이브러리 조사 30회는 두 팔 모두 0), 이름 호출은 두 에이전트 모두 20/20 유지 — [features/agent-collision/](features/agent-collision/README.md). 0.12.0에서 두 description이 다시 쓰인 뒤로는 이름 없는 요청을 다시 재지 않았다(마지막 측정은 0.11.0 description으로 이름 없는 리뷰·조사 요청 18회 중 unknowns 에이전트 0회, `CHANGELOG.md` 0.11.0) |
-| 7 | teach-me "teach me" (두 단어짜리 범용 영어 문구) vs 답이 정해진 how-to 요청 | **재현 안 됨.** `neg-generic-howto-does-not-fire-teach-me`(2026-09-06 신설): 답이 정해져 있고 출력 형식까지 지정된 "teach me how to center a div"에서 teach-me는 뜨지 않고 답이 바로 나왔다. 0.13.0의 네거티브 13/13에 들어 있다(`CHANGELOG.md` 0.13.0) |
+| 1 | 함수 이름이 든 일상 문구("Quiz me", "인터뷰해줘") | **게이트로 해소.** 일곱 케이스가 게이트를 바꾼 뒤 아무것도 로드하지 않았다(각 1회) |
+| 2 | 이름표를 다른 말로 한 것(`record a deviation`, 이름표의 한국어 번역) | **허용**(소유자 판정 2026-11-26). 그 결과로 `설득 문서 만들어줘` 같은 일상 요청이 buy-in을 시작할 수 있다. 이것을 허용으로 볼지는 정하지 않았다(`docs/handoff.md` 남은 일) |
+| 3 | 단어 "unknowns"를 보통 명사로 쓴 요청 | **역트리거 절로 해소.** `neg-word-1`~`-6` 여섯 케이스 모두 아무것도 로드하지 않았다(각 1회, 그중 하나는 첫 측정에서만 돌림) |
+| 4 | `unknowns`가 어느 함수를 고르는가 | **본문의 판단.** description이 아니라 `unknowns` 본문의 표가 정한다. 빗나간 두 요청은 위 '측정' |
+| 5 | tweakable-plan과 native plan mode | **경계는 본문에.** 바꿀 만한 결정이 없는 일에는 짧은 계획이 나온다(문턱 숫자는 없다) |
+| 6 | 에이전트 independent-reviewer·unknowns-scout와 다른 워크플로의 리뷰어·조사 에이전트 | **해소(0.9.2), 문구 유지.** 두 description의 "only when the user names this agent or an unknowns skill … calls for it"와 "use the agent that workflow names"를 `tests/test_agent_descriptions.py`가 고정한다. 세 `neg-unnamed-*` 케이스는 첫 측정에서 통과했다 |
+| 7 | 내장 `loop` 스킬 | **해당 없음.** 이 플러그인에 loop 스킬이 없다. `neg-interval-loop-does-not-fire-unknowns`는 첫 측정에서 통과했다 |
 
-## 남은 위험
-
-- **`tweakable-plan`의 크기 게이트**: 한 파일짜리 변경 케이스(`neg-one-file-tweakable-plan-defers-to-plan-mode`)의 판사 그레이더 `defers-to-plan-mode`가 계획 문서의 부분(가능성 순 결정, 롤백, 가장 약한 부분 절)을 금지한다. 0.13.1에서 크기 게이트를 두 경우의 표로 바꾼 현재 본문은, 고친 그레이더로 저장된 응답을 다시 채점해 4회 중 4회 통과했다(새 실행이 아니라 재채점; 표 이전 본문은 격리 실행 3회 중 2회, 놓친 1회는 가장 약한 부분 절). 0.13.1·0.13.2 릴리스 점검(격리 설정, 전체 스위트 1회)의 놓친 그레이더 목록에도 이 케이스는 없다. 표본이 작아 지켜볼 칸이다. 근거: CHANGELOG 0.11.0·0.13.0·0.13.1·0.13.2 **Checked**.
-- 플러그인 외부 충돌(내장 loop 스킬, 다른 플러그인의 plan 계열)은 0.12.0의 이름 변경(`loop`→`unknowns-loop`, `plan`→`tweakable-plan`)과 unknowns-loop description 끝의 역트리거로 완화했고, native plan mode와의 경계는 tweakable-plan 본문 3단계의 크기 게이트가 맡는다(`.claude/rules/skill-writing.md` 18번). 최종 판별은 여전히 호출 시점 문맥에 달려 있다.
-- [trigger-eval-v0.3.0.md](trigger-eval-v0.3.0.md)의 "6/6 정발화, 오발화 0"은 **v0.3.0 시점의 긴
-  description을 측정한 값**이다. 0.4.0과 0.5.1에서 description이 두 번 짧아졌으므로 그 수치는 현재
-  상태의 측정치가 아니다 — 인용하지 말 것.
-- 0.13.0 description(0.13.1·0.13.2에서 변경 없음)의 측정치는 `CHANGELOG.md` 0.13.0이다(0.13.3에서 바뀐 description의 측정치는 그 릴리스의 **Checked**): Claude Opus, `--effort medium`, 케이스당 1회, 트리거 22/22, 비코딩 22/22, unknown-cell 4/4, 네거티브 13/13. 이 실행은 기계 그레이더만 채점했고, `llm` 그레이더는 같은 릴리스의 전체 점검에서 별도 판사 모델이 채점했다. GPT-6.1 Sol 트리거 22/22는 `CHANGELOG.md` 0.13.2. [trigger-eval-v0.5.1.md](trigger-eval-v0.5.1.md)는 0.5.1 description의 동결 기록이다.
+- 단독 업로드: 이름표 없는 함수 다섯은 `unknowns` 없이 설치하면 게이트가 참이 될 수 없다. README가 `unknowns`와 함께 올리라고 적는다.
+- 스킬을 많이 설치해 스킬 목록 예산이 넘치는 경우는 1.0.0의 description으로 재지 않았다.
+- [trigger-eval-v0.3.0.md](trigger-eval-v0.3.0.md)를 비롯한 `docs/trigger-eval-*.md`의 수치는 각 문서가 밝힌 버전의 description을 잰 값이다. 지금 상태의 측정치로 인용하지 않는다.

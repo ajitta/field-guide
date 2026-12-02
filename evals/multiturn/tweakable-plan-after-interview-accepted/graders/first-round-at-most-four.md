@@ -2,7 +2,7 @@
 type: question_count
 turn: 2
 max: 4
-weight: 0.5
+weight: 0
 ---
 
 Counts the numbered question items in the reply right after the user takes the

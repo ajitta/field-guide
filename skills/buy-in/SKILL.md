@@ -1,46 +1,52 @@
 ---
 name: buy-in
 description: >
-  The buy-in doc — surface what approvers don't know and will object to; answer with
-  evidence, limits and who signs. Use only if the user says "unknowns" or "buy-in doc" or
-  an unknowns skill calls it.
+  The buy-in doc — find what approvers do not know and will ask, and answer it with
+  evidence and limits. Use only on "buy-in doc" or when the unknowns skill runs it.
 ---
 
-# Buy-in — The Buy-In Doc
+Before the user asks others to approve the work or agree to it (reviewers, a director, a funder, a client, a committee, a team), they hold a document for those people to read: it shows them the result, answers each concern of theirs (what one of them does not know, will ask or objects to) with evidence they can follow, and names what is not done, not known or not checked. Approval turns on what the approvers do not know, and the user does not yet know how they will react: a concern found before the meeting is answered in the document, and one found in the meeting is answered by whoever speaks first. A method put on a request with no gap of its kind competes with the request, so where a request asks for a document that nobody is asked to approve or agree to (notes for the user's own file, a summary for someone who has already agreed), it is simply written, with a line saying that no approval was found to prepare for, and nothing below applies to it.
 
-This skill serves what the user does not know and you do, and surfaces the approvers' gaps.
+## What it works from
 
-When you and the user both seem to understand the request, do it without this method: if its result carries weight (it ships, is sent or is hard to undo), first read back in 2–3 lines the request as you understand it, the assumptions you are making and what outcome counts as done, as the whole reply, and do it once the user confirms; a self-evident request (fix a typo) needs no read-back. When the read-back exposes a mismatch, route by who does not know: the user → the **teach-me** skill; you → the **interview** skill; neither of you → the **blindspot** skill. A misread weighty request costs the work built on it; a read-back costs one exchange.
+The work, as far as it can be reached. What it was for and what "done" was to look like, its plan, the record of where the work left that plan, and any defect found, each taken from the request, this conversation or its file; one that was not given and cannot be found is named as missing and not rebuilt from the work, since a missing input rebuilt from the work measures the work against its producer's own reading of it, which it always passes. Who approves and how the decision is made. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. The user's answers and the changes they ask for.
 
-The work is done, but the approvers have not seen what the user has, and the user does not yet know how they will react. Approval turns on what the approvers do not know, so the doc finds those unknowns and answers them with evidence before the meeting, not in it.
+What the user knows about the approvers and you cannot: who decides, what is asked of them, what each of them cares about or has objected to before, what they are answerable for. It is asked for before the document claims to answer them, where the user has neither said it nor declined to. Where they decline, or there is no user to answer, the document is written all the same, and the reply says that the concerns in it are yours and which of these things about the approvers nobody said.
 
-## Procedure
+## What bears on how you write it
 
-1. Identify the target and the inputs:
+What to ask first, how the document is ordered and how long it is is yours to judge from what follows and from these approvers.
 
-   a. Identify the target work and the approvers (reviewers, a director, a funder, a client, a committee) from the text the user gave with the request or after the skill name. No such text → this session's finished work, approvers = the people who will review it.
+The document is read by the approvers and the reply by the user, and they need different things. Which concern is your guess, what the user told you about a named approver, and what is still to find out about the approvers before asking are for the user: put in the document, they are read by the people they are about, or the user strips them out by hand and a limit goes with them. What is not done, not known or not checked about the work is for the approvers.
 
-   b. Take as inputs the done criteria and the outcome the work is for, the approved plan or spec, the deliverable (the prototype, draft or change), and the deviation log (`IMPLEMENTATION_NOTES.md` by default for code work, otherwise the file the user names or `DEVIATIONS.md` beside the deliverable). An input that does not exist is named under the known limitations (step 5) rather than reconstructed, because a missing input rebuilt from the work would measure the work against the producer's own reading of it.
-2. **Map the approvers' unknowns**:
+An approver who sees the result first reads the rest differently. Something shown (a running demo or a screenshot for software; a sample, an excerpt, a pilot result otherwise) does what a description of it cannot; where nothing can be shown, that is itself something they should be told.
 
-   a. For each approver, list what they do not know about the work that their decision depends on, and the objections they are likely to raise (~5 in total).
+The user knows the approvers and you do not. A concern you supply is a guess about people you have never met, and the one the decision turns on is usually not on a general list. What neither of you knows about them is worth finding out before the meeting, and the reply can say who could answer it.
 
-   b. Ask the user what they know about each approver that you cannot: their priorities, past objections, what they are measured on, the unwritten politics around the decision. Mark each point that neither of you knows as a question to find out before asking for approval, with who could answer it.
-3. **Lead with the result shown**: open with what the work does or delivers, shown rather than described (a running demo or screenshot for software; a sample, an excerpt, a pilot result or a budget table otherwise), so an approver sees the result before reading the rest. When nothing can be shown, say so and list it under the known limitations (step 5).
-4. **Answer each unknown and objection with evidence**:
+An answer is worth what it rests on. One that rests on something the approver can open (the plan, an entry of the record of where the work left it, a measurement, a source document, a test run) can be followed. One that rests on the user's own statement stands as their statement, and where no record was opened that confirms it, the document says that it is as reported. One that rests on neither is a promise made in the user's name to the people who will hold them to it: a commitment, a figure, a date or a name the user did not give is that kind of promise.
 
-   a. Answer each item from step 2 with **evidence**, and give every answer a reference the approver can follow (spec §, deviation log entry date, metric, source document, test run, `file:line`).
+Not hiding is what the approvers' trust rests on. What is not done, what was dropped and why, and what is still pending are found by an approver sooner or later, and found in the document they count for the user. A limit left out because nobody mentioned it reads afterwards as one that was hidden.
 
-   b. Use the `unknowns:independent-reviewer` agent to check the evidence, including its "verified OK" list. Hand it the done criteria, the outcome, the approved plan, the deviation log, the deliverable (for code, the diff range or touched files and how to run the tests), and the claims the work rests on. Hand over the text of each of these that exists only in the conversation, every item as written, since the agent sees only its packet. Even when the user produced the work, hand the independent-reviewer agent each statement in any report the user gave of where the work stands (e.g. what is done, figures so far, what is still pending) among the claims, with the record that statement reports on named as its original source. Apart from the user's statements of where the work stands, leave out the producer's own summary and any verdict of yours on the work (e.g. "on track"), so the review checks the work rather than the narrative.
+The work can meet what "done" was to look like and still not have achieved what it was for, and the reverse. Each thing "done" was to look like is set against the state of the work, and whether the work has achieved what it was for is said only as far as something shows it.
 
-   c. Move every answer that has no evidence, or whose evidence the independent-reviewer agent could not confirm, to the known limitations (step 5).
+A check by whoever produced the work checks the account and not the work. The check sets each claim made about the work, the user's own statements of where it stands among them, against the work and its records, so it needs something to open: where the work is here only as the user's statements, nothing is checked, and the document says that what it states about the work is as the user reported it. Where there is something to open, `independent-reviewer` makes the check if agents can be started. It sees nothing of this conversation, so it is handed, as content and each as written, what "done" was to look like, what the work was for, the plan, the record of where the work left the plan, the work itself or where to open it (for code, what changed and how to run its tests), and the claims, each with the source it reports on; it is not handed your summary or your verdict, since a checker handed the verdict checks the narrative; and it is told that the check is its part and the document is not, and that it is done when each thing handed to it has been checked or named as not checked. Where there is something to open and no agent can be started, the check is yours, and the document says that nobody apart from its writer checked the work, and, where the work is yours too, that the check is the producer's own. Whoever made it, each thing the check confirmed, found contradicted, could not confirm or did not check stands in your reply, or is named there as left out with the reason, since the user sees a reviewer's report only through you; and an answer that a record was opened for and did not confirm moves to the limits.
 
-   Without a tool, do the step in the conversation and say what could not be checked.
-5. **Known limitations and unresolved unknowns**: list here the questions from step 2b nobody could answer yet, the answers moved here in step 4c, the result step 3 could not show, the inputs from step 1b that do not exist, and, if a deviation log exists (file or in-conversation), its recorded deviations and unresolved risks. Not hiding is the basis of trust.
-6. **Who signs off**: name the approvers who must sign off, with roles, and what each will check.
+What the user says nothing about has not been withdrawn. A limit they did not mention when reacting to the document stays in front of the approvers.
 
-## Output
+The document is the user's to send: it stays in the conversation unless they name where it goes.
 
-Unless the user names another place for it, the doc is Markdown in the conversation, and where it goes from there is the user's choice, because the user reacts to its numbered entries there and decides who sees a doc about its approvers.
+## What it returns
 
-Reaction: number the approvers' unknowns, objections, limitations and sign-off entries; the user picks keep or revise for each and answers the step 2b questions they can, and the final doc holds the kept entries, each revised entry rewritten as the user directs, each entry with no pick as drafted, the user's answers, and each step 2b question the user did not answer, still open under the known limitations, with the reply naming the entries that had no pick, so a limitation the user did not pick stays in front of the approvers; a missing pick is undecided.
+The document, for the approvers to read, shown to the user first with the reply asking them what to change. It leads with the result: shown, or, where nothing can be shown, stated in words with a line saying that it could not be shown, which also stands among its limits. Then it holds:
+
+- **What the approvers are asked to decide**, as the user said it.
+- **Each concern and its answer:** resting on evidence the approver can open, with where; on the user's statement, said as theirs; or standing as not yet answered.
+- **What "done" was to look like, set against the state of the work**, criterion by criterion; and what the work was for, with what shows whether that has come about, or that nothing yet shows it.
+- **The limits**, each as it is: what is not done, what was dropped and why, what is pending, what nobody knows, what was not checked, an input that is missing, a defect found, and what the record of where the work left the plan holds.
+- **Who checked it and what the check found**, or that nothing was checked and what it states about the work is as the user reported it.
+
+Nothing stands in it as the user's commitment, decision, figure or fact that they did not give.
+
+Beside it in the reply each time it is shown, for the user alone: which concerns are yours and whose each of the others is; who decides and how, as far as that was said; and what is still to find out about the approvers before asking, with who could answer it.
+
+It has returned when the document stands as the user wants it: they have passed it as shown, or have said what to change and been given it again with the change. After a change, the document stands whole, with the change applied wherever the changed thing appears and in everything worked out from it, and every part they did not mention stands as it was, the limits among them.

@@ -56,9 +56,10 @@ gap between them is your unknowns."
 | 10 | The Buy-In Doc | Post-implementation | `buy-in` skill |
 | 11 | Quiz Me Before I Merge | Post-implementation | `quiz` skill |
 
-The `unknowns-loop` skill is the orchestrator that threads these techniques in order
-(it has no original counterpart); the `independent-reviewer` agent, which the `buy-in`
-skill calls to check the evidence behind each answer, is a plugin extension.
+The `unknowns` skill is the caller that runs these techniques (it has no original
+counterpart; until 1.0.0 an orchestrating skill, `unknowns-loop`, stood in its place);
+the `independent-reviewer` agent, which the `buy-in` skill can hand its check to, is a
+plugin extension.
 
 ## Per-example source record (prompt + provenance)
 
@@ -230,16 +231,28 @@ agent can read, keeping the loop short.
 
 ## Extensions made while building the plugin (not in the sources — design judgment)
 
+Since 1.0.0 the skill texts state what each technique returns and the grounds for
+judging how, and no longer fix steps, counts or layouts. Where an entry below names a
+step, a count, a fixed list of categories or a fixed format, it describes the texts up
+to 0.17.0. 1.0.0 keeps the idea as a ground for judgment or as part of what is
+returned, and not the fixed form: reference reads each part as kept, changed or left
+out; interview asks first for what the shape of the work turns on and what bears on
+harm that cannot be undone; brainstorm gives each pick what it would take, a first
+step, what could go wrong and what would show that the problem has moved.
+
 Structural extensions:
 
-- Each skill's concrete prompt templates, procedures, and priority lists (the
-  sources are example demonstrations)
-- The deviation log's file names and entry format (`IMPLEMENTATION_NOTES.md` for code
-  work, otherwise the file the user names or `DEVIATIONS.md` beside the deliverable; the
-  talk only says "log it"; the demo writes `docs/notes/export-feature-implementation.md`)
-- The `unknowns-loop` skill's sequence: a read-back for requests both sides understand,
-  done criteria in one exchange, stages before, during and after the work, and an
-  outcome check with the user
+- Each skill's contract and grounds (the sources are example demonstrations); up to
+  0.17.0, each skill's concrete prompt templates, procedures and priority lists
+- The deviation log's entry: what was found, what the plan had, what else was built on
+  it, what the work now does, and apart from these the account of why (the talk only
+  says "log it"; the demo writes `docs/notes/export-feature-implementation.md`). Up to
+  0.17.0 the file names were fixed too (`IMPLEMENTATION_NOTES.md` for code work,
+  otherwise `DEVIATIONS.md` beside the deliverable); 1.0.0 leaves the name to the work
+- What `unknowns` returns for a task: the outcome, the done criteria and the limits
+  stated for the user to correct before the work, a record of where the work left the
+  plan, each criterion set against evidence, and an outcome check with the user. Up to
+  0.17.0 this was the `unknowns-loop` skill's fixed sequence of stages
 - The plugin's scope: three cells of what the user and the AI know (adapted from the
   Johari window's Blind, Hidden and Unknown panes), in any domain, judged by the outcome
 - The `independent-reviewer` agent (an extension of the talk's "stay in the
@@ -247,7 +260,10 @@ Structural extensions:
 
 Devices that read as source-derived but are not (each with the source's counterpart).
 Two entries left this list in 0.4.0: blindspot now uses the source's four card kinds,
-and quiz now asks the source's six questions with a pass gate.
+and quiz asked the source's six questions with a pass gate (1.0.0 keeps neither as a
+fixed format: blindspot's text describes the four kinds in plain words as what a search
+looks for, with no card labels, and how many questions quiz asks is the model's to
+judge).
 
 - **A sort axis for blindspot cards** (`blindspot`, `unknowns-scout`, README) — demo 01
   *types* its seven cards (Landmine / Convention / Missing concept / History) and does not
@@ -274,13 +290,13 @@ and quiz now asks the source's six questions with a pass gate.
   conservative option, log it under 'Deviations', and keep going", which the
   `deviation-log` skill also does.
 
-Numeric defaults in these extensions are deliberate initial guesses, not
-source-derived, for example the interview cap of 4
+Numeric defaults in these extensions were deliberate initial guesses, not
+source-derived, and 1.0.0 drops them; for example the interview cap of 4
 questions per round (the **example page's demo 06**, not the talk, asks one question at
 a time — "Interview me one question at a time about anything still ambiguous in the
 annotation-export feature"; the talk's only count is "ask me 40 questions about the
-spec". 4 per round trades that fidelity for fewer round-trips). It is a tunable default
-to adjust with use, not a conclusion.
+spec". 4 per round traded that fidelity for fewer round-trips). In 1.0.0 how many
+questions and in what form is the model's to judge from the grounds in the text.
 
 Note: "there are no trade-offs" is not applied literally — it means **don't
 compromise too early based on yesterday's cost structure**. Model usage fees,

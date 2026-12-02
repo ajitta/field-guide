@@ -1,72 +1,47 @@
 ---
 name: quiz
 description: >
-  Comprehension quiz — explain the work, then quiz the user so they can defend it at
-  handover; runs even when a quiz is easy to write. Use only if the user says "unknowns"
-  or an unknowns skill calls it.
+  Comprehension quiz — explain work the user did not make by hand, then quiz them, so they
+  know which parts they can answer for. Use only when the unknowns skill runs it.
 ---
 
-# Quiz — Post-Work Comprehension Check (Stay in the Loop)
+Before the user presents work they did not make by hand, they know which parts of it they can explain and answer for, which they cannot yet, and where to read again for those. They are the one who opens the pull request, sends the document or stands in the meeting, so the questions come to them, and the understanding of work that was delegated stays with whoever made it unless it is carried over. A method put on a request with no gap of its kind competes with the request, so where a request asks for something other than understanding work that was made (a line to sort), it is simply done, with a line saying that it is not a request about work to understand, and nothing below applies to it.
 
-This skill serves what the user does not know and you do, and surfaces the user's gaps.
+## What it works from
 
-When you and the user both seem to understand the request, do it without this method: if its result carries weight (it ships, is sent or is hard to undo), first read back in 2–3 lines the request as you understand it, the assumptions you are making and what outcome counts as done, as the whole reply, and do it once the user confirms; a self-evident request (fix a typo) needs no read-back. When the read-back exposes a mismatch, route by who does not know: the user → the **teach-me** skill; you → the **interview** skill; neither of you → the **blindspot** skill. A misread weighty request costs the work built on it; a read-back costs one exchange.
+The work itself (a change, a document, an analysis), read as far as it can be reached; where only a paste can be reached, the paste is all of it that can be seen. With no work named, the work of this conversation, and with none there either, the one thing asked is which work. Its plan and the record of where the work left that plan, where there are any. What an earlier skill returned in this conversation, where one ran, taken with its marks: whose each thing in it is and how each fact in it is known. The user's answers, as they gave them.
 
-Even when the work was delegated, **the user must be able to explain the result**: they are the one who presents it, answers for it and acts on it. A request for a quiz on work you largely produced is never clear to both of you by itself, because whether the user can explain the work is what the quiz finds out, so run the Procedure.
+## What bears on how you explain and ask
 
-## Procedure — Part 1: Explain First
+How much to explain, how many questions, in what form and over how many messages is yours to judge from what follows and from this work.
 
-Take the work to quiz on from the text the user gave with the request or after the skill name. With no request text, use the work of this conversation. When the conversation holds no work either, the whole reply is one question for the work, and the deviation log is looked for once the work is named.
+A question on something nobody explained tests luck, so the explanation comes before the questions. What is worth explaining is what the user will have to answer for: what was made or changed and where, the decisions in it and the reason for each, where it would fail first, and what the work does not show.
 
-Before the quiz, explain concisely, anchoring each explained part with **Where:** its location in the work (`file:line` for code; section, page or row otherwise):
+The work does not show everything a question about it can turn on: a function defined elsewhere, how a service outside it behaves, and, in work somebody else made, why a decision was taken. A reason the work or its record states is its maker's account, one the user gave is theirs, and one you infer is yours. Said without that mark, your guess becomes what the user repeats in front of others, and an answer graded against it is graded against a guess. So what the work does not show is named as not shown and theirs to verify, in the explanation, in a question and in a grade alike.
 
-1. **Overall structure** of the work (what was created or changed, where)
-2. **Top 3 design decisions** and why
-3. **Most likely failure points** (if something is wrong, where it surfaces first)
-4. What the **user must verify themselves** (what you cannot guarantee)
+Reading the work closely enough to explain it is also a reading for defects, and a user who passes a quiz on a change that has one goes on to defend it.
 
-Without a tool, do the step in the conversation and say what could not be checked.
+The questions that show whether someone can answer for work are the calls they would have to make when it goes wrong or is questioned: what it does with a given input, why it is this way and not the obvious other way, where to look first when it fails. Recall of a name or a number shows none of that, and neither does a question whose answer stands word for word in the explanation above it, which tests whether that was read; one that carries the explanation to a case it did not show tests whether it was understood. Where the record of where the work left its plan holds a departure, that departure is one of the things a reviewer asks about. A part nobody was asked about is a part nobody knows whether they can answer for.
 
-## Procedure — Part 2: Six-Question Gate
+Picking the right option shows recognition, and saying it unprompted is what the user will have to do in front of others. Where options are offered, one that differs from the rest in length or detail gives itself away.
 
-1. Prepare **6 questions**; pass = **all 6 correct**.
+The points a right answer has to hold are fixed before the answers arrive, since points fixed afterwards bend toward the answers. Where files can be written, writing them down first, outside the work's own files, lets them be shown to have come first.
 
-   Question priority, highest first:
+Explaining one answer can give away another.
 
-   | Priority | Question type | Example |
-   |---|---|---|
-   | 1 | failure response | "X goes wrong — where do you look first, what do you do" |
-   | 2 | design rationale | "why B, not A" |
-   | 3 | behavior prediction | "given this input, what result" |
-   | — | rote recall | avoid |
+## What it returns
 
-   Each question is a call the user would have to make when something goes wrong or someone questions the work, not trivia.
+The explanation, then the questions. Nothing marks or explains an answer until every question the quiz is going to ask has been asked and has its answer or has been passed over, however many messages the questions took. Until then no reply gives the points fixed beforehand as the answer to a question or says where they are kept, since points the user has been pointed to are points shown; the explanation is not cut short for the sake of the points.
 
-   If the deviation log (`IMPLEMENTATION_NOTES.md` by default for code work, otherwise the file the user names or `DEVIATIONS.md` beside the deliverable) exists as a file, or is restated in this conversation, make at least 1 of the six questions about its recorded deviations.
+A defect found in the work, said as a defect, with the place it sits and how it is known: with the explanation, or, where a question turns on it, once the answers are in, and in any case before the quiz ends, one the user stopped early included. Where a defect is held for a question, the explanation of that part says what the part is for and nothing about what it does that is not so, and the first reply that asks a question says that something was found in the work, that presenting the work should wait for the grading, and that stopping the quiz gets what was found told at once: said, since a user who reads the questions and never answers would otherwise go on with a defect nobody told them of, and without naming what was found or where it sits, since that gives away the answer of the question that turns on it. A user who asks what was found is given the same choice: it comes with the grading, or at once if they stop there.
 
-   a. Five are multiple choice. Number their options, and keep answer keys hidden until the user has answered: format every option the same way, with no bold, tick or other mark on the correct one. Give every option of a question similar length and detail, so the key cannot be read from the options' form: when the correct option carries a cause, a consequence or a remedy, give each distractor one too.
+After the answers, the points fixed beforehand are shown, with where they were written down or that they were written nowhere, and each answer is graded against them as the user gave it, with what the work does at the place the question is about, and for each one wrong, right in part or passed over, the place to read again.
 
-   b. The sixth is a **teach-back** in plain text, not a choice: "Explain to a reviewer, in your own words, <the work's riskiest decision>."
+Last, where they stand, part by part:
 
-   c. Commit to the 2–3 points, each with its change site, all of which a correct teach-back explanation must mention, **before** reading the answer: write them to `.unknowns/<YYYY-MM-DD>-quiz-<slug>-key.md` before asking. Keep the key out of the questions and reply until the user has answered.
+- **Answered right:** a part they can answer for, on their answer alone.
+- **Answered wrong or in part, or passed over:** a part they cannot answer for yet, whatever the rest shows.
+- **Turning on what the work does not show:** theirs to verify; no answer shows it either way.
+- **Not asked about:** not known.
 
-   Picking the right option only shows recognition; saying it unprompted is what the user will have to do in the handoff, the meeting or the PR. Writing the key file before asking and quoting it when grading makes the key provably predate the answer.
-
-2. Ask the prepared questions. Ask the five multiple-choice questions in one batch, splitting it across calls when the question tool accepts fewer questions. Ask the teach-back separately in plain text. Ask for the answers by question and option number, with no sample answer line: a sample made of option numbers can match the key. Start grading the answers and explaining them once the user has replied to every prepared question, the teach-back included, a blank or a skip counting as a reply: an explanation of a multiple-choice answer can state a point of the teach-back key.
-3. Grade answers.
-
-   a. Grade the teach-back against the 2–3 points in the key file written for it under step 1c, and quote that file when grading.
-
-   b. For each wrong or blank answer, name the **exact change site** to re-read (`file:line`, section or page). If the change site is unavailable, mark it unverified.
-
-4. For each wrong or blank answer, re-explain only the part of the work that answer missed, then offer a retry: one new question per wrong or blank answer only, in the same format (multiple choice or teach-back), of the same question type and on the same part of the work, prepared, asked and graded by the rules of steps 1–3, not a new six-question set. Each retry question answered correctly adds one to the score, so a retry that answers every question correctly brings it to 6/6.
-5. Close the gate by score:
-
-   | Score | What to do |
-   |---|---|
-   | 6/6 | Passed. When the work needs approval, suggest the **buy-in** skill. |
-   | Below 6/6 | The result stays "not yet" — list the change sites to re-read and offer the retry from step 4. |
-
-## Output
-
-After closing the gate in step 5, assemble the answers + teach-back + final score + change sites to re-read as copyable text.
+Another try is theirs to take, and the reply says so. A try asks new questions on the parts they missed, since the grading has shown the answers to the old ones, with its points fixed beforehand and neither shown nor pointed to until its answers are in, as with the first.

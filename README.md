@@ -4,21 +4,15 @@
 
 > The map is not the territory — the gap is your unknowns.
 
-**The bottleneck of a strong model is not the model — it is keeping the map (the plan)
-aligned with the territory (the actual situation: its rules, people, material and
-constraints).** Some of that gap is what you don't know, some is what the AI doesn't know
-about your situation, and the widest part is what neither of you knows yet. This plugin
-gives you an operating loop for finding and managing that gap before, during and after
-the work, in any domain — a grant, a policy, an event, a study, a hire, a codebase: 11
-skills and 2 Claude Code agents.
+**The bottleneck of a strong model is not the model — it is keeping the map (the plan) aligned with the territory (the actual situation: its rules, people, material and constraints).** Some of that gap is what you don't know, some is what the AI doesn't know about your situation, and the widest part is what neither of you knows yet. This plugin is for finding that gap while finding it is cheap, before, during and after the work, in any domain — a grant, a policy, an event, a study, a hire, a codebase. It is one skill, `unknowns`, and ten functions it runs: 11 skills and 2 Claude Code agents.
 
 What that buys you, concretely:
 
 - You and the AI find out what you didn't know **before** the work starts, not after it is handed over.
-- The work is judged by the outcome you were after, not only by the artifact: the loop ends by asking you whether the result achieved it.
-- A request you and the AI both understand gets no method. Inside a skill or the loop, a request whose result carries weight is first read back in 2–3 lines (the request, the assumptions, what counts as done) and done once you confirm; a trivial request is just done. A mismatch goes to teach-me (you don't know), interview (the AI doesn't) or blindspot (neither). For that read-back on every request, see Scenario A.
-- Reactable deliverables are **Markdown in the conversation**, with numbered items and an assembled reply you can copy. Select the item numbers or describe the changes you want.
-- When the work departs from the plan, the deviation-log skill records each departure in a file you review at wrap-up; it runs when you call it by name, say "unknowns" or "deviation log" in the request, or work inside the loop, and does not start on its own.
+- The work is judged by the outcome you were after, not only by the artifact: called with a task, `unknowns` ends by asking you whether the result achieved it.
+- No skill is meant to start unless you call it (the FAQ says what was measured). A function called on a request that has no gap of its kind just does the request and says so in a line. For a short read-back before a request whose result carries weight, see Scenario A.
+- Deliverables are **Markdown in the conversation**, and each thing in them is marked as what it is: what you said, what the AI assumed, what nobody has decided, and, where a result rests on sources, how each fact is known (for example read here, general knowledge, not checked).
+- When the work departs from the plan, the deviation-log function records each departure in a file you can open later; it runs when you call it and does not start on its own.
 
 > **Measurement status: unmeasured.** The value contract
 > ([`docs/value-contract.md`](docs/value-contract.md), kept as a record since 0.11.0) set the bar: this plugin earns its
@@ -26,13 +20,9 @@ What that buys you, concretely:
 > decision. The plugin ships no in-session measurement of that, so the claims above
 > are design intent, not measured outcomes.
 
-It packages the methodology of Thariq Shihipar (Anthropic, Claude Code team). Two sources
-are the origin: the talk **"Field Guide to Fable"** (AI Engineer World's Fair 2026
-keynote) and the example collection **"Know your unknowns"** (11 interactive examples) —
-https://thariqs.github.io/html-effectiveness/unknowns/. The 11 skills cover all 11
-original examples (prototypes covers two of them; unknowns-loop is the orchestrator with no
-original counterpart). For fact-checking details, see
-[`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md).
+It packages the methodology of Thariq Shihipar (Anthropic, Claude Code team). Two sources are the origin: the talk **"Field Guide to Fable"** (AI Engineer World's Fair 2026 keynote) and the example collection **"Know your unknowns"** (11 interactive examples) — https://thariqs.github.io/html-effectiveness/unknowns/. The ten functions cover all 11 original examples (prototypes covers two of them; `unknowns` is the caller, with no original counterpart). For fact-checking details, see [`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md).
+
+Since 1.0.0 each skill text is written as a function: what it is for, what it works from, what it returns, and the grounds the model needs to judge the way itself. No text gives a procedure as steps. The texts are written for claude-fable-5-2 at high effort.
 
 ---
 
@@ -40,14 +30,14 @@ original counterpart). For fact-checking details, see
 
 Every task has two knowers: you and the AI. The plugin borrows the four panes of the Johari window (Open, Blind, Hidden, Unknown), adapted: "self" is you, "others" is the AI, and the knowledge is about the task. It serves three of the four cells, in any domain: research, policy, events, hiring, a personal decision, or code.
 
-| You : AI | Without the plugin | What the skills do | Skills |
+| You : AI | Without the plugin | What the functions do | Functions |
 |---|---|---|---|
-| known : known — both of you know | The request is self-evident; the AI just does it well. | No method. When the result carries weight, a 2–3-line read-back (the request, the assumptions, what counts as done), then the work on your confirmation; a trivial request is just done. A mismatch goes to teach-me, interview or blindspot. | — |
-| unknown : known — you don't know, the AI does | The AI may get it right, but you (or the people who approve it) cannot judge it. | Surface your gaps or your approvers' gaps. | teach-me, quiz, buy-in |
+| known : known — both of you know | The request is self-evident; the AI just does it well. | Nothing. No skill starts unless you call it, and a function called on such a request just does it. Scenario A has a line for a read-back before weighty requests. | — |
+| unknown : known — you don't know, the AI does | The AI may get it right, but you (or the people who approve it) cannot judge it. | Bring out your gaps or your approvers' gaps. | teach-me, quiz, buy-in |
 | known : unknown — the AI doesn't know, you do | You keep correcting the AI until the result comes out. | Ask or read back what the AI does not know or cannot judge, before deciding. | interview, reference |
-| unknown : unknown — neither of you knows yet | Output appears, but it is unlikely to be what you were after. The widest cell. | Surface both sides' unknowns: yours and the AI's own. | blindspot, brainstorm, prototypes, deviation-log, tweakable-plan, unknowns-loop |
+| unknown : unknown — neither of you knows yet | Output appears, but it is unlikely to be what you were after. The widest cell. | Bring out both sides' unknowns: yours and the AI's own. | blindspot, brainstorm, prototypes, deviation-log, tweakable-plan |
 
-**Output** is what the AI produces; the **outcome** is the achievement you were actually after. A result can meet every done criterion and still miss the outcome, so the loop ends by asking you whether it achieved the outcome.
+`unknowns` serves all three: it judges which gap matters and calls the function made for it. **Output** is what the AI produces; the **outcome** is the achievement you were actually after. A result can meet every done criterion and still miss the outcome, so `unknowns`, called with a task, ends by asking you whether the result achieved the outcome.
 
 ---
 
@@ -63,67 +53,61 @@ Install from the marketplace, inside a Claude Code session:
 Then start a new session (or run `/reload-plugins`) and check it loaded:
 
 ```
-/unknowns:blindspot test
+/unknowns:unknowns
 ```
 
-If the skill asks before it investigates (what you are already sure of, what you are assuming and where you cannot judge, with its own three lists beside them, or first what the task is), it has loaded; after your answer or a skip it investigates and ends at an improved prompt. From there:
+If the reply tells you in a few lines what the ten functions are for and how to call them, it has loaded. From there:
 
-- Big or unfamiliar task, in any domain → `/unknowns:unknowns-loop <task description>` is all
-  you need; Claude drives the rest stage by stage.
-- Only need one technique → invoke that skill directly (`/unknowns:quiz`), or put the word
-  "unknowns" in your request, for example `unknowns, quiz me on this report`.
-- Without "unknowns" or a slash, an everyday request such as `make a plan`, `teach me` or
-  `quiz me` gets an ordinary answer and no skill starts. Five skills also start on their
-  own label: "blind spot pass", "divergent prototypes", "tweakable plan", "deviation log"
-  and "buy-in doc". The same label in other words, such as `record a deviation` or a
-  Korean translation of a label, may start that skill too.
+- Big or unfamiliar task, in any domain → `Use unknowns and work through this with me: <task>`. Claude states the outcome, the done criteria and the limits for you to correct, shows a plan, and carries the task through to the outcome check.
+- Only need one technique → put the word "unknowns" in your request with what you want, for example `unknowns, quiz me on this report`, or type the slash form (`/unknowns:quiz`).
+- Several in an order → name them: `unknowns: a blind spot pass, then interview me on what it leaves open`. Each one's result is shown to you before the next builds on it.
+- Without "unknowns" or a slash, an everyday request such as `make a plan`, `teach me` or `quiz me` gets an ordinary answer and no skill starts. Five functions also start on their own label: "blind spot pass", "divergent prototypes", "tweakable plan", "deviation log" and "buy-in doc". The same label in other words, such as `record a deviation` or a Korean translation of a label, may start that function too.
 
-Other install paths (clone, copy-a-skill, Desktop) are under
-[Install](#install) below.
+Other install paths (clone, copy-a-skill, Desktop) are under [Install](#install) below.
 
 ---
 
 ## Skills at a glance
 
-Covering the original 11 examples — prototypes covers two, unknowns-loop orchestrates.
+Covering the original 11 examples — prototypes covers two, `unknowns` calls the rest.
 
-| Phase | Skill | Cell | What it does | Original example |
+| Phase | Skill | Cell | What you get | Original example |
 |---|---|---|---|---|
-| Before | `blindspot` | neither knows | Blind-spot investigation → improved prompt | Blindspot Pass |
-| Before | `teach-me` | you don't know | Domain vocabulary explainer → precise requests | Teach Me My Unknowns |
-| Before | `interview` | AI doesn't know | The model asks what it cannot know → decision table | The Interview |
-| Before | `prototypes` | neither knows | N variants with different philosophies → assembled requirements | Four Design Directions / Mock |
-| Before | `brainstorm` | neither knows | Map of the solution space → pick an intervention | Brainstorm the Intervention |
-| Before | `reference` | AI doesn't know | Reference analysis + proof of understanding | Point at a Reference |
-| Before | `tweakable-plan` | neither knows | Plan ordered by likelihood-of-change | The Tweakable Plan |
-| During | `deviation-log` | neither knows | Record deviations from the plan | Implementation Notes |
-| After | `quiz` | you don't know | Comprehension quiz | Quiz Me Before I Merge |
-| After | `buy-in` | you don't know | What approvers don't know, answered with evidence | The Buy-In Doc |
-| All | `unknowns-loop` | neither knows | The operating loop that threads all of the above | — |
+| Before | `blindspot` | neither knows | What the territory holds that you did not know to ask about → your request rewritten as a prompt that carries it | Blindspot Pass |
+| Before | `teach-me` | you don't know | The terms the task turns on and a way to judge a result → your request rewritten in those terms | Teach Me My Unknowns |
+| Before | `interview` | AI doesn't know | Your decisions and the facts only you hold, in your words → a prompt for the work | The Interview |
+| Before | `prototypes` | neither knows | Versions that really differ → the requirements your reactions showed | Four Design Directions / Mock |
+| Before | `brainstorm` | neither knows | Ways to act, from this afternoon to a quarter-long bet → detail on your picks | Brainstorm the Intervention |
+| Before | `reference` | AI doesn't know | The AI's reading of your reference, part by part, for you to correct → a plan | Point at a Reference |
+| Before | `tweakable-plan` | neither knows | A plan that leads with the decisions you might change | The Tweakable Plan |
+| During | `deviation-log` | neither knows | A record of where the work left the plan | Implementation Notes |
+| After | `quiz` | you don't know | Which parts of the work you can answer for, and where to read again | Quiz Me Before I Merge |
+| After | `buy-in` | you don't know | A document that answers your approvers with evidence and names the limits | The Buy-In Doc |
+| All | `unknowns` | all three | The caller: one function, several in an order, or a task carried to the outcome check | — |
 
 ---
 
 ## Install
 
-The plugin is `unknowns`. Claude Code uses `/unknowns:<skill>`; elsewhere name the skill (Codex: `$unknowns:<skill>`) or say "unknowns" in the request. Everyday requests without it get an ordinary answer, not a skill.
+The plugin is `unknowns`. Say "unknowns" in the request, or use the slash form: Claude Code uses `/unknowns:<skill>`, Codex `$unknowns:<skill>`. Everyday requests without either get an ordinary answer, not a skill.
 
-**Checked by the owner on 0.12.2 (2026-10-28):** the claude.ai install through Add marketplace, which also reaches the Claude mobile app, and the ChatGPT zip upload with a skill called from ChatGPT mobile. **Checked by the owner on 0.14.0 (2026-11-26):** the claude.ai Add marketplace install, the Codex CLI marketplace install and the ChatGPT desktop marketplace install, each with the plugin installed and the loop starting; Claude desktop; and the ChatGPT zip upload of 0.14.0. **Not yet checked by the owner:** the claude.ai zip upload (not needed when the marketplace route is used). Recorded automated runs, not owner checks: the Codex CLI with this plugin on 0.10.0, 0.12.1, 0.12.3 and 0.13.0–0.13.4, and an install into an empty Claude Code config from both marketplaces (this repository and `ajitta/claude-plugins`) on 0.13.2, 0.13.3, 0.13.4 and 0.14.0; see `CHANGELOG.md`.
+**Checked by the owner on 0.12.2 (2026-10-28):** the claude.ai install through Add marketplace, which also reaches the Claude mobile app, and the ChatGPT zip upload with a skill called from ChatGPT mobile. **Checked by the owner on 0.14.0 (2026-11-26):** the claude.ai Add marketplace install, the Codex CLI marketplace install and the ChatGPT desktop marketplace install, each with the plugin installed and its main skill starting; Claude desktop; and the ChatGPT zip upload of 0.14.0. **Not yet checked by the owner:** the claude.ai zip upload (not needed when the marketplace route is used), and any of these routes on 1.0.0. Recorded automated runs, not owner checks: the Codex CLI with this plugin on 0.10.0, 0.12.1, 0.12.3 and 0.13.0–0.13.4, and an install into an empty Claude Code config from both marketplaces (this repository and `ajitta/claude-plugins`) on 0.13.2, 0.13.3, 0.13.4 and 0.14.0; see `CHANGELOG.md`.
 
-**Supported models:** Claude Opus 5.5 and GPT-6.1 Sol at medium effort. The evals run on these; other models and effort levels are not tested.
+**Model:** the texts of 1.0.0 are written for claude-fable-5-2 at high effort, and what was run for the release was run on it in Claude Code. Other models and effort levels can load the plugin; nothing is promised or tested for them, and no check on GPT 6.2 Sol or any other model is made for a release any more.
 
 ### claude.ai web and Claude desktop
 
 1. Open Customize › Plugins › Add › Add marketplace and enter `ajitta/know-your-unknowns`.
 2. Open Discover, select the `unknowns` plugin, and select Add. Adding the marketplace alone does not install the plugin.
-3. Ask for a skill by name or with "unknowns" in the request, for example `unknowns, blind spot pass on our grant application`.
+3. Say "unknowns" in the request, for example `unknowns, blind spot pass on our grant application`.
 
 Instead of steps 1 and 2, use Customize › Plugins › Add › Upload plugin with [know-your-unknowns.zip](https://github.com/ajitta/know-your-unknowns/releases/latest/download/know-your-unknowns.zip). Use the Plugins upload, not the Skills upload. [Claude's official installation guidance](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) says web/Desktop plugins are saved to your account and follow you across supported surfaces. For this plugin the owner uses the Add marketplace route, which reaches the mobile app, so no zip upload is needed; the zip upload route and desktop sync are not yet checked.
 
 ### Claude mobile
 
 1. Install the plugin on claude.ai web as above.
-2. Open the mobile app with the same account and ask for the skill by name or with "unknowns" in the request.
-3. Check that it follows the skill's procedure. The owner reports this route working with the Add marketplace install on 0.12.2 (2026-10-28); no zip upload is needed.
+2. Open the mobile app with the same account and say "unknowns" in the request.
+3. Check that the reply says in a line which function it took. The owner reports this route working with the Add marketplace install on 0.12.2 (2026-10-28); no zip upload is needed.
 
 ### Claude Code
 
@@ -135,7 +119,7 @@ Instead of steps 1 and 2, use Customize › Plugins › Add › Upload plugin wi
    ```
 
 2. Start a new session or run `/reload-plugins`.
-3. Invoke `/unknowns:blindspot test` and check that it asks before it investigates.
+3. Invoke `/unknowns:unknowns` and check that it tells you what the ten functions are for.
 
 ### Codex CLI
 
@@ -146,8 +130,8 @@ Instead of steps 1 and 2, use Customize › Plugins › Add › Upload plugin wi
    codex plugin add unknowns@know-your-unknowns
    ```
 
-2. Ask with a scoped skill name, for example `$unknowns:tweakable-plan`, followed by the task.
-3. Check the procedure; the owner checked this route on 0.14.0 (2026-11-26).
+2. Ask with a scoped skill name, for example `$unknowns:unknowns`, followed by the task.
+3. Check the reply; the owner checked this route on 0.14.0 (2026-11-26).
 
 ### ChatGPT desktop (with Codex) and mobile
 
@@ -160,14 +144,15 @@ The owner checked the zip upload with a skill called from ChatGPT mobile on 0.12
 
 1. Use the route for your host above with the same package.
 2. No Python or shell is required by the installed plugin: it ships instructions and listing assets only.
-3. Developers building from source need Python; use `py -3` where the development commands below say `python3`. The plugin's behavior inside a host on Windows is not measured.
+3. Developers building from source need Python; use `py -3` where the development commands below say `python3`. The plugin's behavior inside a host on Windows was run only in Claude Code.
 
 ### What works where
 
-- All eleven skills deliver Markdown in the conversation. In blindspot, teach-me, prototypes, brainstorm, reference, tweakable-plan and buy-in you react to numbered items, and your picks assemble into the skill's next deliverable: a revised prompt, a precise request, a requirements list, a reply to send or the final doc. Where a step needs a tool the host lacks, the skill does the step in the conversation and says what could not be checked.
-- The two named agents run in Claude Code and, according to Anthropic's [plugin documentation](https://claude.com/docs/plugins/platform-support), in Cowork (not yet checked with this plugin); chat on claude.ai web, in the desktop app and on mobile skips them. Where they do not run, the steps that call them follow the missing-tool rule above, and buy-in's independent evidence check is not available. A general subagent that a host starts in the reviewer's place, as Codex did in recorded runs, does not carry the independent-reviewer agent's instructions and is not this check.
-- The installed package has no hooks or scripts on any surface. A runnable prototype requested during a task can still be code written to files when the host supports it.
-- The deviation log is a file when files are available (`IMPLEMENTATION_NOTES.md` for code work, otherwise `DEVIATIONS.md` beside the deliverable); otherwise the record stays in the conversation.
+- All eleven skills deliver Markdown in the conversation. You react in your own words or by the labels a reply gives its items, and what you said, what you left open and what you never reacted to stay marked apart in what comes next. Where a file cannot be written, the reply says so and gives the content in the conversation.
+- The two named agents run in Claude Code and, according to Anthropic's [plugin documentation](https://claude.com/docs/plugins/platform-support), in Cowork (not yet checked with this plugin); chat on claude.ai web, in the desktop app and on mobile cannot start them. Where no agent can be started, the assistant does the reading and the check itself, and says that a check of work it produced is the producer's own. A general subagent that a host starts in the reviewer's place, as Codex did in recorded runs, does not carry the independent-reviewer agent's instructions and is not this check.
+- The installed package has no hooks or scripts on any surface. A version that has to be run, or is too long to read in the conversation, is written to a file when the host supports it.
+- The deviation log is a file you can open later, when files are available; its name is the one you give, the one the work already uses, or a new one beside the plan. Otherwise the entries are given in the reply in the form to be saved.
+- quiz fixes the points it will grade by before it asks, and may write them to a file. A host that displays tool calls in full can show that file's content before you answer; if yours does, keep tool output collapsed until the grading.
 
 ### Run straight from a clone
 
@@ -182,7 +167,7 @@ The committed generated output is ready to load. After editing source files, reg
 
 ### Copy individual skills
 
-Copy complete folders from `plugins/unknowns/skills/<name>/`, including their `agents/openai.yaml`. Each skill folder is self-contained.
+Copy complete folders from `plugins/unknowns/skills/<name>/`, including their `agents/openai.yaml`. Each skill folder is self-contained. Copy `unknowns` with any function you copy: five functions (brainstorm, interview, quiz, reference, teach-me) start only when `unknowns` runs them or on a slash command, and nothing is promised for a function installed without it.
 
 For a Claude Code `.claude/skills/` copy with bare agent names, run:
 
@@ -190,7 +175,7 @@ For a Claude Code `.claude/skills/` copy with bare agent names, run:
 python3 scripts/build-skill-zips.py --target local
 ```
 
-Copy the desired folders from `dist/local/`; optional agent prompts come from `claude-code/agents/*.md` into `.claude/agents/`. Invocations become `/blindspot` or `/quiz`.
+Copy the desired folders from `dist/local/`; optional agent prompts come from `claude-code/agents/*.md` into `.claude/agents/`. Invocations become `/unknowns` or `/quiz`.
 
 For hosts accepting one skill at a time through Customize › Skills:
 
@@ -198,7 +183,7 @@ For hosts accepting one skill at a time through Customize › Skills:
 python3 scripts/build-skill-zips.py
 ```
 
-Upload the desired `dist/<skill>.zip` files. They carry the same descriptions as the plugin, each 200 characters or fewer and kept in `scripts/skill-descriptions.json`; the tests check that the two copies match and keep the trigger words listed under each skill below ("unknowns" and the skill's label, where it has one).
+Upload `dist/unknowns.zip` and the `dist/<skill>.zip` files you want beside it. They carry the same descriptions as the plugin, each 200 characters or fewer and kept in `scripts/skill-descriptions.json`; the tests check that the two copies match and that each description ends with its gate.
 
 ### Updating
 
@@ -212,398 +197,232 @@ For the self-hosted marketplace:
 
 Installed updates require a plugin version change. Uploads must be replaced with a newer archive.
 
-Everyday phrases that used to start a skill (for example `make a plan`, `quiz me`, `interview me`, `run the operating loop`) no longer do. Say "unknowns" in the request, use a skill's label where it has one, or use the slash or name form; without them the request is answered normally, without a skill. The catalog [ajitta/claude-plugins](https://github.com/ajitta/claude-plugins) is an alternative marketplace: its install name remains `unknowns@ajitta`.
+**1.0.0:** the `unknowns-loop` skill is removed, with no alias; `unknowns` takes its place. The word "unknowns" now starts `unknowns`, which runs the function your request names, so `unknowns, quiz me on this` still works. A function named in words with no "unknowns" and no slash ("use the interview skill") no longer starts it. Replace uploaded zips, and upload `unknowns` with any function you upload.
 
-Three skills are renamed in 0.12.0: `loop` is now `unknowns-loop`, `notes` is now `deviation-log` and `plan` is now `tweakable-plan`. Type `/unknowns:unknowns-loop`, `/unknowns:deviation-log` and `/unknowns:tweakable-plan` (Codex: `$unknowns:unknowns-loop`, `$unknowns:deviation-log`, `$unknowns:tweakable-plan`), and replace uploaded skill zips; the trigger phrases are unchanged.
+Everyday phrases that used to start a skill (for example `make a plan`, `quiz me`, `interview me`, `run the operating loop`) no longer do. Say "unknowns" in the request, use a function's label where it has one, or use the slash form; without them the request is answered normally, without a skill. The catalog [ajitta/claude-plugins](https://github.com/ajitta/claude-plugins) is an alternative marketplace: its install name remains `unknowns@ajitta`.
 
-Upgrading from 0.1.x, when the plugin was named `field-guide`: run `/plugin uninstall field-guide@ajitta`, then install `unknowns` as in Quick start. The old repository URL (`ajitta/field-guide`) redirects, and the old skill names map `reference-map` → `reference`, `impl-notes` → `deviation-log` (named `notes` until 0.12.0) and `loop` → `unknowns-loop`; the other names stay the same.
+Two skills renamed in 0.12.0 keep their names: `notes` is `deviation-log` and `plan` is `tweakable-plan`. Type `/unknowns:deviation-log` and `/unknowns:tweakable-plan` (Codex: `$unknowns:deviation-log`, `$unknowns:tweakable-plan`).
+
+Upgrading from 0.1.x, when the plugin was named `field-guide`: run `/plugin uninstall field-guide@ajitta`, then install `unknowns` as in Quick start. The old repository URL (`ajitta/field-guide`) redirects, and the old skill names map `reference-map` → `reference` and `impl-notes` → `deviation-log` (named `notes` until 0.12.0); the old `loop` has no successor of the same shape, and `unknowns` with a task is what replaces it.
 
 ---
 
 ## Skill-by-skill usage
 
-### 1. `/unknowns:unknowns-loop` — the full operating loop
+Each section says when to call the skill, how, and what its text asks to come back. The runs for 1.0.0 were one task a function, and some of these things were missed on single tasks (`CHANGELOG.md`, 1.0.0). How the AI gets there (how many questions, in what order, in what form) is its own to judge from the grounds in the skill's text, so two runs need not look alike.
 
-**When**: Large or unfamiliar work with a fuzzy goal: launching a programme, planning an
-event, a study, a product feature. Or whenever you want to proceed "properly, by the book".
+### 1. `/unknowns:unknowns` — the caller
+
+**When**: You want the method and not an ordinary answer. Large or unfamiliar work with a fuzzy goal (launching a programme, planning an event, a study, a product feature), or one technique, or several in a row.
 
 **Invoke**:
 ```
-/unknowns:unknowns-loop Start a tool library for our apartment complex, run by volunteers
+/unknowns:unknowns Start a tool library for our apartment complex, run by volunteers
 ```
-In Claude Code this skill runs only when you type its name (`/unknowns:unknowns-loop`): Claude does not start the whole loop on its own, and inside the loop it still calls the other skills itself. The marketplace installs in the other apps (claude.ai Add marketplace, Codex, ChatGPT desktop) carry the same setting; the owner checked on 0.14.0 that the loop starts there. With the zip uploads (claude.ai, ChatGPT) it also starts on a phrase:
+Triggers: "unknowns"; in Korean "unknowns로 같이 진행해줘"
 
-Triggers: "unknowns loop", "know your unknowns", "unknowns 루프로 진행해줘" (zip uploads only)
+The word used in passing ("there are too many unknowns in this estimate") is not a call. A bare `/loop` is Claude Code's built-in interval runner and has nothing to do with this plugin.
 
-A bare `/loop` is Claude Code's built-in interval runner, not this skill; `/unknowns-loop`
-or `/unknowns:unknowns-loop` reaches this one. The same goes for a bare "loop" or
-"루프 돌려줘" in prose.
+**What follows the word decides what you get**, and the reply says in a line which it took:
 
-**How it runs**: When the request is already clear to both of you, Claude reads it back in
-2–3 lines and, once you confirm, does it without the loop (a mismatch goes to teach-me,
-interview or blindspot). Otherwise Claude agrees the outcome you are after and the done criteria with you
-in one exchange, says what it does not know about your situation, and names the stages up
-front. Before the work: blindspot (teach-me first if you cannot yet describe the task) →
-interview → brainstorm/prototypes/reference as needed → the cheapest probe of the riskiest
-assumption (a phone call, a pilot, a spike) → a plan ordered by likelihood-of-change
-(tweakable-plan). During the work, deviation-log records deviations. After it, the result is
-checked against each done criterion with evidence, then quiz when Claude largely produced
-the work, plus buy-in when reviewers or stakeholders must approve, and finally an
-**outcome check**: Claude asks you whether the result achieved what you were after, not
-only whether it meets the criteria. A stage
-whose question is already answered is skipped, and the loop says so. For a self-evident
-task you need no loop.
+- **Nothing after it**: a few lines on what the ten are for and how to call them. For the rest of the conversation the skill's text stays in effect for when you call it again; a request you make without calling it is done as any request is.
+- **A request one function covers** (`unknowns, quiz me on this`): that function, and nothing beyond it.
+- **Several named in an order**: those functions in that order, each one's result shown to you before the next builds on it, and nothing beyond the last.
+- **A task**: the task carried through. Before the work, the outcome, the done criteria and the limits (what has to stay working, what may be spent or changed), each in your words or shown as the AI's assumption, with what it does not know about your situation, for you to correct, and a plan you have seen; the work starts on your word, or at once where the task is clear and little rests on it. During it, a record of where the work left that plan. After it, each done criterion and limit set against evidence you can open, and the **outcome check**: your own word on whether the result achieved what you were after. Which functions it runs on the way, and which it leaves out, is its judgment, said in a line each with why so that you can correct it.
 
 ---
 
-### 2. `/unknowns:blindspot` — blind-spot investigation before the work
+### 2. `/unknowns:blindspot` — what neither of you knows about the territory
 
-**When**: Before starting work whose territory you have not checked: a funding call, a
-new policy, an unfamiliar module or library. When you're in the "I don't know what I
-don't know" state.
+**When**: Before starting work whose territory you have not checked: a funding call, a new policy, an unfamiliar module or library. When you're in the "I don't know what I don't know" state.
 
 **Invoke**:
 ```
 /unknowns:blindspot Our first city arts grant: a mural programme at three library branches
 ```
-Triggers: "unknowns" with the request, or "blind spot pass"; in Korean
-"unknowns로 사각지대 조사해줘". Example: `unknowns, what am I missing in this funding call?`
+Triggers: "blind spot pass"
 
-**How it runs**: It first asks what you are sure of, what you are assuming and where you
-cannot judge, and puts its own three lists beside yours: what it does not know about
-your situation, what it is assuming, and what it cannot check from here. Then it
-investigates, checking both sides' assumptions first; it does not start the work. When
-the task spans more sources than it can read in full (a whole codebase, a large body of
-documents) it uses the `unknowns:unknowns-scout` agent in Claude Code. It marks each finding none of your three
-lists mentioned as **new to you**, and leads with the contrast — what you asked for
-versus what you are actually walking into, with a tally — then one card per finding,
-sorted by likelihood × blast radius and tagged by kind: **Landmine** (touching this
-breaks something non-obvious), **Convention** (an unwritten rule the territory enforces),
-**Missing concept** (a mechanism your prompt has no word for), **History** (a past
-attempt or dead end that explains why things are the way they are). What it could not
-settle is listed as questions for you and things to check.
+Call it through the word too: `unknowns, what am I missing in this funding call?`; in Korean `unknowns로 사각지대 조사해줘`.
 
-**Key deliverable**: an **improved prompt draft** assembled from the cards' "prompt
-fixes", naming the execution order and ending with an explicit checkpoint. Copying that
-and using it as your actual instruction is the whole point of this skill.
+**What you get**: It first asks what you are sure of, what you are only assuming and what you cannot judge, because your account given before the findings is what shows afterwards which findings were new to you; if you decline, you still get the whole search. It then reads the sources your request touches (in Claude Code it can hand a large body of sources to the `unknowns:unknowns-scout` agent) and returns a verdict on each thing you said, its own assumptions marked as its own, and the findings ordered by how likely the work is to meet each and how much breaks if it does, each with why it bites here and how it is known. It says where it did not look.
 
-**Tip**: It works the same on code — e.g. `"Add Kakao OAuth to the auth module, blind
-spot pass first, focus on git history and tests/"`. If you need to learn a field's
-vocabulary itself, teach-me below is the better fit.
+**Key deliverable**: your request **rewritten as a prompt** that carries all of this and is complete enough to send as it stands, with your decisions in your words, the choices that are yours left unmade, and what is not checked written as a check to make before the work. It ends there; none of the work is done.
+
+**Tip**: It works the same on code — e.g. `unknowns: blind spot pass before adding Kakao OAuth to the auth module, look at git history and tests/`. If you need to learn a field's vocabulary itself, teach-me below is the better fit.
 
 ---
 
-### 3. `/unknowns:teach-me` — domain vocabulary explainer
+### 3. `/unknowns:teach-me` — the words of a field you don't know
 
-**When**: When all you can say is "make it better". When you don't know the field's
-terminology and your requests come out vague, or you cannot judge the result.
+**When**: When all you can say is "make it better". When you don't know the field's terminology and your requests come out vague, or you cannot judge the result.
 
 **Invoke**:
 ```
 /unknowns:teach-me Video color grading. I'm a complete beginner
 ```
-Triggers: "unknowns" with the request; in Korean "unknowns로 가르쳐줘". Example:
-`unknowns, teach me video color grading`
+Call it through the word: `unknowns, teach me video color grading`; in Korean `unknowns로 가르쳐줘`.
 
-**How it runs**: the domain's mental model as a 3–5 stage pipeline → 3–7 decision axes
-you'll face in this task → a vocabulary ladder per axis (everyday words → expert terms,
-each with an example request and a source, a line saying which sources it opened and which it cites from memory, and terms whose usage it is not sure of marked *unverified*) →
-before/after comparisons per axis, plus 2–3 named presets so a whole look can be felt at
-once → 4–6 "what good looks like" criteria stated in the new vocabulary → you pick the
-terms and presets to use → and finally a **precise request draft: your original request
-rewritten in the new vocabulary**. The
-same works for a lease, a research method or a coffee roaster's jargon.
+**What you get**: the shape of the field as far as your task needs it; the terms the task turns on, each with what choosing it one way or another changes; a way to judge a result that you can apply yourself; and how each fact is known, with figures and rules that someone else sets marked *not verified* when they come from memory. It ends with **your request rewritten in those terms**, complete enough to send to whoever will do the work, with what you said in your words and what the AI supplied marked as an assumption to confirm. The same works for a lease, a research method or a coffee roaster's jargon.
 
 ---
 
-### 4. `/unknowns:interview` — interview before deciding
+### 4. `/unknowns:interview` — what only you know, before anything is decided
 
-**When**: The work is underdetermined and the answers sit with you: your constraints,
-the people involved, local rules, your priorities. Right after a blindspot investigation.
+**When**: The work is underdetermined and the answers sit with you: your constraints, the people involved, local rules, your priorities. Right after a blindspot pass.
 
 **Invoke**:
 ```
 /unknowns:interview A two-day reunion for 40 relatives from four countries. Nothing is decided
 ```
-Triggers: "unknowns" with the request; in Korean "unknowns로 인터뷰해줘". Example:
-`unknowns, interview me before you plan the reunion`
+Call it through the word: `unknowns, interview me before you plan the reunion`; in Korean `unknowns로 인터뷰해줘`.
 
-**How it runs**: Before deciding anything, it asks what it cannot know or judge about your
-situation, **at most 4** questions per round: round 1 asks open questions about your
-situation, and from round 2 on each decision gets 2–4 options. Questions follow a fixed
-order of what a wrong decision breaks (structure → irreversible harm → compatibility with what
-exists → cost → taste). A question tool that takes fewer questions gets the round split
-across calls. Each question comes with a one-line "why this matters" and each option with
-its tradeoff. At the end it presents a **decision table plus a ready-to-use prompt for the
-work** that marks skipped questions, declares the structure and harm decisions fixed, and
-asks for deviations to be logged in the deviation log (IMPLEMENTATION_NOTES.md for code).
+**What you get**: It reads the material first, so that it asks only what the material cannot answer, then asks for the decisions that are yours and the facts only you hold that the shape of the work turns on or that bear on harm that cannot be undone. How many questions, in what order and in what form is its judgment; how far to go beyond those is yours to say. It ends with two things that say the same: **what it found, in a form you can check at a glance, and a prompt for the work**. In both, what you decided stands in your words with your reason, what you left open stays open with nothing chosen for you, and what went unanswered is marked as that, with what the work does in each case.
 
-**Tip**: Want a deep interview? Say `"grill me, 40-question level"` — it repeats rounds
-while keeping the priority order. For a feature: `"unknowns, interview me about the OAuth work,
-architecture questions first"`.
+**Tip**: Want a deep interview? Say so (`grill me on this, as far as it takes`). For a feature: `unknowns, interview me about the OAuth work, architecture questions first`.
 
 ---
 
-### 5. `/unknowns:prototypes` — divergent prototype fan-out
+### 5. `/unknowns:prototypes` — versions to react to
 
-**When**: When you can't describe what you want in words ("I'll know it when I see it")
-and several versions to react to would show it, in the design-thinking sense of a
-prototype: a job description, an event format, a campaign, a plan, a report layout, a
-dashboard, an API.
+**When**: When you can't describe what you want in words ("I'll know it when I see it") and several versions to react to would show it, in the design-thinking sense of a prototype: a job description, an event format, a campaign, a plan, a report layout, a dashboard, an API.
 
 **Invoke**:
 ```
 /unknowns:prototypes Our first head of operations. I can't write the job description, give me 4
 ```
-Triggers: "unknowns" with the request, or "divergent prototypes"; in Korean
-"unknowns로 시안 만들어줘". Example: `unknowns, give me 4 versions of the job description`
+Triggers: "divergent prototypes"
 
-**How it runs**: It produces 4 versions (count adjustable) that differ in **design
-philosophy**, not minor cosmetics, along axes that fit the subject (for a screen:
-information structure, flow, density, interaction; for a document, role or event:
-structure, scope, tone, audience, format), and each carries a name + a one-line
-philosophy + pros/cons + when-it-fits conditions. It says what it does not know about
-your situation. Numbered Markdown comparisons collect **steal / skip** reactions on
-individual elements and assemble your choices into a draft requirements list. Runnable
-prototypes or full drafts are written to files when the host supports it; the comparison
-stays in the conversation.
+Call it through the word too: `unknowns, give me 4 versions of the job description`; in Korean `unknowns로 시안 만들어줘`.
 
-**How to react**: Say a combination like
-`"scope from #2 + tone from #4 + the reporting line from #1"` and it converts that into an
-**explicit requirements list**. The skill ends there; the work starts from that list.
+**What you get**: the versions in the first reply, as many as you asked for, each built on a different idea said in a line, with its parts labelled so that you can react part by part. What you have already decided is the same in every version; a detail you have not given stands as a visible placeholder or marked as made up for the showing. A version that has to be run or is too long for the conversation is written to a file. It asks what you would keep and what you would drop.
 
-**Tip**: Say `"go wild"` to push the philosophies further apart. Works for code
-architecture comparisons too: `/unknowns:prototypes event-driven vs polling vs push, side by side as
-skeletons`. If the interaction itself is the contested question (toolbar placement,
-etc.), it builds a clickable mockup with A/B choice buttons, states that everything is fake data, and names where real wiring would go.
+**How to react**: Say a combination like `scope from the second + tone from the fourth + the reporting line from the first`. It returns the **requirements your reactions showed**, for you to confirm: what you said outright in your words, what you kept and dropped, what it inferred marked as its reading, and what you never reacted to listed as that and not as kept. The thing itself is not made here; the work starts from the requirements you confirmed.
+
+**Tip**: If the versions are too alike, say so and ask for ideas further apart. Works for code architecture comparisons too: `/unknowns:prototypes event-driven vs polling vs push, side by side as skeletons`.
 
 ---
 
-### 6. `/unknowns:brainstorm` — map of the solution space
+### 6. `/unknowns:brainstorm` — the ways to act on a problem
 
-**When**: You know the problem but not what to do about it. Before jumping on the first
-idea.
+**When**: You know the problem but not what to do about it. Before jumping on the first idea.
 
 **Invoke**:
 ```
 /unknowns:brainstorm Our choir fell from 60 to 35 regular members in two years. Things to try this season
 ```
-Triggers: "unknowns" with the request; in Korean "unknowns로 브레인스토밍해줘". Example:
-`unknowns, brainstorm what our choir could try this season`
+Call it through the word: `unknowns, brainstorm what our choir could try this season`; in Korean `unknowns로 브레인스토밍해줘`.
 
-**How it runs**: It first says what it does not know about your situation, then looks
-for what already exists but is not used for the problem — resources, programmes and
-people in reach, or, in a codebase, machinery that sits disconnected — since the cheapest
-candidates are usually connecting what exists; those carry an `Already exists — <where>`
-marker. It then lays out roughly 10 candidate interventions along a **time axis from
-this afternoon to a quarter-long bet**, generated before any judging: a name and one
-line each, the unlikely ones included. You mark the numbers that **resonate**; only then
-does each pick get expected impact / effort size / key risks / how to see that it moved
-the problem, and the picks are assembled into a copyable "proceed with these, in this
-order", where it stops.
+**What you get**: what the AI does not know that the candidates turn on, asked before or with them; then the candidates, spread **from this afternoon to a quarter-long bet** and over kinds of approach, the unlikely ones included, each with a label to pick by, what it would change, and what it builds on where something already exists. None is recommended and the order is not one of merit. You say which ones resonate; only then does each pick get what it would take, a first step, what could go wrong and what would show that the problem has moved. It ends there; the work starts on your word.
 
 ---
 
-### 7. `/unknowns:reference` — reference analysis
+### 7. `/unknowns:reference` — a reference, read back before anything is built from it
 
-**When**: You have an example to build from: another organisation's policy, a past
-proposal, a contract template, a competitor's product, example code, a mockup.
+**When**: You have an example to build from: another organisation's policy, a past proposal, a contract template, a competitor's product, example code, a mockup.
 
 **Invoke**:
 ```
 /unknowns:reference The neighbouring town's library volunteer policy. Write ours, we're much smaller
 ```
-Triggers: "unknowns" with the request; in Korean "unknowns로 이거 참고해서 만들어줘".
-Example: `unknowns, use this policy as a reference for ours`
+Call it through the word: `unknowns, use this policy as a reference for ours`; in Korean `unknowns로 이거 참고해서 만들어줘`.
 
-**How it runs**: Instead of copying the reference verbatim, it first presents a 4-way
-analysis — **behavior that must be preserved / parts to adapt to your context / parts
-that are unnecessary or dangerous / parts that can be improved**. Before building on it,
-it produces a **proof of understanding (semantics map)** — numbered reference excerpts
-matched against their counterparts in your work, gotcha notes, and an edge-case table
-with a Match column, with the rows that rest on guesses about your situation marked
-*assumed*. It stops for your sign-off: reply `semantics confirmed`, or correct any row by
-its number. Its application plan first carries over how the reference checks itself (its
-tests, checklists or acceptance criteria); the work starts from the signed-off map.
+**What you get**: the AI's **reading of the reference**, all of it that it could reach: what it is for as a whole, then its parts, each with what the part does, where it stands, and what the AI proposes becomes of it in your version (kept, changed and why, or left out and why). Parts that look the same and would behave differently in your setting are named, and so is each place where your request already differs from the reference. Then a plan for the new thing that rests on that reading and carries over how the reference checks itself. You confirm the reading and the plan or correct them; a correction is answered with both revised. None of the new thing is made until you have.
 
-**Tip**: Porting code works the same way — e.g. `/unknowns:reference legacy/billing.py, port it to TypeScript
-in the new service`. A screenshot or a real example of the desired output also serves as
-the "map".
+**Tip**: Porting code works the same way — e.g. `/unknowns:reference legacy/billing.py, port it to TypeScript in the new service`. A screenshot or a real example of the desired output also serves as a reference.
 
 ---
 
-### 8. `/unknowns:tweakable-plan` — plan ordered by likelihood-of-change
+### 8. `/unknowns:tweakable-plan` — a plan that leads with what you might change
 
-**When**: Investigation and interview are done and you need a plan before the work.
+**When**: The looking and the asking are done and you need a plan before the work.
 
 **Invoke**:
 ```
 /unknowns:tweakable-plan Launch the community garden on the city lot: 20 beds, a shed, water, 50 households waiting
 ```
-Triggers: "unknowns" with the request, or "tweakable plan"; in Korean
-"unknowns로 계획 세워줘". Example: `unknowns, make a plan for the garden launch`
+Triggers: "tweakable plan"
 
-**How it runs**: The plan opens with one line stating the outcome you are after, the done
-criteria, what already works and must not break, and the allowed cost and change scope,
-saying "not set" where you gave none, and says what it does not know about your situation. There
-is a size gate: work that holds no decision you might want to change (for code, ≤2 files
-with no schema, interface or UX-contract decision, which suits native plan mode) gets
-that line, any questions for missing done criteria, and its steps in execution order
-instead of a document. Otherwise items are presented **in order of how likely they are to
-change, weighted by how much breaks if they do**, not execution order. Decision items — what other parts build on, such as plot
-allocation or the city agreement, or schemas and interfaces in code — go at the top,
-each with the alternatives considered, its blast radius, how it will be verified and
-what breaks if it is wrong, and the central artifact (a budget table, a run sheet, or a
-public type as annotated code) is annotated with the alternatives each choice beat.
-Mechanical work appears after the decision items, each with a summary and its
-verification. Approve/request-change selections assemble into your reply. The plan flags
-its own weakest part and closes with 2–3 pre-written reply lines you can copy and send.
+Call it through the word too, naming the label so that `unknowns` takes this function: `unknowns, a tweakable plan for the garden launch`; in Korean `unknowns로 tweakable plan 세워줘`.
+
+**What you get**: At its head, what the work is for, what counts as done, what has to stay working and what may be spent or changed, each in your words or as the plan's assumption or a question to you, and the part of the plan that rests on the thinnest evidence. Then the **decisions most likely to change and most built on, first**, ahead of everything that follows from them: yours in your words and not offered back as a choice; the plan's own marked as the plan's, with the alternatives not taken and why; and the ones only you can settle put as questions. Then what follows, briefly, in the order the work is done. It asks you to approve the plan or say what to change, and shows the whole plan again after a change. Work that holds no decision you might still change gets a short plan instead, with a line saying why.
 
 ---
 
-### 9. `/unknowns:deviation-log` — recording deviations from the plan
+### 9. `/unknowns:deviation-log` — where the work left the plan
 
-**When**: When the work hits something the plan or spec didn't cover. Call it by name, say
-"unknowns" or "deviation log" in the request, or run the work inside the loop; it does not
-start on its own.
+**When**: When the work hits something the plan or spec didn't cover. It runs when you call it, and does not start on its own.
 
 **Invoke**:
 ```
 /unknowns:deviation-log The renovation closed the community hall, so the year-end event moves to the school gym (no elevator)
 ```
-Triggers: "unknowns" with the request, or "deviation log"; in Korean
-"unknowns로 이탈 기록해줘". Example: `unknowns, log this change of venue`
+Triggers: "deviation log"
 
-Once called, Claude picks the conservative option, logs the deviation and keeps going. In
-five measured runs where the work met an unplanned difference and nobody named the log,
-the skill did not start by itself.
+Call it through the word too: `unknowns, log this change of venue`; in Korean `unknowns로 이탈 기록해줘`.
 
-**What gets recorded**: decisions that affect design, behavior or compatibility, a spec read differently than planned, an existing structure (code, a venue, a dataset) that differs from what the plan assumed, workarounds, and new dependencies, suppliers or commitments; wording, formatting, naming and a check that came back as planned
-are left out. A full entry captures: the situation
-found / how it deviates from the plan / the response chosen / the reason / alternatives
-discarded / risk and follow-up check, including what only you can judge. A lighter
-one-line **Discovery** shares the same file: reality differs from what the plan assumed,
-and no decision is needed yet.
+**What gets recorded**: a dated entry for each departure, in a file you can open later. In each entry, what can be checked against the work: what was found, what the plan had (quoted, with whose it was), what else in the plan was built on it, and what the work now does. Apart from these, marked as the AI's account: why that course and what else was considered, and what in the choice is a guess about something only you can judge. A wording fix or a step carried out as written is not a departure and gets no entry.
 
-**Persistence**: entries are appended to a deviation log, created if it is missing:
-a file you name, otherwise IMPLEMENTATION_NOTES.md at the project root for code work or
-DEVIATIONS.md beside the deliverable; buy-in and quiz use that record.
-
-**Keep going, review at wrap-up**: where the plan is silent, Claude picks the conservative
-option, logs it and keeps going; a plan decision the deviation invalidates is marked superseded in the plan. At wrap-up, entries touching the work's structure, what others
-see or were promised, data or money, or safety are listed first for you to review,
-starting with the calls that rest on something only you know, followed by a **fold back
-into the plan** block — three copyable bullets on what this changes for attempt #2.
+**The plan and the reply**: the plan is changed as the record says and in no other way, with each change marked as the AI's or as waiting for you. The reply says where the record is and lists the entries that wait for you first, then those that touch what others see or were promised, data or money, or the people affected. Whether the work then goes on is as you asked.
 
 ---
 
-### 10. `/unknowns:quiz` — post-work comprehension check
+### 10. `/unknowns:quiz` — whether you can answer for the work
 
-**When**: Right after a big piece of delegated work, just before presenting, submitting,
-signing or merging it. When you're wondering "could I actually explain this?".
+**When**: Right after a big piece of delegated work, just before presenting, submitting, signing or merging it. When you're wondering "could I actually explain this?".
 
 **Invoke**:
 ```
 /unknowns:quiz The market analysis you wrote. I present it to the board tomorrow
 ```
-Triggers: "unknowns" with the request; in Korean "unknowns로 퀴즈 내줘". Example:
-`unknowns, quiz me on the market analysis`
+Call it through the word: `unknowns, quiz me on the market analysis`; in Korean `unknowns로 퀴즈 내줘`.
 
-**How it runs**: 1. An explanation first (structure of the work / 3 key decisions / where
-it's most likely to fail / what you should verify yourself), each part anchored to its
-location (`file:line` for code; section or page otherwise) → 2. **6 questions, and the pass
-mark is all 6** (five multiple choice, asked in one batch or in smaller tool batches when needed, plus one teach-back the user explains in their own words), prioritising
-what to do when something goes wrong > decision rationale > predicting outcomes and
-avoiding rote recall; if a deviation log exists, at least 1 question covers a recorded
-deviation → 3. Grading — each wrong or blank answer names the exact place to re-read,
-and you get a retry. Grading happens in the conversation; the teach-back key stays hidden
-until the answer → 4. 6/6 passes, and buy-in is suggested when reviewers must approve;
-below 6/6 it stays "not yet" and lists the sections to re-read.
+**What you get**: an explanation of the work, then questions on the calls you would have to make. Nothing is graded or explained until every question has its answer or has been passed over; then the points fixed beforehand are shown and each answer is graded against them, with the place to read again for each one missed. Last, **where you stand, part by part**: what you can answer for, what you cannot yet, what is yours to verify because the work does not show it, and what was not asked about. Another try, with new questions on the parts you missed, is yours to take.
+
+If quiz finds a defect in the work and a question turns on it, it tells you at the first question that something was found and that presenting should wait for the grading; stop the quiz and it tells you at once.
 
 ---
 
-### 11. `/unknowns:buy-in` — approvers' unknowns doc
+### 11. `/unknowns:buy-in` — a document for the people who approve
 
-**When**: The work is done and you need **approval** from someone who has not seen it: a
-director, a funder, a client, a committee, code reviewers.
+**When**: The work is done and you need **approval** from someone who has not seen it: a director, a funder, a client, a committee, code reviewers.
 
 **Invoke**:
 ```
 /unknowns:buy-in The hybrid-work policy. My director signs; the COO rejected a similar one last spring
 ```
-Triggers: "unknowns" with the request, or "buy-in doc"; in Korean
-"unknowns로 설득 문서 만들어줘". Example: `unknowns, prep me for my director's sign-off`
+Triggers: "buy-in doc"
 
-**How it runs**: For each approver, what they do not know that their decision depends on
-and what they will object to; Claude asks you what you know about them (priorities, past
-objections, the politics) and lists what neither of you knows as questions to find out →
-the result shown first (a demo, a sample, a pilot result; when there is none, the doc
-says so and lists it as a limitation) → an answer to each point, backed by a reference
-the approver can follow (spec §, deviation log entry date, metric, source document, test
-run, `file:line`) and checked by the independent-reviewer agent in Claude Code — an
-answer with no evidence moves to limitations → known limitations and unresolved unknowns,
-pulled from the deviation log → the people whose sign-off is needed and what each will
-check. Where quiz closes your own gaps, buy-in closes the approvers'.
+Call it through the word too, naming the label so that `unknowns` takes this function: `unknowns, a buy-in doc for my director's sign-off`; in Korean `unknowns로 buy-in doc 만들어줘`.
+
+**What you get**: It asks what you know about the approvers and it cannot (who decides, what each cares about or has objected to before), then returns a **document for them to read**, shown to you first. It leads with the result, shown or stated; then what they are asked to decide, each concern with its answer (resting on evidence they can open, on your statement, or standing as not yet answered), what "done" was to look like set against the state of the work, the limits each as it is, and who checked it and what the check found. In Claude Code the check can go to the `unknowns:independent-reviewer` agent. Beside the document, for you alone: which concerns are the AI's guesses, and what is still to find out about the approvers. Where quiz closes your own gaps, buy-in closes the approvers'.
 
 ---
 
 ## Using the agents
 
-Agents are specialists that run in a separate context. Name them in natural language, or
-address them by their plugin-scoped id — `unknowns:unknowns-scout` and
-`unknowns:independent-reviewer` — which is what the Agent tool's `subagent_type` and the
-`@agent-unknowns:unknowns-scout` mention form both expect. A bare `unknowns-scout` is
-rejected as `subagent_type`.
+Agents are specialists that run in a separate context. Name them in natural language, or address them by their plugin-scoped id — `unknowns:unknowns-scout` and `unknowns:independent-reviewer` — which is what the Agent tool's `subagent_type` and the `@agent-unknowns:unknowns-scout` mention form both expect. A bare `unknowns-scout` is rejected as `subagent_type`.
 
 The named agents run in Claude Code and, according to Anthropic's documentation, in Cowork (see What works where). Both declare no tool list, so they inherit every tool your session allows, and their prompts carry no read-only rules. If you want them confined, use your own permission settings or sandbox.
 
-**unknowns-scout** (reconnaissance):
+**unknowns-scout** (the search):
 ```
 Use the unknowns-scout agent — investigate what I'm missing in the funding call and our draft
 Scout the auth module with the unknowns-scout agent
 ```
-The blindspot skill also calls this agent when the task spans more sources than it can
-read in full, and the brainstorm skill uses it to inventory what already exists when
-that material is more than it can read in full. Otherwise it runs only when you name it: other workflows asking for an exploring or research subagent get their own
-agent, Explore or a general agent. It investigates whatever sources the task has —
-documents, data, the web, a codebase and its history: what exists and what governs it,
-past attempts and reversals, where checks exist and where they don't, and unwritten
-conventions. For an unfamiliar library, field or rule set it reads the official source
-for the version in force. It returns an investigation table sorted by likelihood × blast
-radius plus an improved prompt draft, reports only what it found, and lists what still
-needs checking.
+`unknowns`, blindspot and brainstorm can hand it a search that spans more sources than the conversation can hold read in full. Otherwise it runs only when you name it: other workflows asking for an exploring or research subagent get their own agent, Explore or a general agent. It sees nothing of your conversation, so it works from what it is handed: the request, the assumptions to check, the sources. It returns a verdict on each assumption, the findings ordered by how likely the work is to meet each and how much breaks if it does (each marked as read here, run here, inferred, general knowledge or not checked), what it did not read or check, and the request rewritten as a prompt for the work.
 
-**independent-reviewer** (independent verification):
+**independent-reviewer** (the check by someone who did not produce the work):
 ```
 Use the independent-reviewer agent — check the gala plan against the board's four goals
 Run the unknowns independent-reviewer on this branch against its plan
 ```
-It treats the producer's explanation **as claims only** and verifies directly against
-the work: the document, the figures and sources, and for code by reading it and running
-the tests. Its five checks are deliberately the ones a general review does not cover:
-**plan and outcome conformance** (each done criterion named met, partial or missing, and
-whether the deliverable is likely to achieve the stated outcome), **whether each recorded
-deviation was acceptable to decide alone**, **passes on paper but fails in reality**
-(figures that do not add up, sources that do not say what they are cited for; for code,
-mocks hiding real dependencies and tests that merely mirror the implementation), a
-**verified OK list** — because silence is indistinguishable from not reviewed — and
-**checks by claim type**: a factual claim is checked against its source, a reasoning
-claim for its premises and a counterexample. With no done criteria or outcome in its
-packet it reports them as not judgeable instead of guessing, and it ends with what it
-could not verify. General bug and security hunting on code belongs to `/code-review` and
-`/security-review`; run those alongside. The buy-in skill calls it to check the evidence
-behind its answers. Otherwise it runs only when you name it: an unnamed "independent
-review" goes to your other review tools or a general agent instead.
+It treats the producer's account **as claims only** and checks each against the work itself and its sources: the document, the figures and what they were drawn from, and for code by reading it and running the tests. It returns: whether the work is likely to achieve what it was for; each done criterion and agreed limit as met, partly met or not met, with what that rests on; each recorded departure from the plan judged, and each departure that shows in the work and stands in no record; each claim as confirmed, contradicted, could not be confirmed or not checked; what is wrong, most serious first; **what it checked and found sound** (silence is indistinguishable from not reviewed); and what it did not check. With no done criteria or outcome handed to it, it reports them as not judgeable instead of rebuilding them from the work. General bug and security hunting on code belongs to `/code-review` and `/security-review`; run those alongside. buy-in and `unknowns` can call it. Otherwise it runs only when you name it: an unnamed "independent review" goes to your other review tools or a general agent instead.
 
 ---
 
 ## Recommended scenarios
 
-**Scenario A — a request both of you understand** (fix the typos, rename a variable, a
-clear one-step task): no skill and no loop. Claude does it directly. Inside a skill or the
-loop, a request whose result carries weight (a migration going to production tonight) is
-first read back in 2–3 lines; with no skill running, Claude tends to just do it. **Tip:** to
-get that read-back on every weighty request, put this line in your own `CLAUDE.md`:
+**Scenario A — a request both of you understand** (fix the typos, rename a variable, a clear one-step task): no skill. Claude does it directly. Since 1.0.0 no skill text holds a read-back for such requests: nothing loads unless you call it. **Tip:** to get a short read-back before every request whose result carries weight (a migration going to production tonight), put this line in your own `CLAUDE.md`:
 
 ```
 Before doing a request whose result carries weight (it ships, is sent or is hard to undo), reply with only a 2-3-line read-back (the request, your assumptions, what counts as done) and wait for my confirmation; just do self-evident requests.
@@ -615,19 +434,12 @@ To get it in one conversation only, paste this sentence as a message instead:
 For this conversation: before doing a request whose result carries weight (it ships, is sent or is hard to undo), reply with only a 2-3-line read-back (the request, your assumptions, what counts as done) and wait for my confirmation; just do self-evident requests. When that work is finished, mark each done criterion with its evidence and ask me whether the result achieved the outcome.
 ```
 
-Which one to use: the `CLAUDE.md` line works in every conversation, so use it when you
-always want to confirm weighty requests before they are done. The pasted sentence works
-only in the conversation you paste it into, so use it for one piece of work that matters.
-The pasted sentence also asks you, when that work is finished, whether the result achieved
-what you were after; the `CLAUDE.md` line does not ask that. In our runs (Claude Code,
-Claude Opus, medium effort, 4 sessions each) both waited for confirmation before editing
-anything in 4 of 4 sessions, against 0 of 4 with neither.
+Which one to use: the `CLAUDE.md` line works in every conversation, so use it when you always want to confirm weighty requests before they are done. The pasted sentence works only in the conversation you paste it into, so use it for one piece of work that matters. The pasted sentence also asks you, when that work is finished, whether the result achieved what you were after; the `CLAUDE.md` line does not ask that. What was measured for 1.0.0 (Claude Code, claude-fable-5-2, high effort, three runs each): in six runs of six the reply waited for confirmation and ran no method. The read-back was 658 to 784 characters, longer than "2-3 lines" suggests. What the model does on such a request with neither was not measured.
 
 **Scenario B — medium code task** (unclear bug cause, half-familiar module):
 ```
-/unknowns:blindspot Cart totals are occasionally wrong. checkout/ module
-→ (review the improved prompt from the investigation)
-/unknowns:interview
+unknowns: a blind spot pass on "cart totals are occasionally wrong" in checkout/, then interview me on what it leaves open
+→ (review the prompt it ends with)
 /unknowns:tweakable-plan
 → implement
 /unknowns:quiz
@@ -635,11 +447,9 @@ anything in 4 of 4 sessions, against 0 of 4 with neither.
 
 **Scenario C — big, unfamiliar work** (a new programme, an event, a first-time process):
 ```
-/unknowns:unknowns-loop Start an in-house mentoring programme for 80 people. I'm the only HR person
+/unknowns:unknowns Start an in-house mentoring programme for 80 people. I'm the only HR person
 ```
-Claude walks you through investigation, interview, a probe of the riskiest assumption,
-plan, deviation notes, the quiz when Claude largely produced the work, buy-in when approval
-is needed, and the outcome check.
+Claude states the outcome, the done criteria and the limits for you to correct, shows a plan, does the work on your word with a record of where it left the plan, sets each criterion against evidence and asks you the outcome question. Which functions it calls on the way is its judgment, said each time.
 
 **Scenario D — a new field** (design, research, a decision you cannot yet frame):
 ```
@@ -648,64 +458,36 @@ is needed, and the outcome check.
 /unknowns:brainstorm Channel growth has stalled. Things to try this month
 ```
 
-**Scenario E — aim higher than the task you typed** (you suspect the request is smaller
-than what it is for: the "goal beyond the goal" from Felix Rieseberg's
-[How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)):
+**Scenario E — aim higher than the task you typed** (you suspect the request is smaller than what it is for: the "goal beyond the goal" from Felix Rieseberg's [How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)):
 ```
 /unknowns:brainstorm Building our quarterly review deck takes a week. What could we do instead, from this afternoon to a quarter-long bet?
-→ (pick the numbers that resonate)
+→ (say which ones resonate)
 /unknowns:blindspot <the direction you picked>
-→ (review the improved prompt)
+→ (review the prompt it ends with)
 ```
-brainstorm spreads candidates from a fix for this afternoon to a quarter-long bet and leaves
-the choice to you, so a bigger goal is one you pick, not one the AI adopts for you.
-blindspot then checks the assumptions behind your pick and ends at an improved prompt. To
-run that prompt the way a field's best practitioners would (the rawest data, their methods,
-a check by something other than the AI and you), one option is `dia-techne` from
-[dialectic-skills](https://github.com/ajitta/dialectic-skills).
+brainstorm spreads candidates from a fix for this afternoon to a quarter-long bet and leaves the choice to you, so a bigger goal is one you pick, not one the AI adopts for you. blindspot then checks the assumptions behind your pick and ends at a rewritten prompt. To run that prompt the way a field's best practitioners would (the rawest data, their methods, a check by something other than the AI and you), one option is `dia-techne` from [dialectic-skills](https://github.com/ajitta/dialectic-skills).
 
 ---
 
 ## Troubleshooting (FAQ)
 
 **Q. A skill did not start.**
-A skill starts only when you say "unknowns" in the request (or the skill's label, listed
-under each skill above), when you use its slash or name form, or when another unknowns skill
-calls it. An everyday request without these, such as `make a plan`, `teach me`, `quiz me`
-or `show me options`, is answered normally without a skill; that is by design, so the plugin
-does not take over ordinary requests. The slash form is the most certain:
-`/unknowns:blindspot`. Right after installing, start a new session or run
-`/reload-plugins`. With many skills installed there is a second cause:
-Claude Code gives the skill listing a budget (1% of the context window by default) and,
-when it overflows, keeps descriptions only for the skills you use most (recency-weighted)
-and lists the rest by name alone. Whichever unknowns skills you rarely use are the ones at
-risk, and it matters most for deviation-log, which you tend to call mid-work. In one measured
-run with every unknowns description dropped (on the earlier, everyday trigger phrases), 9 of 11 English trigger cases still fired;
-notes (now deviation-log) and blindspot did not. The CLI logged the overflow; that all eleven lost their
-descriptions is a probe run's self-report
-([docs/trigger-eval-crowd-2026-09-30.md](docs/trigger-eval-crowd-2026-09-30.md)).
-`/doctor` shows the listing's cost; raise the budget with the
-`skillListingBudgetFraction` setting (e.g. `0.02`), or set other rarely used skills to
-`"name-only"` in `skillOverrides` (which does not apply to plugin skills, so it frees room
-rather than protecting these). The eval suite's `--crowd N` option measures this case.
+`unknowns` starts when you call it by the word "unknowns", and it then runs the function your request names. Five functions also start on their own label (listed under each above), and any skill starts on its slash form. An everyday request without these, such as `make a plan`, `teach me`, `quiz me` or `show me options`, is answered normally without a skill; that is by design, so the plugin does not take over ordinary requests. A function named in words alone ("use the interview skill") does not start either. The slash form is the most certain: `/unknowns:blindspot`. Right after installing, start a new session or run `/reload-plugins`. With many skills installed there is a second cause: Claude Code gives the skill listing a budget (1% of the context window by default) and, when it overflows, keeps descriptions only for the skills you use most (recency-weighted) and lists the rest by name alone. In one measured run on much earlier descriptions with every unknowns description dropped, 9 of 11 English trigger cases still fired ([docs/trigger-eval-crowd-2026-09-30.md](docs/trigger-eval-crowd-2026-09-30.md)); it was not measured on the descriptions of 1.0.0. `/doctor` shows the listing's cost; raise the budget with the `skillListingBudgetFraction` setting (e.g. `0.02`), or set other rarely used skills to `"name-only"` in `skillOverrides` (which does not apply to plugin skills, so it frees room rather than protecting these). The eval suite's `--crowd N` option measures this case.
+
+**Q. A skill started when I did not call it.**
+What loads was measured once for 1.0.0, one run a case. Three cases still missed. A Korean everyday request for a document to persuade an approver (`결재받을 수 있게 설득 문서 만들어줘`) loaded buy-in with no "unknowns" in the message, three runs of three; a label said in other words can start its function. And `unknowns`, asked in Korean for a plan and in English for help getting sign-off, ran interview and not tweakable-plan or buy-in, two runs of two each; it says in a line which function it took, so name the function or its label when you want that one.
 
 **Q. Can I type `/blindspot` instead of `/unknowns:blindspot`?**
-Yes for most of them. A plugin skill is reachable both by its scoped name and by its bare
-name, as long as no other command already uses that name — so `/blindspot` and `/quiz`
-work out of the box. Claude Code ships its own `loop` skill (the recurring-interval runner), so a bare `/loop`
-goes there; this plugin's loop is `unknowns-loop`, so `/unknowns-loop` reaches it. The scoped form is never ambiguous, which is why this README uses
-it throughout.
+Yes for most of them. A plugin skill is reachable both by its scoped name and by its bare name, as long as no other command already uses that name — so `/blindspot` and `/quiz` work out of the box. Claude Code ships its own `loop` skill (the recurring-interval runner), which is unrelated to this plugin. The scoped form is never ambiguous, which is why this README uses it throughout.
 
 **Q. I installed this as field-guide before.**
-That's the old 0.1.x name. Follow the field-guide line under Updating above: uninstall, then
-reinstall.
+That's the old 0.1.x name. Follow the field-guide line under Updating above: uninstall, then reinstall.
 
 **Q. Where do the deliverables appear?**
-As Markdown in the conversation. Reply by item number or describe the changes; the assistant assembles the next prompt or requirements list. A runnable prototype can be written to files when the host supports it.
+As Markdown in the conversation. Reply in your own words or by the labels the reply gives; the assistant writes the next prompt, requirements or plan from what you said. A version that has to be run can be written to files when the host supports it.
 
 **Q. Where does the plugin differ from the original material?**
-[`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md) has a table separating "verified directly from
-the source" from "extended during authoring".
+[`docs/talk-source.md`](https://github.com/ajitta/know-your-unknowns/blob/main/docs/talk-source.md) has a table separating "verified directly from the source" from "extended during authoring".
 
 ---
 
@@ -714,7 +496,7 @@ the source" from "extended during authoring".
 ```
 skills/<name>/                 source: SKILL.md, agents/openai.yaml
 claude-code/agents/             source: Claude Code agent prompts
-plugin-manifest.json           source manifest, currently 0.14.0
+plugin-manifest.json           source manifest, currently 1.0.0
 packaging/                     shipped README, listing icon, OpenAI interface and SVGs
 .claude-plugin/marketplace.json marketplace -> ./plugins/unknowns
 plugins/unknowns/               generated Claude plugin; the installed payload
@@ -749,21 +531,15 @@ Release: bump `plugin-manifest.json`, move the Unreleased entry under the new ve
 
 Text uses UTF-8 and LF. Release archives use ZIP_STORED with fixed timestamps and modes for byte reproducibility. The packager is standard-library-only and supports Python 3.7+; the optional individual-skill helper uses Python 3.9+.
 
-The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. The plugin's behavior inside a host on Windows is not measured. Historical routing results in `docs/` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads.
+The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Historical routing results in `docs/` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; `evals/README.md` says how to read it now.
 
 ---
 
 ## Attribution and license
 
-This plugin is an independent, third-party work. It is **not affiliated with, sponsored
-by, or endorsed by Anthropic PBC.**
+This plugin is an independent, third-party work. It is **not affiliated with, sponsored by, or endorsed by Anthropic PBC.**
 
-The methodology, example titles and quoted prompt lines it builds on come from the "Know
-your unknowns" example collection, Copyright 2026 Anthropic PBC, licensed under the
-Apache License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0. Short
-quotations from the "Field Guide to Fable" talk are used as brief attributed quotations.
-The plugin's own code and prose are MIT-licensed; `LICENSE` carries the full MIT text, and
-`NOTICE` carries the Apache-2.0 attribution notice with a link to that license's text.
+The methodology, example titles and quoted prompt lines it builds on come from the "Know your unknowns" example collection, Copyright 2026 Anthropic PBC, licensed under the Apache License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0. Short quotations from the "Field Guide to Fable" talk are used as brief attributed quotations. The plugin's own code and prose are MIT-licensed; `LICENSE` carries the full MIT text, and `NOTICE` carries the Apache-2.0 attribution notice with a link to that license's text.
 
 ---
 

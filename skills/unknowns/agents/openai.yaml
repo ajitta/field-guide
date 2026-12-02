@@ -1,0 +1,6 @@
+interface:
+  display_name: "Unknowns: Know Your Unknowns"
+  short_description: "Find what you or the AI do not know about a task"
+  default_prompt: "Use $unknowns:unknowns to work through this task with me."
+policy:
+  allow_implicit_invocation: true

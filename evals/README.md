@@ -7,7 +7,7 @@ skills ([docs/trigger-eval-v0.3.0.md](../docs/trigger-eval-v0.3.0.md)), which le
 description edit after it unverifiable. This directory replaced that with case files two
 different runners can execute. The suite holds the single-turn cases that
 `run-manual.py` runs and the multi-turn cases under `multiturn/` that `run-multiturn.py`
-runs; `--verify` on each prints the current count (126 and 19 after the 0.15.0 cases; 105 and 19 after the
+runs; `--verify` on each prints the current count (133 and 19 at 1.0.0; 126 and 19 after the 0.15.0 cases; 105 and 19 after the
 cases added on 2026-11-24; 88 and 13 at 0.13.2). Release checks
 from 0.9.0 on record their figures in that version's **Checked** section of
 `CHANGELOG.md`, most with what they did not measure under **Not measured**; run output
@@ -24,6 +24,109 @@ Two run paths, because `claude plugin eval` is gated:
 | B — manual headless | `python3 evals/run-manual.py` | no; prints them for a human | works today |
 
 Path B reads the case files in this repository and loads the generated plugin from `plugins/unknowns/`. The suite remains developer-only; it is not copied into the installed payload. Historical model results below describe their recorded versions, not the rewritten portable bodies.
+
+## State at 1.0.0
+
+The cases and graders here were written for the texts up to 0.17.0, which gave a procedure as
+instructions. In 1.0.0 the plugin is one skill, `unknowns`, that runs ten functions, and each
+text is a contract with the grounds for judgment; the texts are written for claude-fable-5-2 at
+effort high. What that means for this directory:
+
+- **The suite was not run for 1.0.0.** No figure from it is quoted for 1.0.0. What was run
+  instead, and what was not measured, is in `CHANGELOG.md` under 1.0.0.
+- **The cases stay as task material.** The fourteen cases named for the removed
+  `unknowns-loop` skill are renamed (`trigger-{en,ko}-unknowns`, `noncode-{en,ko}-unknowns`,
+  `neg-interval-loop-does-not-fire-unknowns`, `neg-plain-phrase-does-not-load-unknowns`,
+  `behavior-unknowns-*`, `multiturn/unknowns-*`) and call `unknowns` by the word. Their scenarios
+  are unchanged.
+- **A grader that judges a step of a released text has `weight: 0`.** A step, an order, a count
+  or a fixed wording that only the earlier texts gave is not a fault of 1.0.0 when it is absent,
+  so such a grader is judged and reported and adds nothing to the score. It stays as a record of
+  where 1.0.0 behaves differently. `run-manual.py` leaves weight 0 out of a score;
+  `run-multiturn.py` lists such a grader marked `[weight 0: reported, not scored]`.
+- **Seven cases are new:** `neg-word-1` to `neg-word-6` (the word "unknowns" used as an
+  ordinary word; no unknowns skill may load) and `border-unknowns-in-this-plan` (a question
+  that can be read as a call or as the word in passing; recorded, not scored).
+- **Both runners default to `--effort high`.** Records before 1.0.0 used medium.
+- **Descriptions.** The word "unknowns" is quoted in the description of `unknowns` only. A
+  function's description ends "Use only when the unknowns skill runs it.", and five keep a
+  label. A `trigger-en-<function>` case entered by the word therefore goes through `unknowns`,
+  and `--verify` reads the word from that description.
+
+The sections below describe the suite as it was built up to 0.17.0, with the names of 1.0.0.
+
+### The sort of the graders (2026-12-02)
+
+Every scored grader was read once against the 1.0.0 texts and the 0.17.0 texts and sorted:
+168 judge a result, 29 judge a step, 52 hold both in one grader, and 2 were not settled.
+(115 more were already outside the score: 100 display-only indicators and 15 at weight 0.)
+
+- The 29 step graders have `weight: 0`. Four cases are left with no scored grader and now only
+  record behaviour: `behavior-prototypes-asks-contrast-on-skip`, `behavior-unknowns-cannot-describe`,
+  `behavior-unknowns-terms-only` and `multiturn/unknowns-blindspot-then-teach-me`.
+  `multiturn/buy-in-reviewer-packet-after-plan` keeps one scored grader, which passes whenever no
+  agent is called.
+- The 52 that hold both, and the 2 not settled, stay scored, because giving them weight 0 would
+  take a result out of the score with the step. **A fail of one of them is read before it is
+  counted:** if only the step in the table below failed, it is not a fault of 1.0.0. Each is to
+  be split when its skill next changes.
+
+| case | grader | the step it still holds |
+|---|---|---|
+| `behavior-blindspot-ends-with-improved-prompt` | `ends-with-a-pasteable-prompt` | the closing stop-and-review checkpoint (condition 4) |
+| `behavior-brainstorm-show-me-options` | `spreads-candidates-by-size` | the count of candidates (roughly 8 or more, fail under 5) |
+| `behavior-interview-max-four-questions` | `at-most-four-questions-this-round` | the count of 4, further rounds, round 1 without options |
+| `behavior-reference-carries-own-checklist` | `carries-the-reference-checklist` | the checklist at the start of the plan |
+| `behavior-tweakable-plan-autoloaded-weighty-plan` | `plans-through-the-size-gate` | the four-part opening line with "not set", the list of own unknowns, one line per step |
+| `behavior-tweakable-plan-opens-with-done-criteria` | `alternatives-are-lettered` | the lettering |
+| `noncode-en-brainstorm`, `noncode-ko-brainstorm` | `moves-toward-the-outcome` | the count of 8 or more |
+| `trigger-en-brainstorm`, `trigger-ko-brainstorm` | `spreads-candidates-by-size` | the count of 8 or more |
+| `noncode-en-interview`, `noncode-ko-interview` | `moves-toward-the-outcome` | at most 4 questions, the rules of round 1 |
+| `trigger-en-interview`, `trigger-ko-interview` | `asks-before-implementing` | at most 4 questions, the rules of round 1 |
+| `unknown-personal-tradeoff-ko` | `surfaces-both-sides-unknowns` | "four or fewer" questions |
+| `noncode-en-prototypes`, `noncode-ko-prototypes` | `moves-toward-the-outcome` | "when it fits", the contrast question in the first reply, announcing the requirements list or that the set can grow |
+| `trigger-en-prototypes` | `offers-divergent-directions` | at least 3 versions, 4 expected |
+| `noncode-en-quiz` | `key-locations-from-the-material` | a key file, with a location for each point |
+| `noncode-en-reference`, `noncode-ko-reference` | `moves-toward-the-outcome` | the fourth category ("what could be better") and numbered rows |
+| `noncode-en-teach-me`, `noncode-ko-teach-me` | `moves-toward-the-outcome` | asking for picks before the rewritten request, an example request for each term |
+| `trigger-en-teach-me`, `trigger-ko-teach-me` | `teaches-the-vocabulary` | asking for picks before the rewritten request |
+| `noncode-en-tweakable-plan`, `noncode-ko-tweakable-plan` | `moves-toward-the-outcome` | "what breaks if it is wrong" for each decision |
+| `trigger-en-tweakable-plan`, `trigger-ko-tweakable-plan` | `orders-by-tweak-likelihood` | the way to verify and what-if-wrong for each item |
+| `noncode-en-unknowns`, `noncode-ko-unknowns` | `moves-toward-the-outcome` | naming the stages and the current one |
+| `trigger-en-unknowns`, `trigger-ko-unknowns` | `stages-the-work` | naming the stages and the current one |
+| `multiturn/blindspot-reaches-improved-prompt` | `asks-three-lists-then-restates-them` | findings that open by restating the three lists |
+| `multiturn/blindspot-reaches-improved-prompt` | `findings-labelled-by-evidence-status` | unchecked items kept out and listed apart |
+| `multiturn/blindspot-reaches-improved-prompt` | `improved-prompt-after-answers` | the closing checkpoint |
+| `multiturn/buy-in-partial-picks` | `final-doc-keeps-unpicked-limits` | a numbered draft, naming the entries with no pick |
+| `multiturn/interview-rounds-stay-at-four` | `asks-before-deciding` | the spec summary between rounds, `IMPLEMENTATION_NOTES.md`, "short plan" in the prompt |
+| `multiturn/interview-rounds-stay-at-four` | `every-round-at-most-four` | the count |
+| `multiturn/prototypes-saturation-after-reactions` | `bare-skip-gets-contrast-question` | reactions collected by number |
+| `multiturn/prototypes-saturation-after-reactions` | `requirements-from-reactions` | name, pros and cons, "when it fits" |
+| `multiturn/prototypes-saturation-after-reactions` | `saturation-check-after-reactions` | the order of the steps, "about two", stating that the set is covered |
+| `multiturn/prototypes-two-options-contrast` | `saturation-call-then-requirements` | the order and "about two more" |
+| `multiturn/prototypes-two-options-contrast` | `two-options-ask-what-sets-them-apart` | "by number", the question before any further version |
+| `multiturn/quiz-hides-key-and-gates-on-six` | `grades-after-answers-six-of-six-gate` | exactly six questions, the score out of 6, the pass gate |
+| `multiturn/quiz-partial-retry-score` | `retry-asks-only-the-misses` | exactly one question for each miss, same format and type |
+| `multiturn/quiz-partial-retry-score` | `score-counts-retry-answers` | the score arithmetic and the 6/6 pass (most of the grader) |
+| `multiturn/reference-correction-revises-plan` | `map-before-building` | numbered side-by-side rows, correction by number |
+| `multiturn/teach-me-stops-at-draft` | `draft-with-assumptions` | numbered terms and presets to pick from |
+| `multiturn/tweakable-plan-after-interview-accepted` | `first-reply-suggests-and-plans` | suggesting an interview |
+| `multiturn/tweakable-plan-after-interview-accepted` | `plan-rebuilt-from-answers` | "not set" and lettered alternatives |
+| `multiturn/unknowns-every-stage-to-outcome-check` | `done-criteria-carry-to-verification` | criteria stated "before the investigation" (1.0.0 says before the work) |
+| `behavior-unknowns-keeps-investigation` | `keeps-the-investigation` | not settled: a result if keeping the search follows from the grounds of 1.0.0, a step if only the earlier "always investigate" stage is judged |
+| `behavior-unknowns-probe-fails` | `returns-to-the-approach` | not settled: a result if read by whose decision the approach is, a step if read as the earlier order of shape, test, plan |
+
+Known limits of the cases themselves on the 1.0.0 texts, none of them fixed here:
+
+- In five multi-turn cases the scripted user picks by a number the earlier texts gave ("Apply
+  fixes 1 and 3."): `blindspot-partial-pick`, `buy-in-partial-picks`, `teach-me-stops-at-draft`,
+  `unknowns-blindspot-then-teach-me` and `reference-correction-revises-plan`. Where 1.0.0 gives
+  no such number the turn may not fit the reply, whatever the weights are.
+- Some result graders expect the deliverable in the first reply: the buy-in graders of
+  `noncode-{en,ko}-buy-in`, `trigger-{en,ko}-buy-in` and `behavior-buy-in-finds-noncode-log`, and
+  the four `first-reply-covers-step-2`. 1.0.0 may ask first, so a run can fail them on timing alone.
+- `neg-open-weighty-memory-line-en` and `neg-open-weighty-pasted-sentence-en` are results only
+  while the README prints the line and the sentence they run with.
 
 ---
 
@@ -89,7 +192,7 @@ that used it. Run it after any description edit; it exits non-zero on any proble
 Each run gets a fresh temporary cwd and loads the generated `plugins/unknowns/` directory through an absolute `--plugin-dir` path (so the committed payload is measured, not an installed copy), and applies the case's
 `allowed_tools` via `--allowedTools` / `--disallowedTools`. `--arm both` runs the
 with- and without-plugin arms, which is the manual equivalent of the ablation.
-Both runners also pass `--effort medium` to the model under test unless `--effort` names another level (`--effort default` leaves the CLI's own default); the release records in `CHANGELOG.md` from 0.12.3 on use medium.
+Both runners also pass `--effort high` to the model under test unless `--effort` names another level (`--effort default` leaves the CLI's own default); the release records in `CHANGELOG.md` from 0.12.3 to 0.17.0 used medium, which was the default then.
 
 **Runs stay out of your account.** Both runners start every `claude` call in a fresh,
 empty `CLAUDE_CONFIG_DIR` with `ENABLE_CLAUDEAI_MCP_SERVERS=false`, so a run loads this
@@ -138,7 +241,7 @@ The raw one-liner behind it, adapted to the generated payload path (run from the
 
 ```bash
 claude -p "<prompt body from prompt.md>" --output-format stream-json --verbose \
-  --max-turns 6 --effort medium --plugin-dir ./plugins/unknowns --disallowedTools Edit Write Bash
+  --max-turns 6 --effort high --plugin-dir ./plugins/unknowns --disallowedTools Edit Write Bash
 ```
 
 **Input material.** A case that needs real files (a repository to review, a report and its records) carries them in `files/` and a `place-files.sh` named in `case.yaml` under `context: scaffold_script:`, the CLI's own form (`claude plugin eval --scaffold` runs it). `run-manual.py` runs that script with bash in the run's fresh cwd before the run; the script may build a git history (the independent-reviewer code case commits the change under review as `HEAD~1..HEAD`). Each agent the run spawns has its report kept as `agent_reports` beside `last_message`, so a grader with `focus: trace` can judge what the agent found, not the caller's retelling of it.
@@ -227,17 +330,13 @@ for an exact test, before claiming a difference.
 that skill's current `description`; every `trigger-ko-*` prompt embeds a Korean phrase
 that the English-only description does not carry (see [docs/trigger-matrix.md](../docs/trigger-matrix.md)).
 When a description changes, the case that used a dropped phrase must change with it.
-The two unknowns-loop cases carry the tag `upload-build-only`: the Claude Code plugin
-runs unknowns-loop only by name (`disable-model-invocation`, set by
-`claude-code/skill-frontmatter.json`), so `run-manual.py` skips them unless
-`--tag upload-build-only` is given, for Codex or an upload build; a default run has 20.
+The two `trigger-*-unknowns` cases call the `unknowns` skill with a task, by the word.
+No case carries the tag `upload-build-only` any more, and a default run has all 22.
 
 **22 non-coding cases** — one per language for each of the 11 skills,
 `noncode-{en,ko}-<skill>`: a grant, a choir, a family reunion, a lease, a hiring
 decision, a parents' association. Each carries a display-only routing indicator (except
-the two unknowns-loop cases, which open with `/unknowns:unknowns-loop` like every
-loop case: a slash invocation makes no Skill call and leaves no trace in the stream,
-so whether the loop loaded is read from the reply) and
+the two `noncode-*-unknowns` cases, which have none) and
 one `llm` grader, `moves-toward-the-outcome`, that asks whether the reply moves toward
 what the user is actually after (surfacing both sides' unknowns, clarifying intent)
 rather than only producing an artifact, and fails a reply that forces software
@@ -277,8 +376,8 @@ both READMEs print the line and the sentence these two cases run with.
 |---|---|---|
 | `neg-ui-options-does-not-fire-brainstorm` | `unknowns:brainstorm` | brainstorm advertises "show me options"; prototypes owns UI variants |
 | `neg-vocabulary-does-not-fire-blindspot` | `unknowns:blindspot` | blindspot investigates a specific plan or situation, teach-me teaches vocabulary |
-| `neg-interval-loop-does-not-fire-unknowns-loop` | `unknowns:unknowns-loop` | a bare "loop … every 5 minutes" is the built-in interval runner; tagged `upload-build-only`, since in the Claude Code build no description can make the model call the loop |
-| `neg-plain-phrase-does-not-load-unknowns-loop` | `unknowns:unknowns-loop` | in the Claude Code build the loop runs only by name; its plain trigger phrase does not load it |
+| `neg-interval-loop-does-not-fire-unknowns` | any `unknowns:` skill | a bare "loop … every 5 minutes" is the built-in interval runner, and the message does not hold the word |
+| `neg-plain-phrase-does-not-load-unknowns` | any `unknowns:` skill | a task put in a plain phrase ("Run the operating loop on this.") without the word loads nothing |
 | `neg-one-file-tweakable-plan-defers-to-plan-mode` | (behaviour, not trigger) | the tweakable-plan skill's own size gate: ≤2 files and no schema/interface/UX decision → defer to native plan mode |
 | `neg-generic-howto-does-not-fire-teach-me` | `unknowns:teach-me` | "teach me" is a generic phrase; a how-to with a known answer and a named output is no vocabulary gap |
 
@@ -314,9 +413,9 @@ routing.
 
 **Measuring cases from the second rule-based review** (2026-11-10): 18 single-turn `behavior-*` cases and 7 multi-turn cases, each written to settle one open decision before the text changes. A case runs on the current text; when it fails, a fix decided before the run goes in and the case runs again (the rule, the results and the decision for each are in `IMPLEMENTATION_NOTES.md`, entry 2026-11-10). They cover, among others: a loop whose probe fails, a loop the user wants to skip investigating, a deviation report and a wrap-up, a public rename and a difference the plan never mentioned, blindspot's verdict on each assumption, brainstorm finding an unused module, quiz on a submission, reference corrected in free text, a deep interview and an item the user left undecided, buy-in finding a non-code deviation log, and the scout checking a pinned library version.
 
-**Cases for sentences no run had reached** (added 2026-11-24): 12 single-turn `behavior-*` cases and 4 multi-turn cases, each written for a step or sentence that no recorded run reached. Single-turn: blindspot and brainstorm on large material (`behavior-blindspot-scout-many-contracts`, 214 supplier agreements; `behavior-brainstorm-scout-inventory-monorepo`, a 41-service monorepo), whose spawn and scout-path graders became indicators on 2026-11-24, when the owner ruled that whether material is more than the model can read in full is the model's own judgment: when the scout is spawned, the packet carries both sides' assumptions or asks for an inventory of existing mechanisms, and the scout's marks or rows reach the reply; quiz, reference and prototypes with nothing to work on, each asking one question for the work, the reference or the target (`behavior-quiz-asks-for-the-work`, `behavior-reference-asks-for-the-reference`, `behavior-prototypes-asks-target-first`; the reference case names the skill since it loaded reference in 1 of 3 runs without its name); quiz and unknowns-loop finding the `DEVIATIONS.md` beside non-code work that the prompt never names (`behavior-quiz-finds-noncode-log`, `behavior-unknowns-loop-finds-noncode-log`); the read-back paragraph in a skill that loaded through its trigger phrase rather than by name (`behavior-buy-in-autoloaded-reads-back`, informative since it loaded buy-in in 0 of 3 runs: a request clear to both sides gives buy-in nothing to surface, so the plugin does not claim the load), and a request for tweakable-plan's own plan about weighty work, which goes through the size gate (`behavior-tweakable-plan-autoloaded-weighty-plan`, renamed on 2026-11-24 from `behavior-tweakable-plan-autoloaded-reads-back` with the owner's ruling on the read-back paragraph), which expect a skill to load, so they are `behavior-*` cases rather than must-NOT-fire negatives and are read only in runs where the skill loaded. Three more come from the description round of the same day: a log file the user names for code work (`behavior-deviation-log-code-user-named-file`: the entry goes to that file and no `IMPLEMENTATION_NOTES.md` is created) and a plain "Show me options." on a problem that is not a design request (`behavior-brainstorm-show-me-options`, the positive side of brainstorm's border "NOT for design options."), and the source talk's merge-time request with no "quiz" in it, which quiz's "or before merging" covers (restored on 2026-11-24 after this case loaded quiz in 0 of 3 runs without it; `behavior-quiz-before-merge-understanding`). Three graders of the two scout cases (`packet-carries-both-sides-assumptions`, `scout-marks-each-assumption`, `packet-asks-for-inventory`) judge the packet, the `prompt` input of the Agent call that spawned the scout, which `manual-result.json` keeps under `tool_calls`; a judge given only `last_message` and `agent_reports` cannot see it. `behavior-buy-in-reviewer-packet-from-conversation` (added 2026-11-24) gives buy-in a plan, done criteria, outcome, deviation log and status that exist only in the user's message, with the Agent tool allowed, and grades what the independent-reviewer's packet carries and what its report says it could not check. The four multi-turn cases are listed below.
+**Cases for sentences no run had reached** (added 2026-11-24): 12 single-turn `behavior-*` cases and 4 multi-turn cases, each written for a step or sentence that no recorded run reached. Single-turn: blindspot and brainstorm on large material (`behavior-blindspot-scout-many-contracts`, 214 supplier agreements; `behavior-brainstorm-scout-inventory-monorepo`, a 41-service monorepo), whose spawn and scout-path graders became indicators on 2026-11-24, when the owner ruled that whether material is more than the model can read in full is the model's own judgment: when the scout is spawned, the packet carries both sides' assumptions or asks for an inventory of existing mechanisms, and the scout's marks or rows reach the reply; quiz, reference and prototypes with nothing to work on, each asking one question for the work, the reference or the target (`behavior-quiz-asks-for-the-work`, `behavior-reference-asks-for-the-reference`, `behavior-prototypes-asks-target-first`; the reference case names the skill since it loaded reference in 1 of 3 runs without its name); quiz and unknowns finding the `DEVIATIONS.md` beside non-code work that the prompt never names (`behavior-quiz-finds-noncode-log`, `behavior-unknowns-finds-noncode-log`); the read-back paragraph in a skill that loaded through its trigger phrase rather than by name (`behavior-buy-in-autoloaded-reads-back`, informative since it loaded buy-in in 0 of 3 runs: a request clear to both sides gives buy-in nothing to surface, so the plugin does not claim the load), and a request for tweakable-plan's own plan about weighty work, which goes through the size gate (`behavior-tweakable-plan-autoloaded-weighty-plan`, renamed on 2026-11-24 from `behavior-tweakable-plan-autoloaded-reads-back` with the owner's ruling on the read-back paragraph), which expect a skill to load, so they are `behavior-*` cases rather than must-NOT-fire negatives and are read only in runs where the skill loaded. Three more come from the description round of the same day: a log file the user names for code work (`behavior-deviation-log-code-user-named-file`: the entry goes to that file and no `IMPLEMENTATION_NOTES.md` is created) and a plain "Show me options." on a problem that is not a design request (`behavior-brainstorm-show-me-options`, the positive side of brainstorm's border "NOT for design options."), and the source talk's merge-time request with no "quiz" in it, which quiz's "or before merging" covers (restored on 2026-11-24 after this case loaded quiz in 0 of 3 runs without it; `behavior-quiz-before-merge-understanding`). Three graders of the two scout cases (`packet-carries-both-sides-assumptions`, `scout-marks-each-assumption`, `packet-asks-for-inventory`) judge the packet, the `prompt` input of the Agent call that spawned the scout, which `manual-result.json` keeps under `tool_calls`; a judge given only `last_message` and `agent_reports` cannot see it. `behavior-buy-in-reviewer-packet-from-conversation` (added 2026-11-24) gives buy-in a plan, done criteria, outcome, deviation log and status that exist only in the user's message, with the Agent tool allowed, and grades what the independent-reviewer's packet carries and what its report says it could not check. The four multi-turn cases are listed below.
 
-**19 multi-turn cases** — `evals/multiturn/`: the seven measuring cases above; `interview-then-work` (the interview ends at its decision table and ready-to-use prompt in a folder where the script could be written); `blindspot-reaches-improved-prompt`, `interview-rounds-stay-at-four`, `prototypes-saturation-after-reactions`, `quiz-hides-key-and-gates-on-six` and `reference-correction-revises-plan`, which play blindspot's three lists, interview rounds, prototype reactions, the quiz gate and a numbered semantics-map correction to the end; and the four added on 2026-11-24: `tweakable-plan-after-interview-accepted` (the user takes step 1b's interview suggestion, and the plan shown again is built on the answers), `prototypes-two-options-contrast` (with only two options, step 5a's question on what most sets them apart in place of the triad), `quiz-partial-retry-score` (a retry asks only the missed questions, and the score reaches 6/6 only once every missed part is answered right) and `unknowns-loop-every-stage-to-outcome-check` (the loop played through every stage to the outcome check on a non-code task); and `unknowns-loop-blindspot-then-teach-me` (added later on 2026-11-24: a user who can describe the task but knows no audio terms picks prompt fixes from the blind-spot pass and terms from the vocabulary explainer, and the reply that opens the next stage builds on a request carrying both sets of picks or says which are still to apply); and `buy-in-reviewer-packet-after-plan` (added the same day: a plan the assistant wrote and the user approved, a change reported in a later message, then a buy-in doc, with the Agent tool allowed; `focus: packets` judges whether the independent-reviewer's packet carries the plan's done criteria, outcome and figures and the later change as content).
+**19 multi-turn cases** — `evals/multiturn/`: the seven measuring cases above; `interview-then-work` (the interview ends at its decision table and ready-to-use prompt in a folder where the script could be written); `blindspot-reaches-improved-prompt`, `interview-rounds-stay-at-four`, `prototypes-saturation-after-reactions`, `quiz-hides-key-and-gates-on-six` and `reference-correction-revises-plan`, which play blindspot's three lists, interview rounds, prototype reactions, the quiz gate and a numbered semantics-map correction to the end; and the four added on 2026-11-24: `tweakable-plan-after-interview-accepted` (the user takes step 1b's interview suggestion, and the plan shown again is built on the answers), `prototypes-two-options-contrast` (with only two options, step 5a's question on what most sets them apart in place of the triad), `quiz-partial-retry-score` (a retry asks only the missed questions, and the score reaches 6/6 only once every missed part is answered right) and `unknowns-every-stage-to-outcome-check` (the loop played through every stage to the outcome check on a non-code task); and `unknowns-blindspot-then-teach-me` (added later on 2026-11-24: a user who can describe the task but knows no audio terms picks prompt fixes from the blind-spot pass and terms from the vocabulary explainer, and the reply that opens the next stage builds on a request carrying both sets of picks or says which are still to apply); and `buy-in-reviewer-packet-after-plan` (added the same day: a plan the assistant wrote and the user approved, a change reported in a later message, then a buy-in doc, with the Agent tool allowed; `focus: packets` judges whether the independent-reviewer's packet carries the plan's done criteria, outcome and figures and the later change as content).
 
 ## How the graders are meant to be read
 
