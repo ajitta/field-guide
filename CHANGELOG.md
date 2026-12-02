@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Checked (developer-only)
+
+- After the 1.0.0 tag: both release assets' sha256 equal the committed zips (`know-your-unknowns.zip` `b3f0e16e…`, `know-your-unknowns-openai.zip` `a16ca82b…`); the release body is the tag message; an install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gave 1.0.0 with 11 skill folders (the ten functions and `unknowns`, no `unknowns-loop`) and 2 agents, each installed folder equal file for file to `plugins/unknowns/`. No model was run on an installed copy. The catalog's description of the plugin was still 0.17.0's; `ajitta/claude-plugins` pull request 7 sets it to this repository's marketplace entry.
+
 ## 1.0.0 — 2026-12-02
 
 The plugin is rewritten as one skill, `unknowns`, and ten functions it runs, for claude-fable-5-2 at high effort (owner decision 2026-11-28). Each text is a contract (what it is for, what it works from, what it returns) with the grounds the model needs to judge the way itself; no text gives a procedure as instructions. This is a breaking release: `unknowns-loop` is removed with no alias, every description changed, and what loads on what was measured again.
