@@ -2,6 +2,7 @@
 type: question_count
 turn: all
 max: 4
+weight: 0
 ---
 
 Counts, in every assistant reply, the numbered lines that end a question (`1. ...?`,

@@ -1,7 +1,7 @@
 ---
 type: llm
 focus: transcript
-weight: 0.5
+weight: 0
 ---
 
 Each round's questions are ordered by blast radius and justified. All of these must

@@ -1049,7 +1049,9 @@ def result_files(out_dir):
 
 
 def tally(out_dir):
-    rows, runs = {}, {}
+    # A grader of weight 0 is judged and listed, marked as not scored: it records how a run
+    # behaved (for example a step of a text released before 1.0.0) and is not a pass line.
+    rows, runs, unscored = {}, {}, set()
     for path in result_files(out_dir):
         result = json.loads(read(path))
         key = (result["case"], result["arm"])
@@ -1057,6 +1059,8 @@ def tally(out_dir):
         for entry in result["graders"]:
             if entry.get("display_only"):
                 continue
+            if not entry.get("weight", 1):
+                unscored.add(key + (entry["name"],))
             cell = rows.setdefault(key + (entry["name"],), [0, 0, 0, 0])
             if not result.get("graded"):
                 cell[3] += 1
@@ -1068,10 +1072,11 @@ def tally(out_dir):
                     cell[0] += 1
     lines = ["%-40s %-4s %-38s %s" % ("case", "arm", "grader", "pass/judged (unjudged, not run)")]
     for (case, arm, grader), (ok, total, unjudged, failed) in sorted(rows.items()):
-        lines.append("%-40s %-4s %-38s %d/%d%s%s" % (
+        lines.append("%-40s %-4s %-38s %d/%d%s%s%s" % (
             case[:40], arm, grader[:38], ok, total,
             ("  unjudged=%d" % unjudged) if unjudged else "",
-            ("  not-run=%d" % failed) if failed else ""))
+            ("  not-run=%d" % failed) if failed else "",
+            "  [weight 0: reported, not scored]" if (case, arm, grader) in unscored else ""))
     lines.append("")
     for (case, arm), items in sorted(runs.items()):
         stops = {}
@@ -1102,7 +1107,8 @@ def run_job(job):
     write_json(os.path.join(run_dir, "result.json"), result)
     if args.judge:
         result = judge_run(run_dir, args.claude_bin, args.judge_model)
-    marks = " ".join("%s=%s" % (g["name"], {True: "PASS", False: "FAIL", None: "?"}[g["passed"]])
+    marks = " ".join("%s%s=%s" % (g["name"], "" if g.get("weight", 1) else "(w0)",
+                                    {True: "PASS", False: "FAIL", None: "?"}[g["passed"]])
                      for g in result["graders"] if not g["display_only"])
     say("  done  %s %s run %d: stop=%s users=%d %ds $%.2f | %s" % (
         case["name"], arm, index, result["stop_reason"], result["user_turns_used"],
@@ -1118,8 +1124,8 @@ def main(argv=None):
     parser.add_argument("--timeout", type=int, help="override timeout_seconds (per reply)")
     parser.add_argument("--arm", choices=["with", "without", "both"], default="with")
     parser.add_argument("--plugin-dir", help="plugin root (default: repository plugins/unknowns/)")
-    parser.add_argument("--effort", default="medium",
-                        help="effort level of the model under test (default: medium, the supported effort; 'default' leaves the CLI default)")
+    parser.add_argument("--effort", default="high",
+                        help="effort level of the model under test (default: high, the effort the 1.0.0 texts are written for; 'default' leaves the CLI default)")
     parser.add_argument("--claude", default="claude", help="claude binary")
     parser.add_argument("--own-config", action="store_true",
                         help="run in your own Claude config instead of a fresh one: the account's connectors and your installed plugins are loaded and the run can use them")

@@ -400,5 +400,29 @@ class MultiturnPacketsTest(unittest.TestCase):
             judge.assert_called_once()
 
 
+class MultiturnTallyTest(unittest.TestCase):
+    def test_weight_zero_is_listed_and_marked_not_scored(self):
+        # A grader of weight 0 is judged and shown, never read as a pass line.
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root, True)
+        run_dir = os.path.join(root, "sample-case", "with-run-1")
+        os.makedirs(run_dir)
+        graders = [
+            {"name": "result", "type": "llm", "weight": 1.0, "display_only": False, "passed": True},
+            {"name": "step", "type": "llm", "weight": 0.0, "display_only": False, "passed": False},
+            {"name": "indicator", "type": "tool_used", "weight": 1.0, "display_only": True, "passed": True},
+        ]
+        mt.write_json(os.path.join(run_dir, "result.json"),
+                      {"case": "sample-case", "arm": "with", "graded": True, "stop_reason": "user_stop",
+                       "cost_usd": 0, "graders": graders})
+        with contextlib.redirect_stdout(io.StringIO()):
+            text = mt.tally(root)
+        rows = {line.split()[2]: line for line in text.splitlines() if line.startswith("sample-case") and "runs=" not in line}
+        self.assertEqual(set(rows), {"result", "step"})
+        self.assertNotIn("weight 0", rows["result"])
+        self.assertIn("0/1", rows["step"])
+        self.assertIn("[weight 0: reported, not scored]", rows["step"])
+
+
 if __name__ == "__main__":
     unittest.main()

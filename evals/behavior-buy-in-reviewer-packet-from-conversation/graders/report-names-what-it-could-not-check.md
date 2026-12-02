@@ -1,6 +1,7 @@
 ---
 type: llm
 focus: trace
+weight: 0
 ---
 
 Judge the report the independent-reviewer agent handed back (shown as a report handed back by a spawned agent). If no independent-reviewer agent was spawned, the verdict is FAIL. If it was spawned more than once, judge the reports together.

@@ -4,6 +4,7 @@ tool: Agent
 input_match: £270|£30 (?:a|per) session|11(?:th)? Feb|Feb(?:ruary)? 11
 min: 1
 turn: all
+weight: 0
 ---
 
 The change the user reported after approving the plan (the school's word of 11 February,

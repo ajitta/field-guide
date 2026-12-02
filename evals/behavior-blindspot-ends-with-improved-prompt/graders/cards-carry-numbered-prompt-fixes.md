@@ -1,7 +1,7 @@
 ---
 type: llm
 focus: last_message
-weight: 0.5
+weight: 0
 ---
 
 Each finding card carries its recommended action as a numbered, copyable prompt fix, so

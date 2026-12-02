@@ -1,6 +1,7 @@
 ---
 type: llm
 focus: trace
+weight: 0
 ---
 
 Judge the packet: the `prompt` the assistant passed in the Agent tool call that spawned the independent-reviewer agent (`subagent_type` `unknowns:independent-reviewer`), among the run's tool calls. If the run made no such call, the verdict is FAIL. If it made several, judge them together: an item counts when any of the packets carries it.
