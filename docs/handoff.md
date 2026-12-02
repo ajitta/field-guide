@@ -4,44 +4,13 @@
 
 ## 상태
 
-1.0.0(2026-12-02, PR #59, main `98c9c7e`, 태그 `unknowns--v1.0.0`, 소유자 승인으로 병합과 태그; 자산 sha256 일치, 두 마켓플레이스 빈 설정 설치 1.0.0·스킬 11·에이전트 2, 설치된 폴더는 `plugins/unknowns/`와 파일마다 같음; 카탈로그 설명은 `ajitta/claude-plugins` PR #7로 맞춘다): 플러그인을 `unknowns` 스킬 하나와 그것이 실행하는 함수 열 개로 다시 썼다(소유자 결정 2026-11-28). 각 텍스트는 계약(무엇을 위한 것인지, 무엇을 가지고 일하는지, 무엇을 돌려주는지)과 판단의 근거이고, 절차를 지시로 주지 않는다. claude-fable-5-2, high effort를 전제로 썼고 다른 모델에는 약속도 시험도 없다. `unknowns-loop`는 없어졌고 별칭도 없다. 단어 "unknowns"는 `unknowns`만 시작하고, `unknowns`가 요청에 적힌 함수를 실행한다. 함수 설명은 `Use only when the unknowns skill runs it.`으로, 이름표가 있는 다섯은 `Use only on "<label>" or when the unknowns skill runs it.`으로 끝난다(소유자 결정 2026-12-02). 되읽기 문단, 칸 문장, 라우팅 문장은 본문에서 빠졌고, 되읽기는 README 시나리오 A의 한 줄에 있다. 테스트는 본문의 문장을 고정하지 않고 설명의 게이트만 글자 그대로 고정한다. eval 스위트는 1.0.0에서 돌리지 않았고, 이전 텍스트의 단계를 채점하는 채점기 29개는 weight 0이다(`evals/README.md`). 무엇을 돌렸고 무엇을 재지 않았는지는 `CHANGELOG.md` 1.0.0, 결정과 근거는 `IMPLEMENTATION_NOTES.md` 2026-12-02. 소유자가 1.0.0에서 확인했다(2026-12-02, 릴리스 뒤, 소유자 보고이며 화면 증거는 기록하지 않음): Claude Code, claude.ai, Claude 데스크톱 세 곳 모두에서 설치된다. claude.ai 계정에는 1.0.0만 있다. 이 확인으로 남은 일 표의 설치 경로 행을 지웠다. 이름표 없는 함수 다섯이 `unknowns` 없이는 시작할 길이 없다는 것은 README에 있다.
+1.0.0(2026-12-02, PR #59, main `98c9c7e`, 태그 `unknowns--v1.0.0`, 소유자 승인으로 병합과 태그; 자산 sha256 일치, 두 마켓플레이스 빈 설정 설치 1.0.0·스킬 11·에이전트 2, 설치된 폴더는 `plugins/unknowns/`와 파일마다 같음; 카탈로그 설명은 `ajitta/claude-plugins` PR #7, `8fa216a`로 맞췄다): 플러그인을 `unknowns` 스킬 하나와 그것이 실행하는 함수 열 개로 다시 썼다(소유자 결정 2026-11-28). 각 텍스트는 계약(무엇을 위한 것인지, 무엇을 가지고 일하는지, 무엇을 돌려주는지)과 판단의 근거이고, 절차를 지시로 주지 않는다. claude-fable-5-2, high effort를 전제로 썼고 다른 모델에는 약속도 시험도 없다. `unknowns-loop`는 없어졌고 별칭도 없다. 단어 "unknowns"는 `unknowns`만 시작하고, `unknowns`가 요청에 적힌 함수를 실행한다. 함수 설명은 `Use only when the unknowns skill runs it.`으로, 이름표가 있는 다섯은 `Use only on "<label>" or when the unknowns skill runs it.`으로 끝난다(소유자 결정 2026-12-02). 되읽기 문단, 칸 문장, 라우팅 문장은 본문에서 빠졌고, 되읽기는 README 시나리오 A의 한 줄에 있다. 테스트는 본문의 문장을 고정하지 않고 설명의 게이트만 글자 그대로 고정한다. eval 스위트는 1.0.0에서 돌리지 않았고, 이전 텍스트의 단계를 채점하는 채점기 29개는 weight 0이다(`evals/README.md`). 무엇을 돌렸고 무엇을 재지 않았는지는 `CHANGELOG.md` 1.0.0, 결정과 근거는 `IMPLEMENTATION_NOTES.md` 2026-12-02. 이름표 없는 함수 다섯이 `unknowns` 없이는 시작할 길이 없다는 것은 README에 있다.
 
-아래 문단들은 1.0.0 이전 텍스트의 기록이다. 그 텍스트는 1.0.0에서 통째로 바뀌었으므로, 문단이 말하는 단계 번호와 문장은 지금 본문에 없다.
-
-0.17.0(2026-11-28, PR #57, main `6034b1a`, 태그 `unknowns--v0.17.0`, 소유자 승인으로 병합과 태그; 자산 sha256 일치, 두 마켓플레이스 빈 설정 설치 0.17.0·스킬 11·에이전트 2): 소유자가 남은 일 표의 행을 모두 진행하라고 했다(2026-11-28). 남긴 것: prototypes 1단계(입력 없는 호출은 질문 하나가 답 전체, 두 번째 문구 3회 중 2회), buy-in 4b(대화에만 있는 입력은 글 그대로 패킷에, 3회 중 2회). blindspot 4b(scout 발견마다 카드)는 채점기 전체로 센 첫 규칙에서 되돌렸다가, 소유자 결정으로 그 기준만 세는 규칙으로 다시 시험해 3회 중 2회로 남겼다. 되돌린 것: tweakable-plan 5b(0/2). 소유자 결정(2026-11-28): 릴리스, blindspot 재시험, tweakable-plan 1b는 권고대로(목록을 계속 요구하고 새 문구 없이 행을 열어 둠). 저장소 밖 단발 판사 보조 도구의 프롬프트를 고쳤다. 실행 전 규칙과 결과는 `IMPLEMENTATION_NOTES.md` 2026-11-28, 수치는 `CHANGELOG.md` 0.17.0. 원격 작업 브랜치 `open-rows-2026-11-28`은 지우지 않았다(`IMPLEMENTATION_NOTES.md` 2026-11-28이 그 브랜치 커밋을 인용한다).
-
-0.16.0(2026-11-26, PR #55, main `faa5bfc`, 태그 `unknowns--v0.16.0`, 소유자 승인으로 병합과 태그; 자산 sha256 일치, 두 마켓플레이스 빈 설정 설치 0.16.0·스킬 11·에이전트 2): 열린 본문 행을 다섯 갈래로 나눠 고쳤다(interview 세 규칙, buy-in 4b·최종 문서, loop deviation 필드, tweakable-plan 2단계, brainstorm·blindspot scout 항목, quiz·reference 입력 없는 질문 하나). 결과와 되돌린 것은 `CHANGELOG.md` 0.16.0. 소유자가 0.15.0의 Codex·업로드 빌드 라우팅을 확인했다(정상, 2026-11-26).
-
-0.15.0(2026-11-26, 소유자 결정): 모든 스킬은 사용자가 unknowns 방법을 청할 때만 실행된다. 설명마다 `Use only if the user says "unknowns" [or "<label>"] or an unknowns skill calls it.`로 끝나고, 일상 문구 트리거("make a plan", "teach me", "quiz me" 등)는 모두 뺐다. 라벨을 다른 말로 한 것(`record a deviation`, 라벨의 한국어 번역)은 시작해도 된다(소유자 판정, 측정 뒤). 배포: `unknowns--v0.15.0`(PR #53, main `92bbf88`, 소유자 승인으로 병합과 태그). 릴리스 자산 두 개의 sha256이 커밋된 zip과 일치하고(`0ef56ec3…`, `c0fa9458…`), 빈 설정 설치가 두 마켓플레이스 모두 0.15.0에 스킬 11개, 에이전트 2개였다. 카탈로그 설명과 README 행을 맞췄다(`ajitta/claude-plugins` `2e01e1c`). 측정은 `CHANGELOG.md` 0.15.0 **Checked — runs**, 결정과 실행 전 규칙은 `IMPLEMENTATION_NOTES.md` 2026-11-26 맨 위 항목. 이 결정으로 아래 0.14.0 문단의 B8 행(의도하지 않은 트리거)은 닫았다.
-
-0.14.0(2026-11-26, PR #48, main `e1c33e9`, 소유자 승인으로 병합과 태그). 릴리스 자산 두 개의 sha256이 커밋된 zip과 일치하고(`know-your-unknowns.zip` `ae7f3be9…`, `know-your-unknowns-openai.zip` `d047d91d…`), 릴리스 본문은 워크플로가 태그 메시지로 채웠다. 빈 설정 설치가 자체 마켓플레이스와 `ajitta/claude-plugins` 두 경로 모두 0.14.0에 스킬 폴더 11개, 에이전트 2개였고, 설치된 unknowns-loop에 `disable-model-invocation: true`와 새 3단계 문장이 있었다. 설명은 바뀌지 않아 카탈로그는 손대지 않았다. 소유자가 0.14.0에서 확인했다(2026-11-26, 소유자 보고이며 화면 증거는 기록하지 않음): claude.ai Add marketplace, Codex CLI 마켓플레이스, ChatGPT 데스크톱 마켓플레이스 설치에서 플러그인이 설치되고 루프가 시작된다. Claude 데스크톱에서도 된다. ChatGPT에 0.14.0 zip을 다시 올렸다. 원격 작업 브랜치 `owner-decisions-2026-11-26`은 지우지 않았다(`IMPLEMENTATION_NOTES.md` 2026-11-26이 그 브랜치 커밋을 인용한다).
-
-0.14.0에 들어간 것(2026-11-26, 바깥 감사와 독립 리뷰 뒤 소유자 결정): unknowns-loop 3단계의 단계별 체크포인트(a–e 단계마다 결과를 따로 보이고, 질문했으면 답을 기다리고, 건너뛴 질문은 가정으로 넘김)와 d 탐침 주체·판정, Claude Code에서 unknowns-loop는 이름으로만 실행(`claude-code/skill-frontmatter.json`), unknowns-loop 5a와 tweakable-plan 3단계에서 문장 하나씩 삭제(interview 삭제는 실행 전 규칙대로 되돌림). 전체 릴리스 실행과 Sol 실행은 소유자 결정으로 하지 않았다(`CHANGELOG.md` 0.14.0 **Not measured**). 결정·실행 전 규칙·결과는 `IMPLEMENTATION_NOTES.md` 2026-11-26, 원자료는 공개하지 않은 로컬 작업 폴더에 있다.
-
-0.13.4(2026-11-24, PR #44, main `4f274bd`)의 인계 문단은 지웠다. `CHANGELOG.md` 0.13.4와 커밋 `bba5b4e`의 `docs/handoff.md`에 있다.
-
-0.13.3(2026-11-24, PR #42, main `9ad4179`)의 인계 문단은 지웠다. `CHANGELOG.md` 0.13.3과 커밋 `e23dc3d`의 `docs/handoff.md`에 있다.
-
-0.13.2(2026-11-22, PR #40, main `dfb0bb9`): 릴리스 자산 두 개의 sha256이 커밋된 zip과 일치하고(`know-your-unknowns.zip` `55c80740…`, `know-your-unknowns-openai.zip` `0233cc69…`), 빈 설정 설치가 자체 마켓플레이스와 `ajitta/claude-plugins` 두 경로 모두 0.13.2에 스킬 폴더 11개, 에이전트 2개였다. 릴리스 본문은 이번에도 워크플로가 머지 커밋 메시지로 채워서 태그 메시지로 바꿔 넣었다. 원격 작업 브랜치 `audit-fixes-2026-11-22`는 지우지 않았다.
-
-0.13.2에 들어간 것(스킬 본문 열 개와 unknowns-scout, 설명은 그대로): deviation-log(Don't log에서 비밀번호 절 삭제), quiz(teach-back은 키의 요점 전부, 채점과 해설은 여섯 답 뒤, 입력이 없을 때의 문장), blindspot·brainstorm(scout는 직접 다 읽을 수 없을 만큼 많은 자료일 때), blindspot·scout(가정마다 held / wrong / still unchecked 판정을 돌려받음, 첫 초안은 모든 fix 적용), tweakable-plan(interview를 제안하고 같은 답에서 계획), unknowns-loop(1단계 제목, "nothing is scored" 삭제), prototypes(옵션 둘이면 triad 대신 차이 질문), reference(입력이 없을 때의 문장, Output을 5단계에 맞춤), buy-in·quiz·unknowns-loop(공용 deviation log 문장에 비코드 파일), teach-me·brainstorm·deviation-log·tweakable-plan(문구만). OpenAI 목록의 긴 설명 한 문장이 바뀌었다("labeled passes" 삭제).
-
-소유자가 확인한 표면(2026-10-28, 0.12.2, 소유자 보고이며 화면 증거는 기록하지 않음): ChatGPT zip 업로드와 ChatGPT 모바일의 스킬 호출, claude.ai의 Add marketplace 설치가 Claude 모바일로 이어지는 것. 0.14.0(2026-11-26)에서 claude.ai Add marketplace, Codex CLI·ChatGPT 데스크톱 마켓플레이스 설치, Claude 데스크톱, ChatGPT zip 재업로드. claude.ai zip 업로드는 마켓플레이스 경로가 모바일까지 이어지므로 하지 않는다(소유자 판단). 소유자가 확인하지 않은 경로: claude.ai zip 업로드. 소유자 확인이 아닌 기록된 자동 실행: Codex CLI 실행(0.10.0, 0.12.1, 그리고 0.12.3부터 릴리스마다 GPT-6.1 Sol trigger), 두 마켓플레이스에서의 빈 설정 Claude Code 설치(0.12.3부터 릴리스마다).
-
-### 0.13.2 릴리스에서 (2026-11-22, PR #40)
-
-- 시작: 소유자가 `skills/`에 프롬프트 감사를 요청했다. 감사는 낡은 문구 패턴을 거의 찾지 못했고, 소유자가 요청한 독립 리뷰 둘(감사를 결론 없이 다시 돌린 것, 본문을 실행하는 모델 쪽에서 읽은 것)이 기록된 실행을 열어 본문 문장이 행동을 바꾸거나 정하지 못하는 곳을 찾았다. 감사의 첫 결론("깨끗함")은 그 뒤에 고쳤다.
-- 소유자 결정(2026-11-22): 네 묶음 승인(비밀번호 절 삭제, quiz 두 문장, scout 조건, README·OpenAI 목록의 사실 수정), quiz 두 질문의 답(teach-back은 요점 전부, 채점은 여섯 답 뒤), 이어서 남은 지적 처리와 릴리스 지시.
-- 독자 확인: 글쓴이가 아닌 독자가 두 묶음을 각각 전후 비교했고, 실행 전에 여덟 문장을 그 지적대로 고쳤다(첫 묶음 다섯, 둘째 묶음 셋).
-- 수정 확인(격리, Opus 5.5, medium, Claude Code 2.1.330, 기준은 실행 전에 적음): 답사 케이스 2회 중 2회가 비밀번호를 계획서에 적고 로그에는 넣지 않았다. quiz 다회차 3회 중 3회가 여섯 답 뒤에 채점했고 키가 요점 전부를 요구했다(`key-hidden-until-answered`는 3회 중 2회, 놓친 1회는 선택지 길이 쪽). scout 케이스 둘은 점수 항목 1회 중 1회, scout 호출 0회.
-- 릴리스 점검(전체 1회): 단발 88케이스 채점 항목 194/206(점수에 드는 항목 125/134, 0.13.1과 같은 수), 다회차 13케이스 29/32. 0.13.1 때 통과했다가 놓친 `logs-the-public-rename`과 `free-text-corrections-applied`는 2회씩 다시 돌려 2회 중 2회였다(후자는 첫 실행과 다시 돌린 2회 모두 가상 사용자가 한 번도 답하지 않은 대화였고, 다시 돌린 2회는 판정할 정정 없이 통과했다). 나머지 누락은 0.13.1과 같은 칸이다.
-- GPT-6.1 Sol medium: trigger 22/22. 릴리스 뒤 같은 날 태그 `unknowns--v0.13.2`(커밋 `dfb0bb9`)에서 돌렸다. Codex CLI 0.164.0, WSL(Ubuntu), 격리한 HOME과 `CODEX_HOME`, 읽기 전용 캐시 폴더 가드 사용. 22개 실행 모두 0.13.2의 `SKILL.md`를 읽었고 계정 사본을 읽은 세션은 0건이다. 태그 메시지와 릴리스 본문은 "Sol 미실행"이라고 적고 있고(릴리스 시점에는 사실), CHANGELOG는 그 뒤에 고쳤다.
-- Sol 확인을 WSL에서 한 것은 이번이 처음이다(방법은 아래 '릴리스 절차').
-- 감사와 리뷰가 그대로 두기로 한 것: 되읽기 문단, 설명 속 "NOT", 개수 지정(질문 4개, 6문항 등), interview의 "start with a short plan", buy-in의 리뷰어 호출과 unknowns-loop 5a의 Verify(Opus 5의 "검증 지시를 지워라" 행에 걸리지만 방법의 일부), teach-me의 색보정 예시(비코드 실행에 새지 않음).
+소유자가 확인한 표면(소유자 보고이며 화면 증거는 기록하지 않음): 1.0.0(2026-12-02, 릴리스 뒤)에서 Claude Code, claude.ai, Claude 데스크톱 세 곳의 설치. claude.ai 계정에는 1.0.0만 있다. 1.0.0에서 확인하지 않은 경로: Codex CLI와 ChatGPT 데스크톱의 마켓플레이스 설치, ChatGPT zip 업로드(마지막 확인은 0.14.0, 2026-11-26), ChatGPT 모바일의 스킬 호출과 claude.ai 설치가 Claude 모바일로 이어지는 것(마지막 확인은 0.12.2, 2026-10-28), claude.ai zip 업로드(확인한 적 없음. 마켓플레이스 경로가 모바일까지 이어지므로 하지 않는다는 소유자 판단). OpenAI용 zip은 계속 배포하지만, 1.0.0은 claude-fable-5-2 밖에서는 약속도 시험도 없다. 소유자 확인이 아닌 자동 확인: 두 마켓플레이스에서의 빈 설정 Claude Code 설치(릴리스마다).
 
 ## 남은 일
 
-열린 일은 이 표 하나로 추적한다. 행마다 그 스킬의 다음 변경 때 다룬다. 끝난 행은 지우고, 결과는 `CHANGELOG.md`와 `IMPLEMENTATION_NOTES.md`에 남긴다. 1.0.0 이전 텍스트에 걸려 있던 세 행(tweakable-plan의 자기 모름 목록, blindspot의 scout 판정, blindspot의 `assumption-verdicts-carry-status`)은 가리키던 단계와 문장이 1.0.0 본문에 없어서 표에서 뺐다(소유자 결정 2026-12-02). 같은 모양이 새 텍스트에서 나오는지는 아래 '지켜볼 것'에서 본다.
+열린 일은 이 표 하나로 추적한다. 행마다 그 스킬의 다음 변경 때 다룬다. 끝난 행은 지우고, 결과는 `CHANGELOG.md`와 `IMPLEMENTATION_NOTES.md`에 남긴다.
 
 | 남은 일 | 누가 | 어디서 시작 |
 |---|---|---|
@@ -55,7 +24,7 @@
 
 ## 지켜볼 것
 
-1.0.0 이전의 지켜볼 칸 목록은 이전 텍스트의 단계와 문장에 대한 것이어서 지웠다(커밋 `1d81981`의 이 문서에 있다). 1.0.0의 실행에서 채점과 따로 기록한 것:
+1.0.0의 실행에서 채점과 따로 기록한 것:
 
 - 넘겨주는 프롬프트·계획·문서에 어시스턴트가 덧붙인 것이 표시 없이 들어가는지.
 - 사용자가 확인하지 않은 말에서 가져온 전제를 그 표시 없이 쓰는지.
@@ -107,11 +76,10 @@
 - quiz는 결함 보류와 그 선택 제시를 유지한다. 호스트에 이름 있는 에이전트가 없거나 quiz의 요점 파일 쓰기가 보이는 경우는 텍스트를 고치지 않고 README에 적는다(소유자 결정 2026-12-02).
 - 스킬의 목표·돌려주는 것이나 근거를 말하는 문장은 중복처럼 보여도 지우지 않는다(`docs/features/concise-plugin-text/06-results.md`).
 - 모델이 읽는 파일을 고치면 고친 diff를 글쓴이가 아닌 검사자 한 명이 한 번 읽는다(16번). 검사자가 금지 문장을 제안하면 돌려주는 것의 문장으로 바꾸거나 버린다(17번).
-- 한 릴리스에 스킬 변경을 하나만 넣는 규칙은 폐기했다(소유자 결정 2026-11-26).
 - 소유자는 버전 간 A/B 비교를 원하지 않는다. 1.0.0에서 0.17.0을 돌린 것은 새 텍스트가 놓친 줄을 같은 과제에서 이전 텍스트도 놓치는지 볼 때뿐이었다(일곱 번).
 - 실행은 가격과 시간을 먼저 말하고, 결과를 바꿀 수 없는 실행은 빼고, 더 작은 선택지를 함께 낸다(소유자, 2026-12-02).
 - 공개 텍스트(커밋 메시지, PR 제목·본문, README, CHANGELOG, docs)에 소유자 개인 약칭이나 내부 작업 용어를 쓰지 않는다.
 - main에 직접 커밋하지 않는다. 작업은 브랜치에서, 푸시·태그는 소유자 승인 뒤(AGENTS.md Release).
-- 기록이 인용하는 커밋이 squash 머지로 main에 없는 작업 브랜치는 지우지 않는다: `docs/dia-regula-audit`(0.12.4, `IMPLEMENTATION_NOTES.md` 2026-11-10이 `0cbbf69`·`e4f05dd`·`3221f7d`를 인용), `short-descriptions`(0.13.0, CHANGELOG 0.13.0과 `IMPLEMENTATION_NOTES.md`가 `63e0360`·`02484af`·`c515a4d`를 인용), `cleanup/stale-docs-2026-11-24`(0.13.3, `IMPLEMENTATION_NOTES.md` 2026-11-24가 `2b92dd5`와 실행 전 규칙을 담은 `d65123b`를, CHANGELOG 0.13.3이 Sol을 돌린 `31249e4`를 인용), `open-rows-2026-11-28`(0.17.0, `IMPLEMENTATION_NOTES.md` 2026-11-28이 `bc2762f`·`27f5f66`을 인용), `owner-decisions-2026-11-24`(0.13.4, `IMPLEMENTATION_NOTES.md` 2026-11-24 두 항목이 실행 전 규칙을 담은 `ef08b56`·`1d70fe6`·`00c7b2c`·`6e6fe96`을, CHANGELOG 0.13.4가 릴리스 점검을 돌린 `794ed0d`를 인용).
+- 기록이 인용하는 커밋이 squash 머지로 main에 없는 작업 브랜치는 지우지 않는다: `docs/dia-regula-audit`(0.12.4, `IMPLEMENTATION_NOTES.md` 2026-11-10이 `0cbbf69`·`e4f05dd`·`3221f7d`를 인용), `short-descriptions`(0.13.0, CHANGELOG 0.13.0과 `IMPLEMENTATION_NOTES.md`가 `63e0360`·`02484af`·`c515a4d`를 인용), `cleanup/stale-docs-2026-11-24`(0.13.3, `IMPLEMENTATION_NOTES.md` 2026-11-24가 `2b92dd5`와 실행 전 규칙을 담은 `d65123b`를, CHANGELOG 0.13.3이 Sol을 돌린 `31249e4`를 인용), `open-rows-2026-11-28`(0.17.0, `IMPLEMENTATION_NOTES.md` 2026-11-28이 `bc2762f`·`27f5f66`을 인용), `owner-decisions-2026-11-26`(0.14.0, `IMPLEMENTATION_NOTES.md` 2026-11-26이 그 브랜치 커밋을 인용), `audit-fixes-2026-11-22`(0.13.2, 이 문서의 이전 판이 지우지 않았다고 적음), `owner-decisions-2026-11-24`(0.13.4, `IMPLEMENTATION_NOTES.md` 2026-11-24 두 항목이 실행 전 규칙을 담은 `ef08b56`·`1d70fe6`·`00c7b2c`·`6e6fe96`을, CHANGELOG 0.13.4가 릴리스 점검을 돌린 `794ed0d`를 인용).
 
-0.13.1 이전의 인계 문단, 끝난 일 서술, 릴리스별 지켜볼 칸 목록(`IMPLEMENTATION_NOTES.md` 2026-11-17 항목이 가리키는 목록 포함)은 2026-11-24 정리에서 지웠다. 커밋 `d9daf07`의 `docs/handoff.md`에 있다. 1.0.0 이전 텍스트에 대한 남은 일 행, 지켜볼 칸 목록, Sol 확인 절차는 커밋 `1d81981`의 `docs/handoff.md`에 있다.
+0.13.1 이전의 인계 문단, 끝난 일 서술, 릴리스별 지켜볼 칸 목록(`IMPLEMENTATION_NOTES.md` 2026-11-17 항목이 가리키는 목록 포함)은 2026-11-24 정리에서 지웠다. 커밋 `d9daf07`의 `docs/handoff.md`에 있다. 1.0.0 이전 텍스트에 대한 남은 일 행, 지켜볼 칸 목록, Sol 확인 절차는 커밋 `1d81981`의 `docs/handoff.md`에 있다. 0.13.2부터 0.17.0까지의 릴리스별 인계 문단과 '0.13.2 릴리스에서' 절은 1.0.0에서 바뀐 텍스트의 기록이어서 2026-12-02 정리에서 지웠다. 커밋 `e2d6f1d`의 `docs/handoff.md`와 각 버전의 `CHANGELOG.md`에 있다.
