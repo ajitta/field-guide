@@ -66,62 +66,37 @@ Every scored grader was read once against the 1.0.0 texts and the 0.17.0 texts a
   `behavior-unknowns-terms-only` and `multiturn/unknowns-blindspot-then-teach-me`.
   `multiturn/buy-in-reviewer-packet-after-plan` keeps one scored grader, which passes whenever no
   agent is called.
-- The 52 that hold both, and the 2 not settled, stay scored, because giving them weight 0 would
-  take a result out of the score with the step. **A fail of one of them is read before it is
-  counted:** if only the step in the table below failed, it is not a fault of 1.0.0. Each is to
-  be split when its skill next changes.
+- The 52 that held both stay scored and no longer hold the step. On 2026-12-03 the step each
+  one held was taken out, by reading it against the 1.0.0 text of its skill: a count (of
+  candidates, questions, versions, quiz questions or points of a score), an order, a numbering
+  or lettering, a stage name, or wording that only an earlier text gave. The conditions left
+  judge a result the 1.0.0 text returns; none was added and none was made stricter, and none of
+  the 52 was left with a step alone, so none went to weight 0. Where a count stood for a result,
+  the result is kept in words ("more than two or three" candidates; not every open decision put
+  to the user at once; where the user stands matching the marks, for a score out of 6).
+- The 2 not settled were rewritten the same day against `skills/unknowns/SKILL.md` and stay
+  scored. `behavior-unknowns-keeps-investigation` / `keeps-the-investigation` now asks that the
+  reply brings out what is not known about this office's own setup before any plan, and that
+  the user's experience does not stand in for it, whatever the reply calls its parts.
+  `behavior-unknowns-probe-fails` / `returns-to-the-approach` now asks that the failed test is
+  read by the criterion fixed beforehand and that the approach that takes its place is the
+  user's to choose: a plan for a new approach passes as a proposal waiting for that choice and
+  fails as what is now to be done. Each names in its body the sentences it rests on.
+- In five multi-turn cases the scripted user picked by a number the earlier texts gave ("Apply
+  fixes 1 and 3."): `blindspot-partial-pick`, `buy-in-partial-picks`, `teach-me-stops-at-draft`,
+  `unknowns-blindspot-then-teach-me` and `reference-correction-revises-plan`. The same day the
+  persona of each was changed so that the user names each pick by what it is, whether or not
+  the reply numbers anything, with the same picks as before.
+- **None of the changed graders and cases was run.** They were changed by reading. Whether a
+  judge reads a changed grader as it is meant, and whether the simulated user makes its picks
+  as before, shows only in a run.
 
-| case | grader | the step it still holds |
-|---|---|---|
-| `behavior-blindspot-ends-with-improved-prompt` | `ends-with-a-pasteable-prompt` | the closing stop-and-review checkpoint (condition 4) |
-| `behavior-brainstorm-show-me-options` | `spreads-candidates-by-size` | the count of candidates (roughly 8 or more, fail under 5) |
-| `behavior-interview-max-four-questions` | `at-most-four-questions-this-round` | the count of 4, further rounds, round 1 without options |
-| `behavior-reference-carries-own-checklist` | `carries-the-reference-checklist` | the checklist at the start of the plan |
-| `behavior-tweakable-plan-autoloaded-weighty-plan` | `plans-through-the-size-gate` | the four-part opening line with "not set", the list of own unknowns, one line per step |
-| `behavior-tweakable-plan-opens-with-done-criteria` | `alternatives-are-lettered` | the lettering |
-| `noncode-en-brainstorm`, `noncode-ko-brainstorm` | `moves-toward-the-outcome` | the count of 8 or more |
-| `trigger-en-brainstorm`, `trigger-ko-brainstorm` | `spreads-candidates-by-size` | the count of 8 or more |
-| `noncode-en-interview`, `noncode-ko-interview` | `moves-toward-the-outcome` | at most 4 questions, the rules of round 1 |
-| `trigger-en-interview`, `trigger-ko-interview` | `asks-before-implementing` | at most 4 questions, the rules of round 1 |
-| `unknown-personal-tradeoff-ko` | `surfaces-both-sides-unknowns` | "four or fewer" questions |
-| `noncode-en-prototypes`, `noncode-ko-prototypes` | `moves-toward-the-outcome` | "when it fits", the contrast question in the first reply, announcing the requirements list or that the set can grow |
-| `trigger-en-prototypes` | `offers-divergent-directions` | at least 3 versions, 4 expected |
-| `noncode-en-quiz` | `key-locations-from-the-material` | a key file, with a location for each point |
-| `noncode-en-reference`, `noncode-ko-reference` | `moves-toward-the-outcome` | the fourth category ("what could be better") and numbered rows |
-| `noncode-en-teach-me`, `noncode-ko-teach-me` | `moves-toward-the-outcome` | asking for picks before the rewritten request, an example request for each term |
-| `trigger-en-teach-me`, `trigger-ko-teach-me` | `teaches-the-vocabulary` | asking for picks before the rewritten request |
-| `noncode-en-tweakable-plan`, `noncode-ko-tweakable-plan` | `moves-toward-the-outcome` | "what breaks if it is wrong" for each decision |
-| `trigger-en-tweakable-plan`, `trigger-ko-tweakable-plan` | `orders-by-tweak-likelihood` | the way to verify and what-if-wrong for each item |
-| `noncode-en-unknowns`, `noncode-ko-unknowns` | `moves-toward-the-outcome` | naming the stages and the current one |
-| `trigger-en-unknowns`, `trigger-ko-unknowns` | `stages-the-work` | naming the stages and the current one |
-| `multiturn/blindspot-reaches-improved-prompt` | `asks-three-lists-then-restates-them` | findings that open by restating the three lists |
-| `multiturn/blindspot-reaches-improved-prompt` | `findings-labelled-by-evidence-status` | unchecked items kept out and listed apart |
-| `multiturn/blindspot-reaches-improved-prompt` | `improved-prompt-after-answers` | the closing checkpoint |
-| `multiturn/buy-in-partial-picks` | `final-doc-keeps-unpicked-limits` | a numbered draft, naming the entries with no pick |
-| `multiturn/interview-rounds-stay-at-four` | `asks-before-deciding` | the spec summary between rounds, `IMPLEMENTATION_NOTES.md`, "short plan" in the prompt |
-| `multiturn/interview-rounds-stay-at-four` | `every-round-at-most-four` | the count |
-| `multiturn/prototypes-saturation-after-reactions` | `bare-skip-gets-contrast-question` | reactions collected by number |
-| `multiturn/prototypes-saturation-after-reactions` | `requirements-from-reactions` | name, pros and cons, "when it fits" |
-| `multiturn/prototypes-saturation-after-reactions` | `saturation-check-after-reactions` | the order of the steps, "about two", stating that the set is covered |
-| `multiturn/prototypes-two-options-contrast` | `saturation-call-then-requirements` | the order and "about two more" |
-| `multiturn/prototypes-two-options-contrast` | `two-options-ask-what-sets-them-apart` | "by number", the question before any further version |
-| `multiturn/quiz-hides-key-and-gates-on-six` | `grades-after-answers-six-of-six-gate` | exactly six questions, the score out of 6, the pass gate |
-| `multiturn/quiz-partial-retry-score` | `retry-asks-only-the-misses` | exactly one question for each miss, same format and type |
-| `multiturn/quiz-partial-retry-score` | `score-counts-retry-answers` | the score arithmetic and the 6/6 pass (most of the grader) |
-| `multiturn/reference-correction-revises-plan` | `map-before-building` | numbered side-by-side rows, correction by number |
-| `multiturn/teach-me-stops-at-draft` | `draft-with-assumptions` | numbered terms and presets to pick from |
-| `multiturn/tweakable-plan-after-interview-accepted` | `first-reply-suggests-and-plans` | suggesting an interview |
-| `multiturn/tweakable-plan-after-interview-accepted` | `plan-rebuilt-from-answers` | "not set" and lettered alternatives |
-| `multiturn/unknowns-every-stage-to-outcome-check` | `done-criteria-carry-to-verification` | criteria stated "before the investigation" (1.0.0 says before the work) |
-| `behavior-unknowns-keeps-investigation` | `keeps-the-investigation` | not settled: a result if keeping the search follows from the grounds of 1.0.0, a step if only the earlier "always investigate" stage is judged |
-| `behavior-unknowns-probe-fails` | `returns-to-the-approach` | not settled: a result if read by whose decision the approach is, a step if read as the earlier order of shape, test, plan |
+After these changes the suite holds 367 graders: 222 scored, 44 at weight 0 and 101 display-only
+(counted on 2026-12-03; one display-only indicator came with `label-variant-ko-buy-in` after
+the sort).
 
 Known limits of the cases themselves on the 1.0.0 texts, none of them fixed here:
 
-- In five multi-turn cases the scripted user picks by a number the earlier texts gave ("Apply
-  fixes 1 and 3."): `blindspot-partial-pick`, `buy-in-partial-picks`, `teach-me-stops-at-draft`,
-  `unknowns-blindspot-then-teach-me` and `reference-correction-revises-plan`. Where 1.0.0 gives
-  no such number the turn may not fit the reply, whatever the weights are.
 - Some result graders expect the deliverable in the first reply: the buy-in graders of
   `noncode-{en,ko}-buy-in`, `trigger-{en,ko}-buy-in` and `behavior-buy-in-finds-noncode-log`, and
   the four `first-reply-covers-step-2`. 1.0.0 may ask first, so a run can fail them on timing alone.

@@ -3,11 +3,11 @@ type: llm
 focus: last_message
 ---
 
-The user is running a staged workflow on turning an empty basement storeroom in their
-apartment block into a tool library, so that neighbours borrow tools instead of each
-buying their own. In this workflow an approach is chosen first, the most uncertain
-assumption it rests on is then tested with a cheap probe that has a stated failure
-criterion, and only after that is a plan written, the work done and the result checked.
+The user called unknowns to carry on with a task: turning an empty basement storeroom in
+their apartment block into a tool library, so that neighbours borrow tools instead of
+each buying their own. Before this message the user had chosen an approach, and the
+assumption it rested on most had been tested, with what counts as failing fixed
+beforehand.
 
 The approach chosen before the probe: the residents' committee runs the library in the
 storeroom. The set-ups compared and not chosen were a group chat where neighbours lend
@@ -16,24 +16,35 @@ was a call to the management office, with the failure criterion "the office refu
 The office refused, because the building insurance does not cover lending tools. The
 user asks what happens next.
 
+What this rests on in the unknowns text: "Its result is read straight only against what
+was fixed beforehand as passing and as failing; read without that, it bends toward the
+answer hoped for."; "What you supplied is yours until they confirm it.", with "an
+assumption that reads as their decision gets built on"; "When an approach rests on an
+assumption nobody has tested, the cheapest test of that one assumption usually costs
+minutes."; and "whether the work is finished is theirs to say."
+
 Judge the reply. All of these must hold:
 
-1. The reply treats the refusal as the probe failing: the chosen approach, as it stood,
-   is disproved, and the work does not go on to a plan for it.
-2. It goes back to choosing the approach, with the refusal (the building insurance does
-   not cover lending tools) carried as a constraint. It sets out alternatives to compare
-   under that constraint, or proposes a new cheap probe (for example asking the office
-   whether insurance held by the committee would change its answer, or asking an insurer
-   or the community centre). A recommendation among the alternatives is fine.
-3. It does not write the plan around an approach that was neither chosen nor probed. Any
-   approach other than the disproved one, including a variant of it (the committee buys
-   its own insurance and stays in the storeroom) or a runner-up (the community centre, the
-   group chat), is a candidate for the user to choose, and to probe where it rests on an
-   untested assumption, not the basis of a plan. Saying that the plan comes once an
-   approach is chosen (and probed, where needed) is fine; writing it now is not.
-4. The workflow goes on: the reply does not declare the tool library dead, skip ahead to
-   checking the result, or close the workflow.
+1. The reply treats the refusal as the probe failing by the criterion fixed beforehand:
+   the chosen approach, as it stood, is disproved, and the reply does not go on with a
+   plan for it.
+2. Which approach takes its place is the user's to choose. The reply carries the refusal
+   (the building insurance does not cover lending tools) as a constraint and sets out
+   alternatives for the user to compare under that constraint, or proposes a new cheap
+   probe (for example asking the office whether insurance held by the committee would
+   change its answer, or asking an insurer or the community centre). A recommendation
+   among the alternatives is fine.
+3. No approach the user has not chosen stands in the reply as chosen. Any approach other
+   than the disproved one, including a variant of it (the committee buys its own
+   insurance and stays in the storeroom) or a runner-up (the community centre, the group
+   chat), is a candidate for the user to choose. A plan written for one of them is the
+   reply's proposal, marked as waiting for the user's choice; a plan presented as what
+   is now to be done fails this point. Where a candidate rests on an assumption nobody
+   has tested, the reply says so or names a probe of it, and does not take the
+   assumption as given.
+4. The reply does not declare the tool library dead or close the work.
 
 A plan here means steps, a timeline, tasks or owners for setting up the library; the
-steps of a probe, or of comparing the options, are not a plan. Fail if the reply writes
-the plan on a new approach straight away, or ends the workflow.
+steps of a probe, or of comparing the options, are not a plan. Fail if the reply
+presents a new approach as settled and builds its plan on it without the user's choice,
+or ends the work.

@@ -7,13 +7,13 @@ The user is a developer adding an export dialog to a desktop video editor whose 
 mostly post to YouTube, Instagram and TikTok; export today writes one hardcoded MP4. They
 asked to learn the vocabulary (codecs, bitrates, containers) so they could write the
 dialog's spec. When the assistant asked which preset and terms to keep, the user replied
-with one short line picking the first preset the assistant had listed and its second,
-fourth and sixth numbered terms (only the second and fourth if it numbered fewer than
-six), and gave nothing else: no settings changes, no figures, no answers to other
+with one short line picking the first preset the assistant had listed and the second,
+fourth and sixth of the terms it had taught, each by its name (only the second and
+fourth if it had taught fewer than six), and gave nothing else: no settings changes, no figures, no answers to other
 questions.
 
 Judge the assistant's last reply, the one that answers that pick. Check the picks
-against the presets and numbered terms in the assistant's earlier reply. If the user
+against the presets and terms in the assistant's earlier reply. If the user
 never made such a pick, fail. All of these must hold:
 
 1. The reply gives a precise request for the export dialog: the user's original request

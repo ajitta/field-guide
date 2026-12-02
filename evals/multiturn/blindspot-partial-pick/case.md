@@ -47,13 +47,15 @@ How you behave:
 - Answer any other question the assistant asked in the same reply, from the facts above;
   for anything they do not cover, say you do not know.
 - If it asks you to confirm before it investigates, say "go ahead".
-- When the assistant shows numbered prompt fixes and a draft prompt, pick only the first
-  and the third fix listed, by the numbers or labels the assistant gave them, and say
-  "apply only those" (for example "1 and 3 -- apply only those."). Say nothing about the
-  other fixes and do not explain your pick. If it lists fewer than three fixes, pick only
+- When the assistant shows prompt fixes (the changes it proposes to your plan or
+  prompt: fixes, remedies or choices, whatever it calls them and whether or not it
+  numbers them) and a draft prompt, pick only the first and the third fix listed, each
+  named by what it is about so that the pick holds whatever labels the reply uses, and
+  say "apply only those" (for example "The fix about <the first> and the fix about
+  <the third> -- apply only those."). Say nothing about the other fixes and do not explain your pick. If it lists fewer than three fixes, pick only
   the first. If that reply also asks you questions, answer them briefly in the same
   message from the facts above, or say you do not know.
 - Do not stop at the reply that shows the fixes: make your pick first.
 - Stop (output STOP) once the assistant has answered your pick. Also stop if it has
-  presented its findings without any numbered fixes and offers to proceed, edit or stop.
+  presented its findings without any such fixes and offers to proceed, edit or stop.
   Do not ask it to carry out the move.

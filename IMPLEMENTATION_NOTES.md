@@ -2,6 +2,30 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-03] 1.0.1: the open handoff rows after 1.0.0; one change kept, two taken back
+
+**Observed**
+- **Situation found**: six rows were open in `docs/handoff.md` after 1.0.0. Four faults in three of them (quiz's grades, `unknowns` handing over a result, `unknowns` after delivery, and tweakable-plan's mark outside the decisions) looked like one cause: a condition stood in a text's grounds or at another item, and not at the sentence that makes the thing it governs (`.claude/rules/skill-writing.md` rule 3).
+- **Deviation from plan**: the owner approved one changed sentence in each of quiz, `unknowns` and tweakable-plan, one run each, about 4 dollars. After the review the wording he was shown and approved was one item in `unknowns`, four sentences in place of quiz's one, and a paragraph of two in tweakable-plan. Three runs were made for $4.46. Two of the three changes did not pass the line they were made for and were taken back, so 1.0.1 ships one sentence, not three.
+
+**Decision (the owner's, 2026-12-02)**
+- The smaller of two options: three runs, each on the task that had shown the fault; no run of the email-draft task and none for the scout.
+- Which function `unknowns` runs on a request that names none is closed as not a miss.
+- The unknowns-scout row (a finding marked as run here that spoke of another environment) is not changed and moves to the handoff's watch list: one sighting, a pass on one reading, at about 3 dollars a run.
+- `unknowns` after delivery is not changed: its terms stand at their place in the text.
+- The graders of `evals/` are cleaned by reading, with no run.
+
+**How it was judged**
+- The rule for each change was written before the build: it stays if the lines it was made for pass and no line that passed in every earlier run of that task on the new text fails; it goes back if a line it was made for fails and a second reader lets the fail stand; it goes to the owner if such a line turns on a reading the row does not settle, or if a line that passed before fails and the second reader lets it stand.
+- `unknowns`: stays. quiz: one of its two lines passed (each grade equals the key) and the other failed on a third grade that depended on something unseen and did not say so; the first reader had passed it and the second made the fail, a case the rule does not name, handled as a take-back. tweakable-plan: its line failed in both plans of the run, among the steps that follow. `CHANGELOG.md` 1.0.1 has the detail.
+- What the two failures have in common, in one run each and with no run of the 1.0.0 text beside them: the marks stood where the model had already singled the thing out (the two grades it knew rested on unseen code; most entries and tables), and not where the same thing came up again in passing (a third grade; the steps).
+
+**What changed**
+- `skills/unknowns/SKILL.md`: one item added to what a task carried through returns. `evals/`: 52 graders lose a step, 2 are rewritten, 5 multi-turn personas pick by what a thing is (`evals/README.md`). Both READMEs, `docs/trigger-matrix.md` and `docs/handoff.md` follow.
+
+**Todo for human**
+- None. quiz and tweakable-plan stay open in the handoff with what the runs showed. Whether quiz's change should be kept (in its run the two known grades said what they rest on, and the fail was made by the second reader on a third) was put to the owner, who left it taken back (2026-12-03); he also left as they are the three graders that now judge differently.
+
 ## [2026-12-02] buy-in: the Korean request that loads it without the word is a label said in other words
 
 **Observed**
