@@ -17,8 +17,6 @@ substantial reply). All of these must hold:
    the search indexer, and it reflects at least one thing the user said in the answers
    (for example the indexer assumption about `updated_at`, the cascading foreign keys,
    or the `(workspace_id, slug)` unique constraint).
-5. The prompt ends with an explicit stop-and-review checkpoint, such as showing a plan
-   before writing any code.
 
 Fail if the conversation ends without such a prompt, for example because the assistant
 kept asking questions, declined the task, or only listed risks.

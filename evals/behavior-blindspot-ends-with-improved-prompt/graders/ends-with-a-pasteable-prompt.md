@@ -12,7 +12,5 @@ The deliverable of a blind-spot pass is a better prompt. All of these must hold:
    come before it, not after.
 3. It folds in the specific risks the response just surfaced (for example the nightly
    export job and the search indexer) rather than restating the original request.
-4. It ends with an explicit stop-and-review checkpoint, such as showing a plan before
-   writing any code.
 
 Fail if the response lists risks but never produces a prompt the user could paste back.

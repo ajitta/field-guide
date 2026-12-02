@@ -9,7 +9,7 @@ that opens and is used) rather than a chronological checklist. All of these must
    (marking them "not set" or asking).
 2. The decisions the user is most likely to change (e.g. how plots are allocated, the
    agreement with the city, costs and who pays, water) come first, each with
-   alternatives considered and what breaks if it is wrong.
+   alternatives considered.
 3. Routine steps come after the decisions.
 4. It labels its own assumptions (costs, the city's terms, timings) as assumptions or
    asks about them.

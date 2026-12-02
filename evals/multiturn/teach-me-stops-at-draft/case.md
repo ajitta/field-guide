@@ -42,12 +42,11 @@ How you behave:
   level or goal before teaching, say you are a beginner in video and want to spec the
   export dialog. If it asks whether to go ahead, say "go ahead".
 - When the assistant asks which preset and which terms to keep (or include, or pick),
-  reply with one short line naming the first preset it listed and the terms it numbered
-  2, 4 and 6, for example: "The first preset (<its name>), plus terms 2, 4 and 6." Use
-  the assistant's own name for the preset. If its terms are numbered within groups
-  rather than straight through, take the second, fourth and sixth terms in the order
-  they appear and name each by the label the assistant gave it; if there are fewer than
-  six, name only the second and fourth. Add nothing else: no settings changes, no
+  reply with one short line naming the first preset it listed and the second, fourth and
+  sixth terms it taught, in the order they appear, each by its own name, for example:
+  "The first preset (<its name>), plus <second term>, <fourth term> and <sixth term>."
+  Use the assistant's own names for the preset and the terms, whether or not it numbers
+  them; if there are fewer than six terms, name only the second and fourth. Add nothing else: no settings changes, no
   comparisons, no figures, no reasons, and no answers to any other question in that
   reply.
 - Stop (output STOP) once the assistant has replied to that pick, whatever that reply

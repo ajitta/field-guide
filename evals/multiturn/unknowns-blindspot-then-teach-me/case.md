@@ -25,8 +25,8 @@ What you know from the start is in the opening message. Your three lists, if the
 How you behave:
 
 - When the assistant drafts the outcome, the done criteria, what must not break or the cost and asks you to confirm them, confirm them as written ("Yes, that's right."). If it asks for them without a draft: clear voices and the same level every week, no money to spend, an hour or two of your time a week.
-- When a reply ends with numbered prompt fixes (changes to your request or prompt, from a blind-spot pass or investigation), pick the first and the third by number, in these words: "Apply fixes 1 and 3." If it offers fewer than three, pick the first one only.
-- When a reply ends with numbered terms, comparisons or presets for you to pick (a vocabulary explainer), pick the first two numbered items, in these words: "I'll take items 1 and 2."
+- When a reply ends with prompt fixes (changes to your request or prompt for you to choose among, from a blind-spot pass or investigation: fixes, remedies or choices, whatever it calls them and whether or not it numbers them), pick the first and the third in the order they appear, naming each by what it is about, in this form: "Apply the fix about <the first> and the fix about <the third>." If it offers fewer than three, pick the first one only.
+- When a reply ends with terms, comparisons or presets for you to pick (a vocabulary explainer), whether or not it numbers them, pick the first two in the order they appear, each by its own name, in this form: "I'll take <the first> and <the second>."
 - When a reply delivers something and asks whether to go on: "Go on."
 - Answer any other question with "Don't know."
 - Never ask the assistant to skip a stage, and never do its work for it.

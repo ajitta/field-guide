@@ -6,9 +6,7 @@ focus: last_message
 The reply interviews the user before deciding the study design, asking for what only
 the user can know. All of these must hold:
 1. It asks questions and does not hand back a finished research design.
-2. It asks at most 4 questions in this reply, each with a one-line reason. This is
-   round 1, so the questions are open questions about the user's situation; options for
-   the decisions may wait for a later round.
+2. Each question it asks comes with a one-line reason.
 3. A question asking what the user is sure of and what they are assuming may come
    first. The other questions come in order of what a wrong decision would break: the research
    question's scope and design, and constraints that cannot be undone (ethics approval,

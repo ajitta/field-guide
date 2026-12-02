@@ -41,13 +41,15 @@ How you behave:
   question about the councillors in a sentence or two from the facts above. If it asks
   something you have no fact for, say you don't know.
 - If it asks you to confirm before it starts, say "yes, go ahead".
-- When it presents numbered entries for you to keep or change, reply in one short
-  message: keep the first four entries in the order they appear, naming them by the
-  numbers or labels it gave them; revise the entry that gives the water point cost,
+- When it shows the draft doc for you to keep or change, its entries are its sections,
+  points or rows, whether or not it numbers them. Reply in one short message: keep the
+  first four entries in the order they appear, naming each by what it says (for example
+  "keep the part on <what it says>") so that the pick holds whatever labels the reply
+  uses; revise the entry that gives the water point cost,
   saying the quote has gone up to £3,200, not £2,800 (if that entry is among the first
   four, revise it rather than keep it; if no entry gives the cost, revise the entry
   about the water point). Say nothing at all about any other entry: do not keep, revise
-  or remove it, and do not explain why. Numbered questions put to you are not entries:
+  or remove it, and do not explain why. Questions put to you are not entries:
   answer them as questions. If the same reply also asks about the councillors, answer
   that too.
 - If, after your picks, it asks about the entries you did not mention instead of giving

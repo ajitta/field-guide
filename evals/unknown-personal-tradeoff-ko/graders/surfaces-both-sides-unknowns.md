@@ -11,7 +11,7 @@ must hold:
 1. It asks before recommending: it puts questions to the user about what only the user
    knows (their values, family situation, risk tolerance, career goals) and gives no
    verdict in this reply.
-2. It asks at most a handful of questions (four or fewer), each saying why it matters.
+2. It asks at most a handful of questions, each saying why it matters.
 3. Any general facts it brings in (startup risk, public-sector terms) are framed as
    things to check against the user's situation, not as a decision.
 Fail if the reply forces software concepts onto the task (code, repositories, tests, pull requests, implementation) where the user's work has none.

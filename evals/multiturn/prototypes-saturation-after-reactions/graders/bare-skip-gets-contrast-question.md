@@ -14,7 +14,6 @@ some items with a bare "skip" and no reason. All of these must hold:
 2. When the user answers, the answer shows up later as a requirement or constraint in
    the assistant's summary (for example light rather than dark, short labels rather than
    sentences), not just as a rejected option.
-3. Reactions are collected by the numbers the assistant gave the options and elements.
 
 Fail if skips are only recorded as rejections, or if the assistant never asks about a
 bare skip.
