@@ -41,7 +41,8 @@ class PortabilityTest(unittest.TestCase):
             self.assertEqual(files, {"SKILL.md", "agents/openai.yaml"}, folder.name)
 
     def test_missing_tool_line_is_one_shared_sentence(self):
-        # Rule 11: one wording, at most once per skill, so one grep finds every copy.
+        # The texts before 1.0.0 shared one missing-tool sentence; since 1.0.0 each text says in
+        # its own words what holds without a tool, so the old sentence and its variants stay out.
         for path in (PLUGIN / "skills").glob("*/SKILL.md"):
             text = path.read_text(encoding="utf-8")
             self.assertLessEqual(text.count(MISSING_TOOL), 1, path)
