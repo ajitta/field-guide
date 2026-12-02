@@ -5,6 +5,7 @@
 ### Checked (developer-only)
 
 - After the 1.0.0 tag: both release assets' sha256 equal the committed zips (`know-your-unknowns.zip` `b3f0e16e…`, `know-your-unknowns-openai.zip` `a16ca82b…`); the release body is the tag message; an install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gave 1.0.0 with 11 skill folders (the ten functions and `unknowns`, no `unknowns-loop`) and 2 agents, each installed folder equal file for file to `plugins/unknowns/`. No model was run on an installed copy. The catalog's description of the plugin was still 0.17.0's; `ajitta/claude-plugins` pull request 7 sets it to this repository's marketplace entry.
+- The owner's report after the release (2026-12-02; no screen evidence recorded): 1.0.0 installs in Claude Code, on claude.ai and in the Claude desktop app, and the claude.ai account holds only 1.0.0. The handoff's open row on install paths is closed.
 
 ## 1.0.0 — 2026-12-02
 
