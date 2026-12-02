@@ -2,6 +2,18 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-02] buy-in: the Korean request that loads it without the word is a label said in other words
+
+**Observed**
+- **Situation found**: `결재받을 수 있게 설득 문서 만들어줘` loaded buy-in with no "unknowns" in the message in 3 runs of 3, on both wordings of the 1.0.0 descriptions. The 1.0.0 entry below left it for the owner to say whether this is the label "buy-in doc" said in other words (allowed since 2026-11-26) or an everyday phrase that must not load a function.
+- **Deviation from plan**: none; this closes a question the 1.0.0 entry left open.
+
+**Decision (the owner's, 2026-12-02)**
+- Allowed, as a label said in other words. What was weighed: forbidding it would mean changing buy-in's description, whose one change so far did not move this case, with dropping the label as the lever left; allowing it leaves one request that starts a function without the word.
+
+**What changed**
+- No skill text. The eval case `neg-everyday-ko-buy-in` is renamed `label-variant-ko-buy-in`, with a display-only routing grader and an outcome grader in place of the must-not-load grader; it was not run in its new form. Both READMEs, `docs/trigger-matrix.md` and `docs/handoff.md` (row closed, a rule line added) follow.
+
 ## [2026-12-02] 1.0.0: the skills rewritten as functions, and how the rewrite was judged
 
 **Observed**
