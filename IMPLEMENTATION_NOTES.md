@@ -24,7 +24,7 @@
 - `skills/unknowns/SKILL.md`: one item added to what a task carried through returns. `evals/`: 52 graders lose a step, 2 are rewritten, 5 multi-turn personas pick by what a thing is (`evals/README.md`). Both READMEs, `docs/trigger-matrix.md` and `docs/handoff.md` follow.
 
 **Todo for human**
-- quiz and tweakable-plan stay open in the handoff with what the runs showed. Whether quiz's change should be kept (in its run the two known grades said what they rest on, and the fail was made by the second reader on a third) is the owner's to say.
+- None. quiz and tweakable-plan stay open in the handoff with what the runs showed. Whether quiz's change should be kept (in its run the two known grades said what they rest on, and the fail was made by the second reader on a third) was put to the owner, who left it taken back (2026-12-03); he also left as they are the three graders that now judge differently.
 
 ## [2026-12-02] buy-in: the Korean request that loads it without the word is a label said in other words
 
