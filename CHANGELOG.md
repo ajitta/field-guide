@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The Korean request `결재받을 수 있게 설득 문서 만들어줘` loading buy-in with no "unknowns" in the message, listed under **Still missing** in 1.0.0, is allowed as the buy-in label said in other words (owner decision 2026-12-02). No skill text changes. Both READMEs and `docs/trigger-matrix.md` say so, and the handoff's open row is closed. The eval case `neg-everyday-ko-buy-in` becomes `label-variant-ko-buy-in`: its must-not-load grader is replaced by a display-only routing grader and an outcome grader. The case was not run in its new form.
+
 ### Checked (developer-only)
 
 - After the 1.0.0 tag: both release assets' sha256 equal the committed zips (`know-your-unknowns.zip` `b3f0e16e…`, `know-your-unknowns-openai.zip` `a16ca82b…`); the release body is the tag message; an install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gave 1.0.0 with 11 skill folders (the ten functions and `unknowns`, no `unknowns-loop`) and 2 agents, each installed folder equal file for file to `plugins/unknowns/`. No model was run on an installed copy. The catalog's description of the plugin was still 0.17.0's; `ajitta/claude-plugins` pull request 7 sets it to this repository's marketplace entry.
