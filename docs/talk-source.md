@@ -181,12 +181,12 @@ The shared format of the original examples is **single-file interactive HTML
 with a reaction-assembly UI** (steal/skip chips, resonate checkboxes,
 copyable prompt fixes, selections auto-assembled into a reply template). The plugin
 keeps the reaction assembly and not the HTML: since 0.10.0 its deliverables are
-Markdown in the conversation, with numbered items the user picks or corrects by number
-and an assembled reply to copy (a prompt, a requirements list, a decision summary).
-Runnable prototypes for the task may still be written to files. The `deviation-log`
-skill, as in the original, keeps a Markdown file log (`IMPLEMENTATION_NOTES.md` for
-code work, otherwise the file the user names or `DEVIATIONS.md` beside the
-deliverable). Rationale kept from the parent post: export reactions back in a form the
+Markdown in the conversation, and a function returns something the user reacts to and
+carries on (a prompt, a requirements list, a decision summary, a plan). Up to 0.17.0
+the items were numbered for the user to pick or correct by number; 1.0.0 fixes no
+numbering. Runnable prototypes for the task may still be written to files. The
+`deviation-log` skill, as in the original, keeps its record in a file the user can open
+later; which file is left to the work (see the extensions below). Rationale kept from the parent post: export reactions back in a form the
 agent can read, keeping the loop short.
 
 ## Techniques verified directly from the talk (with timestamps)

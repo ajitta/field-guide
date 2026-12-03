@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed (developer-only)
+
+- Documents that speak as current brought in line with the 1.0.1 texts; no shipped file changes. Both READMEs record the owner's install check of 1.0.0, the automated installs through 1.0.1, the item 1.0.1 added to a task carried through, and that the graders were read against the 1.0.0 texts. `docs/index.html` describes `reference` and `tweakable-plan` as their texts do. `docs/talk-source.md` and `docs/skill-authoring-guide.md` drop present-tense statements of earlier texts (numbered picks, fixed log file names, the read-back paragraph, scored counts, a qualified agent name). Three pointers to handoff rows that no longer exist (`docs/README.md`, the freeze notes of `docs/open-questions.md` and `docs/features/agent-collision/README.md`) now say where those rows went. `evals/README.md` states what `--verify` checks and what the interview grader now judges; a test docstring names the current README labels.
+
 ### Checked (developer-only)
 
 - After the 1.0.1 tag (2026-12-03): both release assets' sha256 equal the committed zips (`know-your-unknowns.zip` `ee2d88a4…`, `know-your-unknowns-openai.zip` `ce1cd5c3…`); the release body is the tag message; an install into an empty Claude Code config from this repository's marketplace and from `ajitta/claude-plugins` gave 1.0.1 with 11 skill folders and 2 agents, each installed folder equal file for file to `plugins/unknowns/` apart from the installer's own `.in_use` file. No model was run on an installed copy. The catalog's description of the plugin equals this repository's marketplace entry, so the catalog was not changed. The owner has not reported an install of 1.0.1 on any surface.

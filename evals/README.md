@@ -155,7 +155,8 @@ python3 evals/run-manual.py --case 'behavior-*' --arm both
 
 `--verify` is the one command here that is free and instant. It checks every case
 against the CLI's own schema (legal frontmatter keys, known grader types, compilable
-patterns, `runs >= 3`, at least one scored grader per case, the `min:0 max:0 arm:both`
+patterns, `runs >= 3`, at least one grader per case that is not display-only (a
+grader at weight 0 counts, so a case with no scored grader passes), the `min:0 max:0 arm:both`
 form on every must-NOT-fire guard) **and**, for every `trigger-*` case, that the phrase
 its own `description` declares (the `: '<phrase>'` at the end of that line) is still in
 the prompt. For a `trigger-en-*` case the phrase must also still be quoted in that
@@ -423,8 +424,8 @@ routing.
    and writes its rubric to `summary.md` in the results directory, for a judge run
    outside this script or a human. `run-multiturn.py --judge` (or `--judge-dir`) judges
    the multi-turn rubrics with a separate `claude -p`.
-2. **Interactive question-tool calls are not directly checkable headlessly.** The portable interview still caps a round at four questions, splitting tool calls when needed or using numbered chat replies. With no user to answer during a headless run, `behavior-interview-max-four-questions` grades the observable equivalent: how many questions the round puts to the user, counted as the interview skill counts them. The
-   `no-fifth-numbered-question` regex only catches numbered or bulleted lists; the
+2. **Interactive question-tool calls are not directly checkable headlessly.** The interview text leaves how many questions to put to the user, and how, to the model's judgment. With no user to answer during a headless run, `behavior-interview-max-four-questions` grades what the round puts to the user: since 2026-12-03 its scored `llm` grader asks that not every open decision is put at once. The
+   `no-fifth-numbered-question` regex (weight 0) only catches numbered or bulleted lists; the
    `llm` grader is the real check.
 3. **Negative cases prove absence weakly.** A skill not firing on three runs is
    evidence, not proof. Trigger selection is a contextual judgement, and the without-arm
