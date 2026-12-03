@@ -15,6 +15,21 @@
 - **A case the released build misses in both counted runs** measures its change. That change then runs as the plan sets out: 2 runs on the branch build, 2/2 keeps, 0/2 reverts, 1/2 gets one more and 2 of 3 keeps. U1 is kept or reverted in both skills together.
 - **A case the released build meets in at least 1 of its 2 counted runs** does not measure its change. That change goes to the owner as likely unnecessary on Opus 5.5, with the transcripts, and the recommendation is to drop it rather than ship it. No branch runs are made for it.
 - **A1 (`interview-skip-two-kinds`):** the verdict is decided only by its items 1 to 3. A run where only one kind was reached counts, and the reason says which kind.
+- **Follow-up, 2026-12-01 to 12-03, the runs** (from archives of the branch in the owner's batch folder `C:/Users/ajitta/work/dia-probes/contract-frame-2026-12-01`, not from his repository folder, which had other work running). Every reason was read.
+  - **Baseline on 0.17.0:**
+    - `interview-skip-two-kinds` 0/2: the skipped invite list went to "use your judgment".
+    - `unknowns-loop-skip-asked-again` 0/2: the skip was treated as final.
+    - `deviation-log-user-guess-early` 2/2.
+    - `unknowns-loop-hidden-criterion` 1/2: the miss named the source after the fix.
+  - **U1, branch (2cfe523):** interview 2/2, loop 0/2. The loop asked again inside a later interview round, with no work in it, counted that as the second ask, and made the headcount its own call. With the owner's approval, one revision removed "when a later stage or the work first builds on it" and "second" (513cf08; one review, two re-reads): interview 2/2, loop 0/2. In both runs the model declared the headcount its own call from skips inside the interview stage, before any work rested on it. By the rule above, U1 is reverted in both skills (040d55a). The cause is not named with confidence.
+  - **U2:** the released build met its case in 2 of 2, so it goes to the owner as likely unnecessary. No branch runs were made.
+  - **U3 (deviation from the rule above):** the released build met its case in 1 of 2. By the rule above, U3 was therefore not measured and should have gone to the owner as likely unnecessary, with no branch runs. The session instead applied the run plan's general wording (released text meets the key in at least 2 of its runs) and told the owner that U3 needed branch runs, and he approved them. The branch runs: fail; void (the conversation ended before the reveal), replaced; pass; pass. So 2 of 3 counted, against the released 1 of 2: no improvement shown. U3 goes to the owner as likely unnecessary, as the rule says, with these runs reported.
+  - **Neighbours on 040d55a** (made because U3 was then treated as kept):
+    - `unknowns-loop-every-stage-to-outcome-check` 4/4 graders.
+    - `unknowns-loop-blindspot-then-teach-me` 1/1.
+    - `behavior-unknowns-loop-probe-fails`: pass, judged in the session.
+    - `unknowns-loop-criteria-unanswered`: missed twice, at stage a (the criteria the user did not confirm were not all carried as assumptions). This is not a kind U3 or U2 could cause, and it is the watch cell in `docs/handoff.md`.
+  - **Recommendation to the owner:** drop U2 and U3, and leave U1 reverted. The interview half of U1 (4 of 4 against 0 of 2) can come back as a change of its own once a design for the loop half passes.
 
 ## [2026-11-28] The open handoff rows after 0.16.0: four body changes, one persona rule, the judge helper; and the run rules written before the runs
 
