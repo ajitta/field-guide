@@ -77,7 +77,7 @@ Status values: **covered** (an existing rule or check already does it), **adopt*
 | References one level deep from `SKILL.md` | covered by design | No skill has reference files. If one is ever added, link it from `SKILL.md` only. |
 | Table of contents in reference files over 100 lines | n/a | Applies when a reference file exists; this guide follows it. |
 | Forward slashes in paths | covered | No backslash paths in skills or agents. |
-| Fully qualified tool names (`Server:tool`) | covered | The scout is named `unknowns:unknowns-scout`. |
+| Fully qualified tool names (`Server:tool`) | covered | The texts name the agents `unknowns-scout` and `independent-reviewer`; Claude Code lists them as `unknowns:unknowns-scout` and `unknowns:independent-reviewer`. |
 | Utility scripts, "solve, don't defer", package dependencies | n/a | The plugin ships no executable code. Each text says in its own sentence what holds where an agent cannot be started or a file cannot be written (`skill-writing.md` rule 3). |
 
 ### Reference-file audit (2026-11-03)
@@ -102,7 +102,7 @@ Verdict: move none. The largest move saves about 200 tokens per run, and each mo
 - **The conditional branch is where a link gets skipped.** The page itself lists "missed connections" (the model not following a reference) as a failure to watch. A skipped link fails silently in exactly the branch the content was for, and that failure is likelier at medium effort.
 - **Compaction keeps `SKILL.md`, not what was read later.** Claude Code re-attaches an invoked skill's `SKILL.md` (first 5,000 tokens) after compaction; a reference file read through a tool is summarized like any other tool result. deviation-log's Wrap-up runs at the end of a long session, after compaction is most likely.
 - **Some runs have no file tool.** The host delivers `SKILL.md` itself, but a reference file needs a tool to read it, and every skill must complete without one (the missing-tool line, rules 3 and 11).
-- **The read-back paragraph (118 words, in every skill) stays.** It decides on entry whether the method runs at all, so it is needed on every run, and it is a shared block (rule 11). Owner ruling 2026-11-13, after a run that gave a self-evident request ("sort the import lines") to a skill invoked by name (interview, brainstorm and blindspot, 2 runs each, on the shipped bodies and with the paragraph removed from ten bodies): without the paragraph the skill ran its method in 6 of 6 runs; the shipped text did the request directly in 4 of 6, below the 5 of 6 set before the run. Both misses were blindspot, which ran its method with and without the paragraph. In interview and brainstorm the shipped text did the request directly in 4 of 4, the text without the paragraph in 0 of 4.
+- **The read-back paragraph (118 words, then in every skill) stayed, through 0.17.0.** 1.0.0 took it out of the bodies (owner decision 2026-11-28); the read-back is a line in the README's Scenario A. The 0.13.x ground: it decides on entry whether the method runs at all, so it is needed on every run, and it is a shared block (rule 11). Owner ruling 2026-11-13, after a run that gave a self-evident request ("sort the import lines") to a skill invoked by name (interview, brainstorm and blindspot, 2 runs each, on the shipped bodies and with the paragraph removed from ten bodies): without the paragraph the skill ran its method in 6 of 6 runs; the shipped text did the request directly in 4 of 6, below the 5 of 6 set before the run. Both misses were blindspot, which ran its method with and without the paragraph. In interview and brainstorm the shipped text did the request directly in 4 of 4, the text without the paragraph in 0 of 4.
 
 Revisit when a body passes about 300 lines, or when one conditional part grows past about 500 words.
 
@@ -116,7 +116,7 @@ The page sets freedom per step. Since 1.0.0 the texts give no steps, so freedom 
 | Medium | What is returned: the kinds each thing is marked as (theirs, yours, not decided; read, run, inferred, general knowledge, not checked), what a prompt or a plan has to carry, when a function has returned | Stated as conditions at the sentence that makes the thing (rule 3). |
 | Low | The gate of each description | An exact sentence, pinned by a test (rule 18). |
 
-A count or an order is written only with its ground (rule 2). A count the earlier texts fixed (at most four questions, six quiz questions) is the model's to judge in 1.0.0. The graders that judged only such a count have `weight: 0`; three that judge one together with a result stay scored and are listed in `evals/README.md`.
+A count or an order is written only with its ground (rule 2). A count the earlier texts fixed (at most four questions, six quiz questions) is the model's to judge in 1.0.0. The graders that judged only such a count have `weight: 0`; on 2026-12-03 the count was taken out of the graders that judged one together with a result, which stay scored (`evals/README.md`, "State at 1.0.0").
 
 ### Workflows and feedback loops
 
@@ -149,7 +149,7 @@ A count or an order is written only with its ground (rule 2). A count the earlie
 
 | Practice | Status | Note |
 |---|---|---|
-| At least three evaluations per skill | covered, with a limit | `evals/` has single-turn cases for every skill and multi-turn cases for nine of them, written for the texts before 1.0.0; `evals/README.md` says which graders still judge a result. The tasks and keys the 1.0.0 texts were judged on are outside the repository (`docs/handoff.md`). |
+| At least three evaluations per skill | covered, with a limit | `evals/` has single-turn cases for every skill and multi-turn cases for nine of them, written for the texts before 1.0.0 and sorted against the 1.0.0 texts on 2026-12-02 and revised on 2026-12-03 (not run since); `evals/README.md` says which graders still judge a result. The tasks and keys the 1.0.0 texts were judged on are outside the repository (`docs/handoff.md`). |
 | Baseline without the skill | covered | `--arm` in `evals/run-manual.py`. Distinct from comparing two plugin versions, which the owner does not run. |
 | Claude A writes, Claude B uses, observe and refine | covered | Failures are read from runs of the text itself, by a reader who did not write it (rule 14). |
 | Test with real usage | covered | Owner surface checks recorded in the handoff. |

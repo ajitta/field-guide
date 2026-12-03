@@ -1,7 +1,8 @@
 """Guard against README <-> frontmatter trigger-phrase drift.
 
-Every trigger phrase advertised in a README "Auto-triggers:" (en) or
-"자동 트리거:" (ko) line must be honored somewhere, but the guarantee differs
+Every trigger phrase advertised in a README "Triggers:" (en) or
+"트리거:" (ko) line (the older "Auto-triggers:" / "자동 트리거:" labels
+are still accepted) must be honored somewhere, but the guarantee differs
 by language and this guard enforces the split.
 
 ENGLISH phrases must appear in that skill's `description`: the description is
