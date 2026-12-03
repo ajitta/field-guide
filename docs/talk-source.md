@@ -186,7 +186,7 @@ carries on (a prompt, a requirements list, a decision summary, a plan). Up to 0.
 the items were numbered for the user to pick or correct by number; 1.0.0 fixes no
 numbering. Runnable prototypes for the task may still be written to files. The
 `deviation-log` skill, as in the original, keeps its record in a file the user can open
-later; which file is left to the work (see the extensions below). Rationale kept from the parent post: export reactions back in a form the
+later: a file the user names, a record the work already keeps, or a new one beside the plan (see the extensions below). Rationale kept from the parent post: export reactions back in a form the
 agent can read, keeping the loop short.
 
 ## Techniques verified directly from the talk (with timestamps)

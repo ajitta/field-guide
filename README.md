@@ -531,7 +531,7 @@ Release: bump `plugin-manifest.json`, move the Unreleased entry under the new ve
 
 Text uses UTF-8 and LF. Release archives use ZIP_STORED with fixed timestamps and modes for byte reproducibility. The packager is standard-library-only and supports Python 3.7+; the optional individual-skill helper uses Python 3.9+.
 
-The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Historical routing results in `docs/` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; its graders were read against the 1.0.0 texts on 2026-12-03 and have not been run since; `evals/README.md` says how to read it now.
+The developer tooling test matrix runs on Ubuntu and Windows; strict plugin validation runs on Ubuntu. Historical routing results in `docs/` refer to the versions they name. Structural checks do not measure the skills' behavior, loading, or uploads. The eval suite under `evals/` was written for the texts before 1.0.0 and was not run for 1.0.0; its graders were sorted against the 1.0.0 texts on 2026-12-02 and revised on 2026-12-03, and have not been run since; `evals/README.md` says how to read it now.
 
 ---
 
