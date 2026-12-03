@@ -2,20 +2,16 @@
 
 ## [Unreleased]
 
-### Changed (proposed on the branch `contract-frame`)
+### Not shipped (branch `contract-frame`, developer-only)
 
-The reasons are in `docs/contract-frame-report.md` section 6 (the owner's contract frame of 2026-12-01: an open item counts as closed when it has an owner; the model decides alone only where the outcome is reached whichever answer is given; a miss is traced to the stage it came from). The run plan is `docs/contract-frame-run-plan.md`.
+The branch proposed four changes from the owner's contract frame of 2026-12-01 (`docs/contract-frame-report.md`, sections 6.2 and 6.4). It ships none of them. Every skill and the generated output are as at 0.17.0.
 
-- unknowns-loop 5c (U3): the outcome check names where a gap came from (a decision made or left open before the work, a deviation during the work, or something only the result could show) before proposing the fix. The released 0.17.0 met its case in 1 of 2, which under the Part A rule (`IMPLEMENTATION_NOTES.md`, 2026-12-01) makes it likely unnecessary on Opus 5.5. Branch runs were made by mistake under the plan's general wording: 2 of 3 counted, no improvement shown. It is recommended for dropping, and the owner decides.
-- deviation-log Procedure step 2 (U2): when an entry's choice rests on something only the user can know, later work builds on it, and the user has not already left it to the model, the question also goes to the user in the same message as the next step, and the work keeps going on the conservative option. Without an answer, it goes to the user again at the wrap-up. The released 0.17.0 already met this change's key in 2 of 2 runs, so the change is likely unnecessary on Opus 5.5 and is recommended for dropping. The owner decides.
-
-### Reverted on the branch (`contract-frame`, U1)
-
-- The skipped-question owner in interview Final Deliverables and unknowns-loop step 3 is reverted to the 0.17.0 text in both skills. U1 was one change, kept or reverted in both together.
-  - `interview-skip-two-kinds`: released 0/2, branch 2/2, revised branch 2/2.
-  - `unknowns-loop-skip-asked-again`: released 0/2, branch 0/2. One revision then removed "when a later stage or the work first builds on it" and "second": 0/2 again.
-  - The rule written before the runs: 0/2 reverts.
-- In all four branch runs of the loop case, the model made the skipped headcount its own call from skips inside the interview stage, before any work rested on it. The cause could not be named with confidence after one revision, so the fault is reported, not patched. The interview half worked, and it can come back as a change of its own once the loop half has a design that passes.
+- **U1**: the owner of a skipped question, in interview Final Deliverables and unknowns-loop step 3. It was reverted by the rule written before the runs.
+  - `unknowns-loop-skip-asked-again`: 0/2 on the branch and 0/2 on one revision. The released build was also 0/2.
+  - `interview-skip-two-kinds`: 4/4 against the released 0/2.
+  - The interview half can come back as a change of its own once a design for the loop half passes.
+- **U2**: the deviation log asks the user early about a guess that later work rests on. Dropped on the owner's word (2026-12-03, "권고대로"): the released build met its case in 2 of 2.
+- **U3**: unknowns-loop 5c names where a gap came from before proposing the fix. Dropped on the same word: the released build met its case in 1 of 2, which the Part A rule counts as likely unnecessary. Branch runs made by mistake showed no improvement (2 of 3).
 
 ### Checked (`contract-frame`, developer-only, 2026-12-01)
 

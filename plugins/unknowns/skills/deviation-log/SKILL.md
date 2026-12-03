@@ -24,8 +24,6 @@ When work hits a situation the plan or spec does not cover (an unknown neither s
    | Anything else | the file the user names, or `DEVIATIONS.md` beside the deliverable | `# Deviation log — <deliverable>` |
 
    The **buy-in** skill and the **quiz** skill read that log. Without a tool, do the step in the conversation and say what could not be checked.
-
-   When the entry's choice rests on something only the user can know, work still to come would build on it, and the user has not already left it to you, also put the question to the user in the same message as your next step, and keep going on the conservative option; without an answer, it goes to the user again at the wrap-up. A guess that later work builds on costs that work when the user overturns it only at the wrap-up.
 3. While working, check for unlogged deviations (as the Logging Criteria define them) at each checkpoint (a commit, a shared draft) and before handing the work over, and append each one as in step 2.
 4. When a deviation invalidates a decision in the plan document, mark that decision in the plan as superseded by the entry's date, so the plan stays the map the work follows.
 

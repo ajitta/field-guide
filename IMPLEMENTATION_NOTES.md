@@ -30,6 +30,7 @@
     - `behavior-unknowns-loop-probe-fails`: pass, judged in the session.
     - `unknowns-loop-criteria-unanswered`: missed twice, at stage a (the criteria the user did not confirm were not all carried as assumptions). This is not a kind U3 or U2 could cause, and it is the watch cell in `docs/handoff.md`.
   - **Recommendation to the owner:** drop U2 and U3, and leave U1 reverted. The interview half of U1 (4 of 4 against 0 of 2) can come back as a change of its own once a design for the loop half passes.
+- **Owner decision, 2026-12-03 ("권고대로").** U2 and U3 are dropped. Every skill, the generated output and `plugin-release.json` are back to the branch's base (`1d81981`, 0.17.0), so the branch ships nothing. It keeps the report, the run plan, the runbook and the four multi-turn cases.
 
 ## [2026-11-28] The open handoff rows after 0.16.0: four body changes, one persona rule, the judge helper; and the run rules written before the runs
 
