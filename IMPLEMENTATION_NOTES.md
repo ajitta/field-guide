@@ -2,6 +2,25 @@
 
 > **Conventions of this log (2026-11-24).** Entries are newest first, except the block of 2026-10-10 to 2026-10-14 entries at the end. Entries dated before 2026-10-26 are in Korean, and many of them describe features removed since (hooks, the scorecard, the loop tracker, HTML pages, the skill names `notes`, `loop` and `plan`). Entries headed "Unreleased" (2026-09-30 and 2026-10-01) shipped in 0.8.2, and the `[Unreleased]` figures that the 2026-11-17 entries cite are in `CHANGELOG.md` 0.13.1. **Todo for human** is a field this repository adds to the deviation-log entry format; `.claude/rules/skill-writing.md` rule 12 says when to log one. Entries are records and are not rewritten. Open items are tracked in the one open-items table of `docs/handoff.md`; a **Todo for human** not listed there was resolved or became moot (judged 2026-11-24).
 
+## [2026-12-06] Reference files and scripts looked at again; the wording of the guards corrected
+
+**Observed**
+- **Situation found**: the owner asked whether the skills should gain `scripts/*.py` and `references/` folders, and pointed out that "self-contained: there are no shared reference files" forbids shared files, not reference files. The guards written in 0.11.0 (`bf45ca5`), when the shared reference files were removed, hold every skill folder to `SKILL.md` and `agents/openai.yaml` and keep `/references/` out of the bodies, and their comment and message said so as a principle. `tools/package.py` already validates a skill's own `references/` paths and tells whoever passes 500 lines to decide on a reference file and update the tests.
+- **Deviation from plan**: none.
+
+**Decision (the owner's, 2026-12-06)**
+- The wording is corrected in five places; the assertions stay, since with no reference file in any skill a loosened guard would allow a path nothing exercises (the single-skill zips, the OpenAI zip, the path validation). The guard is changed in the change that adds the first reference file.
+
+**How it was judged**
+- By reading, with no paid run. The 1.0.1 bodies (47 to 82 lines) hold almost no prose a script would replace, and a body that has to work where nothing can be run keeps its text whether or not a script exists. The parts read only on some runs are three agent hand-off paragraphs (159, 186 and 309 words) and the two sections of `unknowns` that serve a task carried through; none was moved.
+- One free test: a prototype that lists values the plan chose where they stand again without a mark, run on the recorded 1.0.1 tweakable-plan output against the five places its second reader named. The rule fixed before the run found one of five, with most of its flags noise, and failed the line set beforehand (half of the five, half of the flags true). A rule added after reading the key found two more. Nothing of it is in the repository.
+
+**What changed**
+- `AGENTS.md`, the comment in `tests/test_portability.py`, the message in `tests/test_skill_descriptions.py` and rule 13 of `.claude/rules/skill-writing.md` say that no skill has a reference file as the state at 1.0.1 and name what changes with the first one. No shipped file, no assertion and no version changed.
+
+**Todo for human**
+- None. "The plugin ships no executable code" stands: no script candidate was found worth adding.
+
 ## [2026-12-03] 1.0.1: the open handoff rows after 1.0.0; one change kept, two taken back
 
 **Observed**
